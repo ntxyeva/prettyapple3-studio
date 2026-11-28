@@ -102,10 +102,20 @@ Malaysia. Timezone: MYT (UTC+08:00).
   claude/ side branch). GitHub Pages only publishes main.
 - Public base URL: https://OWNER.github.io/REPO/ (take OWNER
   and REPO from the git remote). File URL = base + file path.
-- After pushing, wait for the Pages build to finish:
-  gh api repos/OWNER/REPO/pages/builds/latest
-  until status is "built" (if that check fails, wait 3 min).
-  Never schedule before the files are live.
+- After pushing, confirm the files are live by checking their
+  public URLs (the gh api pages/builds endpoint is blocked by
+  this sandbox's proxy). Run in the background, every 15s for
+  up to 10 min, for EVERY media URL of the day (each video.mp4
+  and each slide PNG):
+  `for i in $(seq 1 40); do c=$(curl -s -o /dev/null -w "%{http_code}" "<URL>"); [ "$c" = 200 ] && break; sleep 15; done; echo "$c"`
+  Live means HTTP 200. Also check the live size matches the
+  local file: `curl -sI "<URL>" | grep -i content-length`
+  (a 200 can briefly serve an old copy if the path existed).
+  The base URL itself returns 404 (no index.html); that is
+  normal. If a file is still not 200 after 10 min, stop and
+  tell me (Pages may be off: Settings -> Pages -> Deploy from
+  a branch -> main, / (root)).
+  Never schedule before every media URL returns 200.
 - Schedule with the Buffer connector, mode customScheduled,
   dueAt in ISO 8601 with +08:00, in the future. Post to BOTH
   the TikTok channel and the Facebook Page. Use the public
