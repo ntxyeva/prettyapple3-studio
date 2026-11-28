@@ -16,7 +16,9 @@ export const AnimatedLineChart: React.FC<{
   min?: number;
   max?: number;
   color?: string;
-}> = ({theme, points, labels, start = 0, duration = 40, width = 900, height = 520, min, max, color}) => {
+  valuePrefix?: string; // when set (or valueSuffix is), each point shows its value once the line reaches it
+  valueSuffix?: string;
+}> = ({theme, points, labels, start = 0, duration = 40, width = 900, height = 520, min, max, color, valuePrefix, valueSuffix}) => {
   const frame = useCurrentFrame();
   const lo = min ?? Math.min(...points) * 0.9;
   const hi = max ?? Math.max(...points) * 1.05;
@@ -43,7 +45,15 @@ export const AnimatedLineChart: React.FC<{
         <path d={d} fill="none" stroke={stroke} strokeWidth={theme.name === 'digital' ? 10 : 7} strokeLinecap="round" strokeLinejoin="round"
           strokeDasharray={evo.strokeDasharray} strokeDashoffset={evo.strokeDashoffset} />
         {xs.map((x, i) =>
-          tip.x >= x - 1 ? <circle key={i} cx={x} cy={ys[i]} r={9} fill={theme.bg} stroke={stroke} strokeWidth={4} /> : null,
+          tip.x >= x - 1 ? (
+            <g key={i}>
+              <circle cx={x} cy={ys[i]} r={9} fill={theme.bg} stroke={stroke} strokeWidth={4} />
+              {valuePrefix !== undefined || valueSuffix !== undefined ? (
+                <text x={x} y={ys[i] - 26} textAnchor={i === xs.length - 1 ? 'end' : i === 0 ? 'start' : 'middle'} fontFamily={theme.display} fontWeight={800}
+                  fontSize={40} fill={theme.text}>{`${valuePrefix ?? ''}${points[i]}${valueSuffix ?? ''}`}</text>
+              ) : null}
+            </g>
+          ) : null,
         )}
         {p > 0 ? <circle cx={tip.x} cy={tip.y} r={16} fill={theme.pop} stroke={theme.name === 'digital' ? '#09090B' : '#FFFFFF'} strokeWidth={4} /> : null}
       </svg>

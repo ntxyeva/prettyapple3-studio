@@ -76,7 +76,8 @@ const SceneFrame: React.FC<{ctx: SceneCtx; title: string; children: React.ReactN
       return (
         <div style={{...wrap, justifyContent: 'space-between'}}>
           {visual}
-          <div style={{display: 'flex', flexDirection: 'column', gap: 16}}>{noteEl}{titleEl}</div>
+          {/* keep the title clear of the watermark at the bottom of the safe zone */}
+          <div style={{display: 'flex', flexDirection: 'column', gap: 16, paddingBottom: 56}}>{noteEl}{titleEl}</div>
         </div>
       );
     case 'card': {
@@ -267,7 +268,7 @@ const LineScene: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
   const l = c.line!;
   return (
     <SceneFrame ctx={ctx} title={l.title} note={l.note}>
-      <AnimatedLineChart theme={t} points={l.points} labels={l.labels} start={Math.round(fpb * 0.6)} duration={Math.round(fpb * 1.7)} width={900} height={680} />
+      <AnimatedLineChart theme={t} points={l.points} labels={l.labels} valuePrefix={l.prefix} valueSuffix={l.suffix} start={Math.round(fpb * 0.6)} duration={Math.round(fpb * 1.7)} width={900} height={680} />
     </SceneFrame>
   );
 };

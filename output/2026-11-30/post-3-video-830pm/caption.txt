@@ -1,22 +1,37 @@
 === TIKTOK (8:30 PM MYT, Mon 30 Nov 2026) ===
-Stop retyping! Copy text from any photo on iPhone or Android. #phonehacks #iphonetips #androidtips #googlelens #techtips
+Buying near the MRT? Check your DSR first. General info, not financial or legal advice. #DSR #homeloan #hartanah #cheras #MRT
 
 === FACEBOOK PAGE ===
-Stop retyping text from photos 📸 Your phone can copy it for you.
+Eyeing a home near the MRT Kajang Line in Cheras? Before you book a viewing, check your DSR 🚆🏠
 
-📱 iPhone (Live Text)
-Open the photo in Photos, press and hold on the text, then tap Copy.
+DSR (debt service ratio) is how much of your take-home pay already goes to debt. Banks look at it before approving a home loan.
 
-🤖 Android (Google Lens)
-Open the photo with Google Lens, tap Text, select what you need, then tap Copy.
+🧮 The formula
+DSR = monthly debt repayments / take-home pay x 100
+Take-home pay = your pay after EPF, SOCSO and tax.
 
-Then paste it anywhere: WhatsApp, Notes, email or a translator app.
+📋 What banks count (from your CCRIS report)
+Home and car loan instalments, personal loans, credit card minimum payments, PTPTN, BNPL and other instalments.
 
-Where it saves the most time:
-• Restaurant menus and signs in another language
-• Receipts for claims and budgeting
-• Whiteboards after a meeting or class
-• Wi-Fi passwords on a router sticker
-• Phone numbers and addresses on posters
+✏️ Example
+Take-home pay RM5,000, debts now RM1,000 a month → DSR 20%
+Add a RM1,800 home loan instalment → RM2,800 / RM5,000 = 56%
+At RM2,500 a month it climbs to 70%.
 
-What's the first thing you'd scan with this?
+📊 Most banks prefer a DSR below 60% (typical, varies by bank). Bank Negara Malaysia doesn't set one DSR limit; each bank decides what a borrower can reasonably sustain.
+
+✅ Lower it before you apply: clear small loans and BNPL, pay down card balances, and check your CCRIS report.
+
+Example figures only. Route map is schematic. Figures as of November 2026.
+General info, not financial or legal advice.
+
+What's your DSR target before you start viewing homes?
+
+=== SOURCES ===
+- CIMB, "How Much Debt Is Too Much? Understanding DSR (Debt Service Ratio) in Malaysia" (formula, net income after EPF/SOCSO/tax, debts counted from CCRIS, "most banks prefer borrowers with a DSR <60%", limits vary by bank): https://www.cimb.com.my/en/personal/life-goals/credit-and-debt/how-much-debt-is-too-much-understanding-dsr-debt-service-ratio-in-malaysia.html
+- Bank Negara Malaysia statement via Free Malaysia Today / Bernama, 19 Jun 2018, "Up to banks to fix borrowers' debt service ratio, says BNM": https://www.freemalaysiatoday.com/category/nation/2018/06/19/up-to-banks-to-fix-borrowers-debt-service-ratio-says-bnm
+- MRT Kajang Line station order (Taman Connaught, Taman Suntex, Sri Raya, Bandar Tun Hussein Onn, Batu 11 Cheras): MRT Corp station list (https://www.mymrt.com.my/projects/kajang-line/stations/, via search; the page blocks automated reading) and https://en.wikipedia.org/wiki/Kajang_Line. Map is schematic.
+- Worked example figures (RM5,000, RM1,000, RM1,800, RM2,500 and the resulting 20/40/56/70%) are illustrative only.
+
+=== NOTES ===
+- Template pv2-route-first, green accent. Music: original "Soft Commute" (p4-soft-commute, 94 BPM).

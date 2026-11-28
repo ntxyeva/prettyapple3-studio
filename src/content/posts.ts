@@ -197,4 +197,43 @@ export const POSTS: Post[] = [
       },
     },
   },
+  // 8:30 PM, property, template pv2-route-first, track p4-soft-commute, green accent, 15-18 s
+  // Sources: CIMB DSR guide (formula, debts from CCRIS, "most banks prefer DSR <60%", limits vary by bank);
+  // BNM via FMT/Bernama (banks set their own DSR level). Kajang Line order: MRT Corp station list (schematic).
+  {
+    kind: 'video',
+    id: 'mon-post-3',
+    props: {
+      template: vt('pv2-route-first'),
+      trackId: 'p4-soft-commute',
+      accentVariant: 0,
+      fit: [15, 18],
+      content: {
+        theme: 'property',
+        kicker: 'Home loan maths',
+        hook: 'Buying near the MRT? Check your *DSR* first',
+        hookIcons: ['train', 'bank', 'calc'],
+        route: {title: 'Cheras on the *Kajang Line*', lineName: 'MRT Kajang Line', note: 'Schematic', stations: [
+          {name: 'Taman Connaught'}, {name: 'Taman Suntex'}, {name: 'Sri Raya'}, {name: 'Bandar Tun Hussein Onn'}, {name: 'Batu 11 Cheras'},
+        ]},
+        counters: {title: 'The example buyer', note: 'Example', items: [
+          {label: 'Take-home pay', to: 5000, prefix: 'RM'}, {label: 'Debts now, per month', to: 1000, prefix: 'RM'},
+        ]},
+        line: {title: 'DSR as the loan *grows*', note: 'Example', points: [20, 40, 56, 70], labels: ['No loan', 'RM1k', 'RM1.8k', 'RM2.5k'], suffix: '%'},
+        app: {title: 'Run the *formula*', screen: 'DSR calculator', note: 'Example', rows: [
+          {label: 'Debts now', value: 'RM1,000'}, {label: 'New home loan', value: 'RM1,800'}, {label: 'Take-home pay', value: 'RM5,000'}, {label: 'DSR', value: '56%', strong: true},
+        ]},
+        flow: {title: 'How banks *check* it', nodes: [
+          {label: 'Your payslip (net income)', icon: 'doc'}, {label: 'Your CCRIS report (debts)', icon: 'search'}, {label: 'Your DSR %', icon: 'percent'}, {label: 'Approve or ask for more', icon: 'bank'},
+        ]},
+        bars: {title: 'Your DSR vs the *60% line*', note: 'Typical, varies by bank', data: [
+          {label: 'Before', value: 20, display: {suffix: '%'}}, {label: 'After', value: 56, display: {suffix: '%'}},
+          {label: 'Most banks prefer', value: 60, display: {prefix: '<', suffix: '%'}},
+        ]},
+        checklist: {title: 'Lower it *before* you apply', items: ['Clear small loans and BNPL', 'Pay down card balances', 'Check your CCRIS report']},
+        takeaway: {text: 'Know your *DSR* before you view', cta: 'Save this'},
+        footnote: 'Example figures. DSR limits are typical and vary by bank. Sources: CIMB, Bank Negara Malaysia. Figures as of November 2026. General info, not financial advice.',
+      },
+    },
+  },
 ];

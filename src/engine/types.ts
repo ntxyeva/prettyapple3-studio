@@ -13,7 +13,7 @@ export type VideoContent = {
   app?: {title: string; screen: string; rows: {label: string; value: string; strong?: boolean}[]; note?: string};
   flow: {title: string; nodes: {label: string; icon?: IconName}[]};
   bars: {title: string; data: Bar[]; note?: string; horizontal?: boolean};
-  line?: {title: string; points: number[]; labels?: string[]; note?: string};
+  line?: {title: string; points: number[]; labels?: string[]; note?: string; prefix?: string; suffix?: string};
   donut?: {
     title: string;
     segments: {label: string; value: number}[];
