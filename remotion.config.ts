@@ -16,3 +16,6 @@ Config.setVideoImageFormat('png');
 // Stills default to PNG.
 Config.setStillImageFormat('png');
 Config.setOverwriteOutput(true);
+
+// Static files (generated music + sound effects) live in assets/, used via staticFile('audio/...').
+Config.setPublicDir('assets');

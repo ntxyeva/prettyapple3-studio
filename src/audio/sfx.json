@@ -1,0 +1,66 @@
+{
+  "whoosh-1": {
+    "file": "audio/sfx/whoosh-1.wav",
+    "durationSec": 0.55
+  },
+  "whoosh-2": {
+    "file": "audio/sfx/whoosh-2.wav",
+    "durationSec": 0.7
+  },
+  "whoosh-3": {
+    "file": "audio/sfx/whoosh-3.wav",
+    "durationSec": 0.45
+  },
+  "pop-1": {
+    "file": "audio/sfx/pop-1.wav",
+    "durationSec": 0.09
+  },
+  "pop-2": {
+    "file": "audio/sfx/pop-2.wav",
+    "durationSec": 0.09
+  },
+  "pop-3": {
+    "file": "audio/sfx/pop-3.wav",
+    "durationSec": 0.09
+  },
+  "tick": {
+    "file": "audio/sfx/tick.wav",
+    "durationSec": 0.03
+  },
+  "rise-short": {
+    "file": "audio/sfx/rise-short.wav",
+    "durationSec": 0.8
+  },
+  "rise": {
+    "file": "audio/sfx/rise.wav",
+    "durationSec": 1.2
+  },
+  "rise-long": {
+    "file": "audio/sfx/rise-long.wav",
+    "durationSec": 1.8
+  },
+  "key-1": {
+    "file": "audio/sfx/key-1.wav",
+    "durationSec": 0.045
+  },
+  "key-2": {
+    "file": "audio/sfx/key-2.wav",
+    "durationSec": 0.045
+  },
+  "key-3": {
+    "file": "audio/sfx/key-3.wav",
+    "durationSec": 0.045
+  },
+  "key-4": {
+    "file": "audio/sfx/key-4.wav",
+    "durationSec": 0.045
+  },
+  "ding": {
+    "file": "audio/sfx/ding.wav",
+    "durationSec": 0.8
+  },
+  "success": {
+    "file": "audio/sfx/success.wav",
+    "durationSec": 1.3
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "d1-neon-run",
+    "theme": "digital",
+    "name": "Neon Run",
+    "bpm": 120,
+    "bars": 10,
+    "key": "A minor",
+    "lead": "saw pluck",
+    "durationSec": 20.0,
+    "file": "audio/music/d1-neon-run.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "d2-pixel-rush",
+    "theme": "digital",
+    "name": "Pixel Rush",
+    "bpm": 122,
+    "bars": 10,
+    "key": "F minor",
+    "lead": "square pluck",
+    "durationSec": 19.6721,
+    "file": "audio/music/d2-pixel-rush.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "d3-bright-loop",
+    "theme": "digital",
+    "name": "Bright Loop",
+    "bpm": 124,
+    "bars": 10,
+    "key": "D major",
+    "lead": "FM bell",
+    "durationSec": 19.3548,
+    "file": "audio/music/d3-bright-loop.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "d4-click-clack",
+    "theme": "digital",
+    "name": "Click Clack",
+    "bpm": 128,
+    "bars": 11,
+    "key": "G major",
+    "lead": "string pluck",
+    "durationSec": 20.625,
+    "file": "audio/music/d4-click-clack.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "p1-morning-keys",
+    "theme": "property",
+    "name": "Morning Keys",
+    "bpm": 84,
+    "bars": 7,
+    "key": "Eb major",
+    "lead": "electric piano",
+    "durationSec": 20.0,
+    "file": "audio/music/p1-morning-keys.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "p2-sunday-window",
+    "theme": "property",
+    "name": "Sunday Window",
+    "bpm": 87,
+    "bars": 7,
+    "key": "E major",
+    "lead": "felt piano",
+    "durationSec": 19.3103,
+    "file": "audio/music/p2-sunday-window.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "p3-quiet-street",
+    "theme": "property",
+    "name": "Quiet Street",
+    "bpm": 90,
+    "bars": 7,
+    "key": "A minor",
+    "lead": "vibraphone",
+    "durationSec": 18.6667,
+    "file": "audio/music/p3-quiet-street.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "p4-soft-commute",
+    "theme": "property",
+    "name": "Soft Commute",
+    "bpm": 94,
+    "bars": 8,
+    "key": "Bb major",
+    "lead": "nylon pluck",
+    "durationSec": 20.4255,
+    "file": "audio/music/p4-soft-commute.wav",
+    "lufs": -16.0
+  }
+]

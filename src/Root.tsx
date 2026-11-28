@@ -6,6 +6,7 @@ import {carousels} from './content/carousels';
 import {videos} from './content/videos';
 import {SLIDE, VIDEO} from './theme';
 import {VideoProps, VideoTemplate, calculateVideoMetadata} from './video/VideoTemplate';
+import {AudioTest} from './audio/AudioTest';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -51,6 +52,12 @@ export const RemotionRoot: React.FC = () => (
         defaultProps={defaultSlide(theme)}
       />
     ))}
+
+    {/* 5-second audio tests, one per theme */}
+    <Composition id="AudioTestDigital" component={AudioTest} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps}
+      durationInFrames={150} defaultProps={{theme: 'digital' as const, trackId: 'd1-neon-run'}} />
+    <Composition id="AudioTestProperty" component={AudioTest} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps}
+      durationInFrames={150} defaultProps={{theme: 'property' as const, trackId: 'p1-morning-keys'}} />
 
     {/* Named videos from src/content/videos.ts */}
     {Object.entries(videos).map(([id, props]) => (
