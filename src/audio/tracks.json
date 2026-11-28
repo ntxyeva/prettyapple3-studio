@@ -94,5 +94,101 @@
     "durationSec": 20.4255,
     "file": "audio/music/p4-soft-commute.wav",
     "lufs": -16.0
+  },
+  {
+    "id": "d1-neon-run-long",
+    "theme": "digital",
+    "name": "Neon Run (long)",
+    "bpm": 120,
+    "bars": 20,
+    "key": "A minor",
+    "lead": "saw pluck",
+    "durationSec": 40.0,
+    "file": "audio/music/d1-neon-run-long.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "d2-pixel-rush-long",
+    "theme": "digital",
+    "name": "Pixel Rush (long)",
+    "bpm": 122,
+    "bars": 20,
+    "key": "F minor",
+    "lead": "square pluck",
+    "durationSec": 39.3443,
+    "file": "audio/music/d2-pixel-rush-long.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "d3-bright-loop-long",
+    "theme": "digital",
+    "name": "Bright Loop (long)",
+    "bpm": 124,
+    "bars": 21,
+    "key": "D major",
+    "lead": "FM bell",
+    "durationSec": 40.6452,
+    "file": "audio/music/d3-bright-loop-long.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "d4-click-clack-long",
+    "theme": "digital",
+    "name": "Click Clack (long)",
+    "bpm": 128,
+    "bars": 21,
+    "key": "G major",
+    "lead": "string pluck",
+    "durationSec": 39.375,
+    "file": "audio/music/d4-click-clack-long.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "p1-morning-keys-long",
+    "theme": "property",
+    "name": "Morning Keys (long)",
+    "bpm": 84,
+    "bars": 14,
+    "key": "Eb major",
+    "lead": "electric piano",
+    "durationSec": 40.0,
+    "file": "audio/music/p1-morning-keys-long.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "p2-sunday-window-long",
+    "theme": "property",
+    "name": "Sunday Window (long)",
+    "bpm": 87,
+    "bars": 14,
+    "key": "E major",
+    "lead": "felt piano",
+    "durationSec": 38.6207,
+    "file": "audio/music/p2-sunday-window-long.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "p3-quiet-street-long",
+    "theme": "property",
+    "name": "Quiet Street (long)",
+    "bpm": 90,
+    "bars": 15,
+    "key": "A minor",
+    "lead": "vibraphone",
+    "durationSec": 40.0,
+    "file": "audio/music/p3-quiet-street-long.wav",
+    "lufs": -16.0
+  },
+  {
+    "id": "p4-soft-commute-long",
+    "theme": "property",
+    "name": "Soft Commute (long)",
+    "bpm": 94,
+    "bars": 16,
+    "key": "Bb major",
+    "lead": "nylon pluck",
+    "durationSec": 40.8511,
+    "file": "audio/music/p4-soft-commute-long.wav",
+    "lufs": -16.0
   }
 ]

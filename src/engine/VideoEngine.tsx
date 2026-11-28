@@ -32,7 +32,7 @@ export const fitScenes = (template: VideoTemplateDef, bpm: number, fit?: [number
   const minB = Math.ceil((1.45 * bpm) / 60);
   const maxB = Math.floor((2.5 * bpm) / 60);
   const total = () => sec(scenes.reduce((a, s) => a + s.beats, 0));
-  scenes.forEach((s) => (s.beats = Math.max(minB, Math.min(s.kind === 'chat' || s.kind === 'terminal' ? maxB : maxB, s.beats))));
+  scenes.forEach((s) => (s.beats = Math.max(minB, Math.min(s.kind === 'chat' || s.kind === 'terminal' ? maxB * 2 : maxB, s.beats))));
   while (total() > fit[1]) {
     const shrinkable = scenes.filter((s) => s.beats > minB && s.kind !== 'chat' && s.kind !== 'terminal').sort((a, b) => b.beats - a.beats)[0];
     if (shrinkable) {

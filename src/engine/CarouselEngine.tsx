@@ -34,7 +34,7 @@ const card = (t: KitTheme): React.CSSProperties => ({
 });
 
 /** One layout per slide type. Every slide in a carousel should use a different one. */
-const SlideBody: React.FC<{t: KitTheme; s: SlideContent; titleColor?: string; hideTitle?: boolean}> = ({t, s, titleColor, hideTitle}) => {
+const SlideBody: React.FC<{t: KitTheme; s: SlideContent; titleColor?: string; hideTitle?: boolean; w?: number; compact?: boolean}> = ({t, s, titleColor, hideTitle, w = 900, compact}) => {
   const title = hideTitle ? null : <Title t={t} text={s.title} color={titleColor} />;
   switch (s.layout) {
     case 'hook':
@@ -90,18 +90,18 @@ const SlideBody: React.FC<{t: KitTheme; s: SlideContent; titleColor?: string; hi
       return (
         <div style={{display: 'flex', flexDirection: 'column', gap: 18}}>
           {title}
-          <AnimatedBarChart theme={t} data={s.data} start={0} width={900} height={400} labelSize={40} />
-          <BarLabels theme={t} labels={s.data.map((d) => d.label)} width={900} size={BODY} />
+          <AnimatedBarChart theme={t} data={s.data} start={0} width={w} height={compact ? 290 : 400} labelSize={40} />
+          <BarLabels theme={t} labels={s.data.map((d) => d.label)} width={w} size={BODY} />
           {s.caption ? <Body t={t} style={{fontSize: 44}}>{s.caption}</Body> : null}
         </div>
       );
     case 'flow': {
       const h = 140 + (s.nodes.length - 1) * 150;
-      const {nodes, edges} = layoutFlow(s.nodes, 900, h, 'zigzag');
+      const {nodes, edges} = layoutFlow(s.nodes, w, h, 'zigzag');
       return (
         <div style={{display: 'flex', flexDirection: 'column', gap: 18}}>
           {title}
-          <FlowDiagram theme={t} nodes={nodes} edges={edges} start={0} stagger={0} width={900} height={h} nodeWidth={480} fontSize={BODY} />
+          <FlowDiagram theme={t} nodes={nodes} edges={edges} start={0} stagger={0} width={w} height={h} nodeWidth={Math.round(w * 0.53)} fontSize={BODY} />
         </div>
       );
     }
@@ -157,7 +157,7 @@ const SlideBody: React.FC<{t: KitTheme; s: SlideContent; titleColor?: string; hi
       return (
         <div style={{display: 'flex', flexDirection: 'column', gap: 10}}>
           {title}
-          <RouteMap theme={t} stations={s.stations} lineName={s.lineName} start={0} duration={1} width={900} height={470} />
+          <RouteMap theme={t} stations={s.stations} lineName={s.lineName} start={0} duration={1} width={w} height={470} />
           {s.caption ? <Body t={t}>{s.caption}</Body> : null}
         </div>
       );
@@ -191,7 +191,7 @@ export const SlideEngine: React.FC<SlideEngineProps> = ({template, content, inde
         <div style={{background: t.accent, borderRadius: 24, padding: '22px 28px', border: digital ? '2px solid #09090B' : 'none', boxShadow: t.card.boxShadow}}>
           <Title t={t} text={s.title} size={58} color="#FFFFFF" />
         </div>
-        <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingBottom: 60}}><SlideBody t={t} s={s} hideTitle /></div>
+        <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingBottom: 60}}><SlideBody t={t} s={s} compact={isLast && !!content.footnote} hideTitle /></div>
       </div>
     );
   } else if (style === 'numbered' && s.layout !== 'hook') {
@@ -200,9 +200,11 @@ export const SlideEngine: React.FC<SlideEngineProps> = ({template, content, inde
         <div style={{fontFamily: t.display, fontWeight: 800, fontSize: 120, lineHeight: 0.9, color: t.accent, width: 150, flexShrink: 0}}>
           {String(index + 1).padStart(2, '0')}
         </div>
-        <div style={{flex: 1, display: 'flex', flexDirection: 'column'}}>
+        <div style={{flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0}}>
           <div style={{fontFamily: t.body, fontWeight: 700, fontSize: 26, color: t.secondary, marginBottom: 14}}>{counter}</div>
-          <SlideBody t={t} s={s} />
+          <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingBottom: isLast && content.footnote ? 170 : 60}}>
+            <SlideBody t={t} s={s} compact={isLast && !!content.footnote} w={INNER.w - 176} />
+          </div>
         </div>
       </div>
     );
@@ -210,14 +212,14 @@ export const SlideEngine: React.FC<SlideEngineProps> = ({template, content, inde
     inner = (
       <div style={{...card(t), background: digital ? '#FFFFFF' : '#FFFFFFE6', padding: 34, height: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column'}}>
         {header}
-        <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}><SlideBody t={t} s={s} /></div>
+        <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}><SlideBody t={t} s={s} compact={isLast && !!content.footnote} /></div>
       </div>
     );
   } else {
     inner = (
       <div style={{display: 'flex', flexDirection: 'column', height: '100%'}}>
         {header}
-        <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingBottom: isLast && content.footnote ? 110 : 60}}><SlideBody t={t} s={s} /></div>
+        <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingBottom: isLast && content.footnote ? 110 : 60}}><SlideBody t={t} s={s} compact={isLast && !!content.footnote} /></div>
       </div>
     );
   }

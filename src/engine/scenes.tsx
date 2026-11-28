@@ -160,13 +160,19 @@ const HookScene: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
   );
 };
 
+/** Chat bubble timing (in beats): longer chat scenes space the bubbles out so each can be read. */
+export const chatTiming = (ctx: SceneCtx) => {
+  const long = ctx.spec.beats >= 7;
+  return {start: Math.round(ctx.fpb * 0.5), gap: Math.round(ctx.fpb * (long ? 1.4 : 0.75)), typing: Math.round(ctx.fpb * (long ? 0.6 : 0.4))};
+};
+
 const ChatScene: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
   const {t, c, fpb} = ctx;
   const chat = c.chat!;
   return (
     <SceneFrame ctx={ctx} title={chat.title}>
       <PhoneMockup theme={t} width={560} height={940} appTitle={chat.app ?? 'AI Chat'}>
-        <ChatThread theme={t} messages={chat.messages} start={Math.round(fpb * 0.5)} gap={Math.round(fpb * 0.75)} typing={Math.round(fpb * 0.4)} fontSize={30} />
+        <ChatThread theme={t} messages={chat.messages} {...chatTiming(ctx)} fontSize={30} />
       </PhoneMockup>
     </SceneFrame>
   );
@@ -449,7 +455,7 @@ export const sceneCues = (ctx: SceneCtx): SfxCue[] => {
       [0, 1, 2].forEach((i) => cues.push({sfx: popFx(i + 1), frame: B(1 + i * 0.5)}));
       break;
     case 'chat':
-      chatFrames(c.chat!.messages, B(0.5), B(0.75), B(0.4)).forEach((f) => cues.push({sfx: 'ding', frame: f, volume: 0.7}));
+      (({start, gap, typing}) => chatFrames(c.chat!.messages, start, gap, typing))(chatTiming(ctx)).forEach((f) => cues.push({sfx: 'ding', frame: f, volume: 0.7}));
       break;
     case 'terminal':
       terminalTiming(c.terminal!.lines, B(0.5), 0.7, 4).forEach((tm, i) => {

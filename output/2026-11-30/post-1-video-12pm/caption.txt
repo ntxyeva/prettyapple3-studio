@@ -1,25 +1,28 @@
 === TIKTOK (12:00 PM MYT, Mon 30 Nov 2026) ===
-Quit rent vs assessment: two different bills. General info, not financial or legal advice. #cukaitanah #cukaitaksiran #hartanah #KL #home
+No laptop? Run an AI coding agent from your phone. Save this! #claudecode #aiagent #aitips #phonehacks #malaysia
 
 === FACEBOOK PAGE ===
-Quit rent vs assessment: why homeowners get two "property tax" bills 🏠
+You don't need a laptop to work with an AI coding agent anymore 📱🤖
 
-1️⃣ Quit rent (cukai tanah) is land tax. You pay it to your state land office.
+Claude Code runs on a cloud computer, and you drive it from your phone:
 
-2️⃣ Assessment (cukai taksiran, often called cukai pintu) goes to your local council, such as DBKL, MBPJ or MBSA. It pays for council services like road repairs, recreation areas and infrastructure.
+1️⃣ Open the Code tab in the Claude app (or claude.ai/code in your phone browser).
+2️⃣ Connect GitHub (approve once; private repos need the Claude GitHub App).
+3️⃣ Pick a repo, or "No repository" if you just want to ask and explore.
+4️⃣ Pick a mode: Plan shows you the plan first.
+5️⃣ Type the task in plain English and send.
 
-🧮 How DBKL works out assessment: Annual Value x assessment rate.
-The Annual Value is an estimate of the yearly rent your property could reasonably get.
-DBKL's own example: Annual Value RM13,200 x 4% = RM528 a year, or RM264 for six months.
+It copies your repo, edits the code, runs tests and pushes a branch. Tap Create PR when you're happy. Lock your phone in between: closing the app doesn't stop the task.
 
-3️⃣ Neither one is your maintenance fee. DBKL says it plainly: maintenance fees look after your building's common areas, while assessment pays for municipal services.
+Needs a paid Claude plan (Pro, Max, Ultra, Team or eligible Enterprise seats). The free plan doesn't include it. Times and percentages in the video are examples.
 
-Rates and due dates differ between states and councils, so check the bills for your own address.
-
-Figures as of November 2026.
-General info, not financial or legal advice.
-
-Have you ever mixed up quit rent and assessment?
+What would you build from your phone first?
 
 === SOURCES ===
-- DBKL, Frequently Asked Questions by Department, Assessment Tax (definition, Annual Value x rate, example RM13,200 x 4% = RM528 a year / RM264 for six months; assessment vs maintenance fee): https://www.dbkl.gov.my/en/soalan-lazim-mengikut-jabatan
+- Claude Code docs, mobile (Code tab in the Claude app): https://code.claude.com/docs/en/mobile
+- Claude Code on the web (plans, cloud sessions): https://code.claude.com/docs/en/claude-code-on-the-web
+- Web quickstart (connect GitHub, No repository, permission modes, runs tests, pushes a branch, Create PR, keeps running after closing the tab): https://code.claude.com/docs/en/web-quickstart
+- All times (8 hours, 15 min, 2/10/15 min) and the 80/20 split are labelled examples.
+
+=== NOTES ===
+- Long-form (38.3 s, 15 scenes). Template dv7-phone-walkthrough, orange pop accent. Music: original "Bright Loop (long)" (d3-bright-loop-long, 124 BPM).

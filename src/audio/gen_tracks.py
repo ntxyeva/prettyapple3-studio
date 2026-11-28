@@ -92,6 +92,15 @@ def lead_note(kind: str, f: float, dur: float, rng) -> np.ndarray:
 
 
 # ------------------------------------------------------------------ digital
+ALL_D = {"kick", "clap", "hat", "pad", "bass", "arp"}
+ALL_P = {"drums", "keys", "bass", "melody"}
+
+
+def layers(spec, bar, full):
+    arr = spec.get("arrangement")
+    return arr[bar] if arr else full
+
+
 def render_digital(spec, rng) -> np.ndarray:
     bpm, bars = spec["bpm"], spec["bars"]
     beat = 60 / bpm
@@ -108,15 +117,19 @@ def render_digital(spec, rng) -> np.ndarray:
     kick_times = []
     for b in range(bars * 4):
         tb = b * beat
-        place(buf, tb, k, 0.9)
-        kick_times.append(tb)
-        if b % 4 in (1, 3):
+        ly = layers(spec, b // 4, ALL_D)
+        if "kick" in ly:
+            place(buf, tb, k, 0.9)
+            kick_times.append(tb)
+        if b % 4 in (1, 3) and "clap" in ly:
             place(buf, tb, pan(clap, 0.05), 0.45)
+        if "hat" not in ly:
+            continue
         place(buf, tb + beat / 2, pan(ch, 0.25), 0.22)
-        if spec["id"] in ("d2-pixel-rush", "d4-click-clack"):
+        if spec["id"].startswith(("d2-pixel-rush", "d4-click-clack")):
             place(buf, tb + beat / 4, pan(ch, -0.3), 0.08)
             place(buf, tb + 3 * beat / 4, pan(ch, -0.3), 0.1)
-        if b % 4 == 3 and spec["id"] != "d3-bright-loop":
+        if b % 4 == 3 and not spec["id"].startswith("d3-bright-loop"):
             place(buf, tb + beat / 2, pan(oh, 0.3), 0.12)
 
     # sidechain envelope (ducks pad and bass on every kick)
@@ -132,9 +145,10 @@ def render_digital(spec, rng) -> np.ndarray:
     for bar in range(bars):
         root, ivs = prog[bar % len(prog)]
         t0 = bar * 4 * beat
+        ly = layers(spec, bar, ALL_D)
         notes = voicing(root, ivs, 57, 72)
         # pad: detuned saws, slow attack
-        for n in notes:
+        for n in (notes if "pad" in ly else []):
             for det, p in ((-9, -0.6), (9, 0.6)):
                 tone = additive(midi_hz(n), 4 * beat + 0.4, saw_amps(14, 0.6), detune=det, phase_rng=rng)
                 tone *= env_adsr(len(tone), a=0.25, d=0.3, s=0.8, r=0.35)
@@ -144,7 +158,7 @@ def render_digital(spec, rng) -> np.ndarray:
         style = spec["bass"]
         hits = {"offbeat": [i + 0.5 for i in range(4)], "rolling": [i / 4 for i in range(16) if i % 4 != 0],
                 "octave": [i / 2 for i in range(8)], "synco": [0, 0.75, 1.5, 2.5, 3.25]}[style]
-        for i, h in enumerate(hits):
+        for i, h in enumerate(hits if "bass" in ly else []):
             f = bf * (2 if style == "octave" and i % 2 else 1)
             ln = beat * (0.22 if style == "rolling" else 0.4)
             tone = additive(f, ln, saw_amps(10, 0.5), base_decay=3) + 0.6 * np.sin(2 * np.pi * f * t_axis(ln))
@@ -155,7 +169,7 @@ def render_digital(spec, rng) -> np.ndarray:
         tones = tones + [n + 12 for n in tones]
         pat = {"up": tones, "down": tones[::-1], "updown": tones + tones[-2:0:-1],
                "broken": [tones[i] for i in (0, 2, 1, 3, 2, 4, 3, 5) if i < len(tones)]}[spec["arp"]]
-        for s in range(16):
+        for s in range(16 if "arp" in ly else 0):
             n = pat[s % len(pat)]
             note = lead_note(spec["lead"], midi_hz(n), beat * 0.6, rng)
             note *= env_adsr(len(note), a=0.002, d=0.05, s=0.9, r=0.03)
@@ -181,6 +195,8 @@ def render_property(spec, rng) -> np.ndarray:
     hh = hat(rng, 0.04, 80, lo=6500)
     for bar in range(bars):
         t0 = bar * 4 * beat
+        if "drums" not in layers(spec, bar, ALL_P):
+            continue
         for kb in (0, 2.5) if bar % 2 == 0 else (0, 1.75, 2.5):
             place(buf, t0 + kb * beat, fft_filter(k, hi=2500), 0.55)
         for sb in (1, 3):
@@ -195,22 +211,23 @@ def render_property(spec, rng) -> np.ndarray:
         root, ivs = prog[bar % len(prog)]
         t0 = bar * 4 * beat
         notes = voicing(root, ivs, 55, 74)
+        ly = layers(spec, bar, ALL_P)
         # rolled chord on 1, softer re-hit on the "and" of 2
-        for hit, vel in ((0.0, 1.0), (1.0 + swing, 0.55)):
+        for hit, vel in ((0.0, 1.0), (1.0 + swing, 0.55)) if "keys" in ly else ():
             for i, n in enumerate(notes):
                 ln = 4 * beat - hit * beat + 0.6
                 tone = lead_note(spec["lead"], midi_hz(n), ln, rng)
                 tone *= env_adsr(len(tone), a=0.004, d=0.2, s=0.85, r=0.4)
                 place(keys, t0 + hit * beat + i * 0.018, pan(tone, -0.4 + 0.8 * i / max(1, len(notes) - 1)), 0.075 * vel)
         # a small top-line melody note on beat 3 every other bar
-        if bar % 2 == 1:
+        if bar % 2 == 1 and "melody" in ly:
             top = notes[-1] + 12 if notes[-1] + 12 <= 86 else notes[-1]
             tone = lead_note(spec["lead"], midi_hz(top), 2 * beat, rng)
             tone *= env_adsr(len(tone), a=0.004, d=0.2, s=0.8, r=0.4)
             place(keys, t0 + 2 * beat, pan(tone, 0.2), 0.06)
         # gentle sine bass: root on 1, fifth on 3
         bf = midi_hz(root - 12 if root < 48 else root - 24)
-        for bb, mult in ((0, 1.0), (2, 1.5)):
+        for bb, mult in ((0, 1.0), (2, 1.5)) if "bass" in ly else ():
             ln = 1.8 * beat
             tone = np.sin(2 * np.pi * bf * mult * t_axis(ln)) + 0.15 * np.sin(2 * np.pi * 2 * bf * mult * t_axis(ln))
             tone *= env_adsr(len(tone), a=0.01, d=0.3, s=0.7, r=0.15)
@@ -226,6 +243,21 @@ def render_property(spec, rng) -> np.ndarray:
     return fft_filter(out, hi=7500, slope=1.0), rng  # warm lo-fi top end
 
 
+def long_version(spec):
+    """~40 s arrangement of a track: intro, build, full, breakdown, full. Still loops on a downbeat."""
+    beat = 60 / spec["bpm"]
+    bars = round(40 / (4 * beat))
+    if spec["theme"] == "digital":
+        intro, build, brk = {"pad", "arp", "hat"}, {"kick", "hat", "pad", "arp", "bass"}, {"pad", "arp"}
+        half = bars // 2
+        arr = [intro] + [build] + [ALL_D] * (half - 2) + [brk, brk] + [ALL_D] * (bars - half - 2)
+    else:
+        intro, brk = {"keys", "melody"}, {"keys", "bass", "melody"}
+        half = bars // 2
+        arr = [intro] + [ALL_P] * (half - 1) + [brk] + [ALL_P] * (bars - half - 1)
+    return {**spec, "id": spec["id"] + "-long", "name": spec["name"] + " (long)", "bars": bars, "arrangement": arr}
+
+
 def fold(buf: np.ndarray, L: int) -> np.ndarray:
     """Fold anything past the loop end back onto the start (seamless loop)."""
     out = buf[:L].copy()
@@ -239,7 +271,7 @@ def fold(buf: np.ndarray, L: int) -> np.ndarray:
 
 def main():
     meta = []
-    for spec in TRACKS:
+    for spec in TRACKS + [long_version(t) for t in TRACKS]:
         rng = np.random.default_rng(spec["seed"])
         render = render_digital if spec["theme"] == "digital" else render_property
         x, rng = render(spec, rng)

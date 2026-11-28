@@ -1,27 +1,27 @@
 === TIKTOK (5:30 PM MYT, Mon 30 Nov 2026) ===
-5 AI prompts to save time at work this week. Copy them! #aiprompts #chatgpt #productivity #worksmart #malaysia
+7 things Claude can do on your phone. Which surprised you? #claudecode #aiagent #aitips #phonehacks #techtips
 
 === FACEBOOK PAGE ===
-5 AI prompts that save you time this week ⏱️ Copy and paste them into any AI chat app (ChatGPT, Gemini, Copilot):
+Did you know your phone can run an AI agent? 7 things Claude can do on your phone 📱
 
-1️⃣ Plan the week
-"Here are my tasks and meetings. Build a Monday to Friday plan with my hardest work in the mornings."
+1️⃣ There's a Code tab. Claude Code lives inside the Claude app, so you don't need a laptop.
+2️⃣ When you send a task, a cloud computer copies your repo, edits the code, runs tests and pushes a branch. You tap Create PR.
+3️⃣ No GitHub yet? Pick "No repository" to just ask and explore, e.g. "Explain how a login page works, step by step".
+4️⃣ Lock your phone, it keeps going. Closing the app doesn't stop the task.
+5️⃣ Check back in the Code tab and send follow-ups any time.
+6️⃣ Talk instead of type: voice mode is a spoken chat (beta, on all plans), dictation turns your speech into a text prompt.
+7️⃣ Small fixes don't have to wait until you're back at a laptop (the 8 hours vs 15 minutes in the slides is an example).
 
-2️⃣ Write the email
-"Draft a polite reply: yes, but I need until Friday. Keep it under 80 words."
+The coding features need a paid Claude plan (Pro, Max, Ultra, Team or eligible Enterprise seats). Info as of November 2026.
 
-3️⃣ Shrink the meeting
-"Turn these notes into decisions, owners and deadlines."
+Which of these will you try first?
 
-4️⃣ Learn it fast
-"Explain [topic] like I am new to it, then quiz me with 3 questions."
+=== SOURCES ===
+- Claude Code docs, mobile: https://code.claude.com/docs/en/mobile
+- Claude Code on the web: https://code.claude.com/docs/en/claude-code-on-the-web
+- Web quickstart: https://code.claude.com/docs/en/web-quickstart
+- Claude Help Center, voice mode: https://support.claude.com/en/articles/11101966-use-voice-mode
+- Claude Help Center, dictation on mobile: https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile
 
-5️⃣ BM to English (and back)
-"Translate this into natural Bahasa Melayu with a friendly tone."
-
-🛡️ House rules for using AI at work:
-• Never paste passwords, IC numbers or confidential company data.
-• Check every fact and number before you send anything.
-• Edit the result so it sounds like you.
-
-Which prompt will you try first on Monday morning?
+=== NOTES ===
+- Template dc3-numbered, lime accent. 7 slides, each a different layout (hook, big number, flow, quote, checklist, comparison, chart).

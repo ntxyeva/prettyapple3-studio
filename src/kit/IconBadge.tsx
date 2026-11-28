@@ -37,6 +37,11 @@ const PATHS: Record<string, string> = {
   mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v3',
   translate: 'M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-2 6-6 8M13 21l4-10l4 10M14.5 17h5',
   cursor: 'M5 3l14 8l-6 2l-2 6z',
+  cloud: 'M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z',
+  folder: 'M3 6h6l2 2h10v11H3z',
+  download: 'M12 3v12M7 10l5 5l5-5M4 20h16',
+  branch: 'M6 3v12M6 15a3 3 0 1 0 0 6a3 3 0 1 0 0-6M18 6a3 3 0 1 0 0 .01M18 9c0 5-12 3-12 6',
+  lock: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',
 };
 
 export type IconName = keyof typeof PATHS | string;

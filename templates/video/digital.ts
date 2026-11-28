@@ -56,4 +56,15 @@ export const DIGITAL_VIDEO_TEMPLATES: VideoTemplateDef[] = [
       {kind: 'line', beats: 4, optional: true}, {kind: 'step', beats: 3, step: 2}, {kind: 'flow', beats: 4}, {kind: 'compare', beats: 4}, {kind: 'bars', beats: 4}, {kind: 'takeaway', beats: 4},
     ],
   },
+  {
+    // Long-form how-to (30-60 s): 15 scenes, one visual beat every ~2 s. Use without `fit`.
+    id: 'dv7-phone-walkthrough', theme: 'digital', name: 'Phone Walkthrough (long)', layout: 'left', background: 'dots', accentVariant: 1, floatSeed: 'dv7',
+    transitions: ['slide', 'glitch', 'mask-iris', 'push', 'clock-wipe', 'zoom', 'flip', 'wipe-diagonal'],
+    scenes: [
+      {kind: 'hook', beats: 5}, {kind: 'app', beats: 5}, {kind: 'step', beats: 5, step: 0}, {kind: 'step', beats: 5, step: 1},
+      {kind: 'step', beats: 5, step: 2}, {kind: 'step', beats: 5, step: 3}, {kind: 'step', beats: 5, step: 4}, {kind: 'chat', beats: 8},
+      {kind: 'flow', beats: 5}, {kind: 'terminal', beats: 5}, {kind: 'checklist', beats: 5}, {kind: 'compare', beats: 5},
+      {kind: 'bars', beats: 5}, {kind: 'donut', beats: 5}, {kind: 'takeaway', beats: 6},
+    ],
+  },
 ];

@@ -1,4 +1,4 @@
-import {DIGITAL_VIDEO_TEMPLATES, PROPERTY_CAROUSEL_TEMPLATES, PROPERTY_VIDEO_TEMPLATES} from '../../templates';
+import {DIGITAL_CAROUSEL_TEMPLATES, DIGITAL_VIDEO_TEMPLATES, PROPERTY_CAROUSEL_TEMPLATES, PROPERTY_VIDEO_TEMPLATES} from '../../templates';
 import type {SlideEngineProps} from '../engine/CarouselEngine';
 import type {VideoEngineProps} from '../engine/VideoEngine';
 import type {VideoTemplateDef, CarouselTemplateDef} from '../engine/types';
@@ -13,7 +13,7 @@ export type Post =
   | {kind: 'carousel'; id: string; props: Omit<SlideEngineProps, 'index'>};
 
 const vt = (id: string): VideoTemplateDef => [...DIGITAL_VIDEO_TEMPLATES, ...PROPERTY_VIDEO_TEMPLATES].find((t) => t.id === id)!;
-const ct = (id: string): CarouselTemplateDef => PROPERTY_CAROUSEL_TEMPLATES.find((t) => t.id === id)!;
+const ct = (id: string): CarouselTemplateDef => [...DIGITAL_CAROUSEL_TEMPLATES, ...PROPERTY_CAROUSEL_TEMPLATES].find((t) => t.id === id)!;
 
 export const POSTS: Post[] = [
   // ================= Day 1: Sun 29 Nov 2026 (rebuild with kit + audio) =================
@@ -117,6 +117,83 @@ export const POSTS: Post[] = [
           center: {to: 3.6, suffix: '%', decimals: 1}, centerLabel: 'net yield'},
         takeaway: {text: 'Know your *net* yield', cta: 'Save this maths'},
         footnote: 'Example figures only, not market data. Route map is schematic. Figures as of November 2026. General info, not financial advice.',
+      },
+    },
+  },
+  // ================= Mon 30 Nov 2026: Claude Code from your phone (storyboards/2026-11-30-claude-code.md) =================
+  // Facts checked against code.claude.com docs + Claude Help Center, 28 Nov 2026. Times are labelled examples.
+  // 12:00 PM, digital long-form how-to, template dv7-phone-walkthrough, track d3-bright-loop-long, orange pop accent, ~38 s
+  {
+    kind: 'video',
+    id: 'mon-post-1',
+    props: {
+      template: vt('dv7-phone-walkthrough'),
+      trackId: 'd3-bright-loop-long',
+      accentVariant: 1,
+      content: {
+        theme: 'digital',
+        kicker: 'No laptop needed',
+        hook: 'Code with an *AI agent* from your _phone_',
+        hookIcons: ['phone', 'robot', 'cloud'],
+        app: {title: 'It is in the *Code* tab', screen: 'Claude app · Code', rows: [
+          {label: 'Repository', value: 'my-website'}, {label: 'Mode', value: 'Plan'}, {label: 'Task', value: 'Describe a task…', strong: true},
+        ]},
+        steps: [
+          {title: 'Open the Code tab', detail: 'In the Claude app, or claude.ai/code in your browser.', icon: 'phone'},
+          {title: 'Connect GitHub', detail: 'Approve once. Private repos need the Claude GitHub App.', icon: 'key'},
+          {title: 'Pick a repo', detail: 'Or choose No repository to just ask and explore.', icon: 'folder'},
+          {title: 'Pick a mode', detail: 'Plan shows you the plan first. Accept edits and Auto just work.', icon: 'shield'},
+          {title: 'Type the task', detail: 'Plain English. Then hit send.', icon: 'chat'},
+        ],
+        chat: {title: 'Just *ask* it', app: 'Code', messages: [
+          {from: 'user', text: 'Add a dark mode button to my site'},
+          {from: 'bot', text: 'Plan:\n1. Add a toggle\n2. Save the choice\n3. Test it\nOK?'},
+          {from: 'user', text: 'Go'},
+          {from: 'bot', text: 'Done ✓ Tests ran. Branch pushed.'},
+        ]},
+        flow: {title: 'What happens *in the cloud*', nodes: [
+          {label: 'Your phone', icon: 'phone'}, {label: 'Cloud computer copies your repo', icon: 'cloud'}, {label: 'Edits code + runs tests', icon: 'code'},
+          {label: 'Pushes a branch', icon: 'branch'}, {label: 'You tap Create PR', icon: 'check'},
+        ]},
+        terminal: {title: 'Watch it *work*', lines: [
+          {text: 'clone my-website', type: 'cmd'}, {text: '✓ done', type: 'ok'}, {text: 'edit 3 files', type: 'cmd'}, {text: '✓ done', type: 'ok'},
+          {text: 'run tests', type: 'cmd'}, {text: '✓ passed', type: 'ok'}, {text: '✓ branch pushed', type: 'ok'},
+        ]},
+        checklist: {title: 'Lock your phone. It *keeps working*.', items: ['Closing the app does not stop the task', 'Check back in the Code tab', 'Send follow-ups any time']},
+        compare: {title: 'Small website *fix*', note: 'Example', before: {label: 'Wait until you are at a laptop', value: 480, text: '8 hours'}, after: {label: 'From your phone, now', value: 15, text: '15 min'}},
+        bars: {title: 'Phone-sized tasks', note: 'Example', data: [
+          {label: 'Fix a typo', value: 2, display: {suffix: ' min'}}, {label: 'Add a button', value: 10, display: {suffix: ' min'}}, {label: 'Update a page', value: 15, display: {suffix: ' min'}},
+        ]},
+        donut: {title: 'Who does the *work*', note: 'Example', segments: [{label: 'AI agent', value: 80}, {label: 'You review', value: 20}], center: {to: 80, suffix: '%'}, centerLabel: 'done by the agent'},
+        takeaway: {text: 'Your phone is now a *dev machine*', cta: 'Follow for part 2'},
+        footnote: 'Needs a paid Claude plan (Pro, Max, Ultra, Team or eligible Enterprise seats) and GitHub for repos. Info as of November 2026.',
+      },
+    },
+  },
+  // 5:30 PM, digital "did you know" carousel, template dc3-numbered, lime accent, 7 slides (all different layouts)
+  {
+    kind: 'carousel',
+    id: 'mon-post-2',
+    props: {
+      template: ct('dc3-numbered'),
+      accentVariant: 0,
+      content: {
+        theme: 'digital',
+        footnote: 'Info as of November 2026. Sources: Claude Code docs, Claude Help Center. Coding needs a paid plan. Times are examples.',
+        slides: [
+          {layout: 'hook', kicker: 'Did you know?', title: 'Your phone can run an *AI agent*', sub: '7 things Claude can do on your phone. Swipe right.'},
+          {layout: 'big-number', title: 'There is a Code tab', value: 'Code', caption: 'Claude Code lives in the Claude app. No laptop needed.'},
+          {layout: 'flow', title: 'When you send a task', nodes: [
+            {label: 'Your phone', icon: 'phone'}, {label: 'Cloud copies your repo', icon: 'cloud'}, {label: 'Edits + tests', icon: 'code'}, {label: 'You tap Create PR', icon: 'check'},
+          ]},
+          {layout: 'quote', title: 'No GitHub? Start anyway', quote: 'Explain how a login page works, step by step', caption: 'Pick No repository to ask and explore.'},
+          {layout: 'checklist', title: 'Lock your phone, it keeps going', items: ['Closing the app does not stop the task', 'Check back in the Code tab', 'Send follow-ups any time']},
+          {layout: 'comparison', title: 'Talk instead of type', left: {label: 'Voice mode', value: 'Talk'}, right: {label: 'Dictation', value: 'Type'},
+            caption: 'Voice mode is a spoken chat (beta, all plans). Dictation turns speech into text.'},
+          {layout: 'chart', title: 'Small fix, done *sooner* (example)', data: [
+            {label: 'Wait for a laptop', value: 480, display: {suffix: ' min'}}, {label: 'From your phone', value: 15, display: {suffix: ' min'}},
+          ]},
+        ],
       },
     },
   },

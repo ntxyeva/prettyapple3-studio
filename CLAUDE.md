@@ -36,6 +36,16 @@ Malaysia. Timezone: MYT (UTC+08:00).
 - Videos have 8-12 scenes. A new visual beat every 1.5-2.5
   seconds. Hook in the first second. No static screen longer
   than 2.5 seconds.
+- Long-form exception (approved by the owner, 28 Nov 2026):
+  how-to and "did you know" videos may run 30-60 s instead of
+  the slot lengths in section 4. They keep the same pace (a new
+  visual beat every 1.5-2.5 s), so they use up to 20 scenes.
+  Use the long templates (e.g. dv7-phone-walkthrough) and a
+  "-long" music track.
+- Digital AI / Claude Code topics must be doable on a phone
+  (Claude app, claude.ai/code in a phone browser). No
+  laptop- or desktop-only steps (terminal installs, Remote
+  Control, teleport).
 - Every video must contain ALL of these:
   1. At least 2 animated data visuals (bar chart that grows,
      line chart that draws itself, donut or progress ring,
@@ -161,6 +171,8 @@ Malaysia. Timezone: MYT (UTC+08:00).
   a 3-day batch use the same track. Each track is 20 seconds
   long, loops cleanly, with a 0.5 s fade in and a 1 s fade
   out at the end of the video.
+  Each track also has a ~40 s "-long" version (intro, build,
+  breakdown) for long-form videos.
 - Snap scene cuts and big animations to the beat grid of the
   chosen track (cut on beats or bars).
 - Sound effects, also generated in code and synced to the
