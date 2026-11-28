@@ -1,83 +1,90 @@
-# Storyboard: Claude Code (digital niche), proposed for Mon 30 Nov 2026
+# Storyboard v2: Claude Code from your PHONE (digital niche)
 
-Two posts, nothing rendered yet. Every Claude Code fact below was checked against the
-official docs at code.claude.com on 28 Nov 2026 (pages listed at the bottom).
-All time numbers are made up and carry an "Example" label, as CLAUDE.md requires.
+**Change from v1:** everything is now phone-only, with no laptop or desktop steps. The video is long-form (about 38 s).
+Nothing is rendered yet. Every Claude Code fact below was checked against the official docs
+(code.claude.com) and the Claude Help Center on 28 Nov 2026; sources are listed at the bottom.
+Made-up time numbers carry an **Example** label.
+
+**Kept out on purpose, because it needs a computer or isn't confirmed for phones:**
+- Remote Control and teleport (your computer has to stay on)
+- Terminal install, push notifications for cloud tasks, and creating scheduled tasks from the phone
 
 ---
 
-## Post A: How-to video, "Your first AI agent in 3 steps"
+## Post A: How-to video, "Code with an AI agent from your phone"
 
-- **Slot:** 12:00 PM, 14.0 s (fits the 12-15 s slot)
-- **Template:** `dv2-terminal-run`: card layout, moving grid background, orange pop accent
-- **Track:** `d3-bright-loop`, 124 BPM. Every cut lands on a beat (1 beat = 0.48 s).
-- **Transitions, in order:** glitch, clock wipe, slide up, diagonal wipe, flip, fade, glitch, clock wipe
-- **Always on screen:** floating layer (robot, chat bubbles, `</>` chips, sparkles, "AI" badges), "Step x of 3" bar at the top, @prettyapple3 watermark
+- **Length:** about 38 s, 15 scenes
+- **Template:** a new long-form template, `dv7-phone-walkthrough`, built from the kit: left layout, dot-grid background, orange pop accent
+- **Track:** `d3-bright-loop`, 124 BPM. Every cut lands on a beat (1 beat = 0.48 s); scenes are 4-5 beats (1.9-2.4 s) and the chat scene runs 8 beats.
+- **Transitions:** 8 types, none used more than twice: slide, glitch, mask iris, push, clock wipe, zoom, flip, diagonal wipe
+- **Always on screen:** floating layer (phone, chat bubbles, robot, `</>` chips, sparkles, "AI" badges), a "Step x of 5" bar at the top, @prettyapple3 watermark
 
 | # | Time | Scene | On-screen text | Visual + motion | Sound |
 |---|------|-------|----------------|-----------------|-------|
-| 1 | 0.0-1.5 s | **Hook** | Kicker: CLAUDE CODE HOW-TO. Headline: "Your first **AI agent** in 3 steps" | Words pop in one by one; "AI agent" gets a highlight swipe; 3 icon badges pop (terminal, robot, check) | Whoosh, a pop per word, 3 badge pops |
-| 2 | 1.5-3.9 s | **Terminal mockup** | "It lives in your **terminal**" | Terminal types: `curl -fsSL https://claude.ai/install.sh \| bash` → `cd my-project` → `claude` → `/init` → "✓ CLAUDE.md created" | Keyboard clicks while typing, pop on the ✓ line |
-| 3 | 3.9-5.3 s | **Flow diagram** | "How the **agent** works" | 4 nodes pop in, lines draw themselves, dots travel along them: You ask in plain English → It plans → It edits files and runs commands → You approve each step | A pop per node |
-| 4 | 5.3-6.8 s | **Step 1 of 3** | "Install it". Detail: "One command on Mac, Linux or Windows." | Big "1" + download icon badge pops; progress bar fills segment 1 | Pop, pop |
-| 5 | 6.8-8.2 s | **Step 2 of 3** | "Open your project". Detail: "cd into the folder, then type claude." | Big "2" + folder icon | Pop, pop |
-| 6 | 8.2-9.7 s | **Step 3 of 3** | "Run /init". Detail: "It writes CLAUDE.md, the memory it reads every session." | Big "3" + doc icon | Pop, pop |
-| 7 | 9.7-11.1 s | **Before / after** (EXAMPLE label) | "Fix a small bug": By hand **45 min** vs With Claude Code **10 min** | Two comparison bars grow, one after the other | Two rising tones |
-| 8 | 11.1-12.6 s | **Bar chart** (EXAMPLE label) | "Time saved per task" | 3 bars grow with count-up labels: Fix a bug 35 min · Write tests 25 min · Explain code 15 min | Rising tone + ticks while counting |
-| 9 | 12.6-14.0 s | **Takeaway** | "Start every project with **/init**" + button "Follow for part 2" | Check badge pops, words pop, button springs in. Small footnote: "Needs a paid Claude plan (Pro, Max, Team, Enterprise) or a Console account. Info as of November 2026." | Success chime |
+| 1 | 0.0-2.4 | **Hook** | Kicker: NO LAPTOP NEEDED. "Code with an **AI agent** from your _phone_" | Words pop in; highlight swipe and underline draw; phone, robot and cloud badges pop | Whoosh, word pops |
+| 2 | 2.4-4.8 | **Phone mockup** | "It's in the **Code** tab" | Claude app screen: tab bar with **Code** highlighted, then rows pop in: Repository: my-website · Mode: Plan · "Describe a task…" | Pop per row |
+| 3 | 4.8-7.3 | **Step 1 of 5** | "Open the Code tab" | Big "1" + phone badge. Detail: "In the Claude app, or claude.ai/code in your browser." | Pops |
+| 4 | 7.3-9.7 | **Step 2 of 5** | "Connect GitHub" | Big "2" + key badge. Detail: "Approve once. Private repos need the Claude GitHub App." | Pops |
+| 5 | 9.7-12.1 | **Step 3 of 5** | "Pick a repo" | Big "3" + folder badge. Detail: "Or choose No repository to just ask and explore." | Pops |
+| 6 | 12.1-14.5 | **Step 4 of 5** | "Pick a mode" | Big "4" + shield badge. Detail: "Plan shows you the plan first. Accept edits and Auto just work." | Pops |
+| 7 | 14.5-16.9 | **Step 5 of 5** | "Type the task" | Big "5" + chat badge. Detail: "Plain English. Then hit send." | Pops |
+| 8 | 16.9-20.8 | **Chat mockup** | "Just **ask** it" | Phone chat: You: "Add a dark mode button to my site" → AI: "Plan: 1 add toggle 2 save choice 3 test it. OK?" → You: "Go" → AI: "Done ✓ Tests ran. Branch pushed." | A ding per bubble |
+| 9 | 20.8-23.2 | **Flow diagram** | "What happens **in the cloud**" | Nodes pop, lines draw, dots travel: Your phone → Cloud computer copies your repo → Edits code + runs tests → Pushes a branch → You tap Create PR | A pop per node |
+| 10 | 23.2-25.6 | **Terminal mockup** | "Watch it **work**" | Live log types: `cloning my-website…` ✓ · `editing 3 files…` · `running tests…` ✓ · `pushed branch` ✓ | Keyboard clicks, pops |
+| 11 | 25.6-28.1 | **Checklist** ("Did you know?") | "Lock your phone. It **keeps working**." | ✓ Closing the app doesn't stop the task · ✓ Check back in the Code tab · ✓ Send follow-ups any time | A pop per tick |
+| 12 | 28.1-30.5 | **Before / after** (EXAMPLE) | "Small website fix" | Bars: Wait until you're at a laptop **8 hours** vs From your phone now **15 min** | Rising tones |
+| 13 | 30.5-32.9 | **Bar chart** (EXAMPLE) | "Phone-sized tasks" | Bars with count-ups: Fix a typo 2 min · Add a button 10 min · Update a page 15 min | Rising tone + ticks |
+| 14 | 32.9-35.3 | **Donut** (EXAMPLE) | "Who does the work" | Ring draws: AI agent 80% · You review 20% | Rising tone + ticks |
+| 15 | 35.3-38.2 | **Takeaway** | "Your phone is now a **dev machine**" + button "Follow for part 2" | Check badge, word pops, button. Footnote: "Needs a paid Claude plan (Pro, Max, Ultra, Team or eligible Enterprise seats) and GitHub for repos. Info as of November 2026." | Success chime |
 
 **Caption drafts**
-- **TikTok (106 chars):** `Your first AI coding agent in 3 steps. Save this for later! #claudecode #aiagent #aitips #coding #malaysia`
+- **TikTok:** `No laptop? Run an AI coding agent from your phone. Save this! #claudecode #aiagent #aitips #phonehacks #malaysia`
 - **Facebook:**
-  > Want an AI agent that can actually work inside your project? Here's how to start with Claude Code in 3 steps 🤖
+  > You don't need a laptop to work with an AI coding agent anymore 📱🤖
   >
-  > 1️⃣ Install it: on Mac or Linux run `curl -fsSL https://claude.ai/install.sh | bash` (Windows has its own one-line installer).
-  > 2️⃣ Open your project: `cd` into the folder and type `claude`.
-  > 3️⃣ Run `/init`: it writes a CLAUDE.md file, the project memory it reads at the start of every session.
+  > Claude Code runs on a cloud computer, and you drive it from your phone:
   >
-  > Then just ask in plain English: "find the bug in the login page", "write tests for this file". It plans, edits files and runs commands, and by default it asks before each change.
+  > 1️⃣ Open the **Code** tab in the Claude app (or claude.ai/code in your phone browser).
+  > 2️⃣ Connect GitHub (approve once; private repos need the Claude GitHub App).
+  > 3️⃣ Pick a repo, or "No repository" if you just want to ask and explore.
+  > 4️⃣ Pick a mode: Plan shows you the plan first.
+  > 5️⃣ Type the task in plain English and send.
   >
-  > Note: Claude Code needs a paid Claude plan (Pro, Max, Team or Enterprise) or an Anthropic Console account. The free plan doesn't include it. Times in the video are examples.
+  > It copies your repo, edits the code, runs tests and pushes a branch. Tap Create PR when you're happy. Lock your phone in between: closing the app doesn't stop the task.
   >
-  > What would you ask an AI agent to do first in your project?
+  > Needs a paid Claude plan (Pro, Max, Ultra, Team or eligible Enterprise seats). The free plan doesn't include it. Times in the video are examples.
+  >
+  > What would you build from your phone first?
 
 ---
 
-## Post B: "Did you know?" carousel, "7 Claude Code tricks most people miss"
+## Post B: "Did you know?" carousel, "7 things Claude can do on your phone"
 
-- **Slot:** 5:30 PM, 7 slides, 1080x1350
-- **Template:** `dc3-numbered`: big slide numbers in a side column, drifting particles, lime accent
-- **Rules:** every slide uses a different layout; 2 slides have diagrams/charts (3 and 7); body text is at least 44px; floating icons stay inside the safe zone
+- **Template:** `dc3-numbered` (big slide numbers, drifting particles), lime accent, 7 slides
+- **Rules:** every slide uses a different layout; 2 slides have diagrams/charts; body text is at least 44px
 
 | Slide | Layout | Title | Content |
 |-------|--------|-------|---------|
-| 1 | **Hook** | "Did you know Claude Code can do **this**?" | Kicker: DID YOU KNOW. Sub: "7 tricks most people miss. Swipe right." |
-| 2 | **Big number** | "Plan before it edits" | Big **Shift+Tab**. Caption: "Cycles the modes until you reach Plan mode: it reads and plans, no edits until you approve." |
-| 3 | **Flow diagram** | "Subagents = a mini team" | You give one task → Main agent hands off parts → Subagents work in their own context → Results come back to you |
-| 4 | **Quote card** | "Point at any file with @" | Quote: `Explain the logic in @src/auth.js`. Caption: "Type @ to pick a file. You can paste screenshots too." |
-| 5 | **Step list** | "Undo a wrong turn" | 1. Press Esc twice on an empty prompt · 2. Pick an earlier checkpoint · 3. Restore the code, the chat or both |
-| 6 | **Checklist** | "Plug in your tools (MCP)" | ✓ Add one: `claude mcp add` · ✓ See them: `claude mcp list` · ✓ Manage in a session: `/mcp` |
-| 7 | **Bar chart** (EXAMPLE) | "Ask it to explain the **codebase**" | Bars: Reading it yourself 120 min vs Asking Claude Code 20 min. Caption: "Example timing. Try: 'give me an overview of this codebase'". Footnote: "Info as of November 2026. Source: Claude Code docs, code.claude.com. Times are examples." |
+| 1 | **Hook** | "Your phone can run an **AI agent**" | Kicker: DID YOU KNOW? Sub: "7 things Claude can do on your phone. Swipe right." |
+| 2 | **Big number** | "There's a Code tab" | Big **Code**. Caption: "Claude Code lives in the Claude app. No laptop needed." |
+| 3 | **Flow diagram** | "What happens when you send a task" | Your phone → Cloud computer copies your repo → Edits + tests → Pushes a branch → You tap Create PR |
+| 4 | **Quote card** | "No GitHub? Start anyway" | Quote: "Explain how a login page works, step by step". Caption: "Pick No repository to ask and explore." |
+| 5 | **Checklist** | "Lock your phone, it keeps going" | ✓ Closing the app doesn't stop the task · ✓ Check back in the Code tab · ✓ Send follow-ups any time |
+| 6 | **Comparison** | "Talk instead of type" | **Voice mode**: talk back and forth vs **Dictation**: speak, get text. Caption: "Voice mode is in beta on all plans." |
+| 7 | **Bar chart** (EXAMPLE) | "Small fix, done sooner" | Wait for a laptop 8 hours vs From your phone 15 min. Footnote: "Info as of November 2026. Sources: Claude Code docs, Claude Help Center. Coding needs a paid plan. Times are examples." |
 
-**Caption drafts**
-- **TikTok (110 chars):** `7 Claude Code tricks most people miss. Which one is new to you? #claudecode #aiagent #aitips #coding #techtips`
-- **Facebook:** the 7 tricks written out (Shift+Tab plan mode, subagents, @ files and screenshots, Esc-Esc rewind and /rewind, MCP with claude mcp add, explaining the codebase, plus a bonus: `claude -p "prompt"` for scripts), the same note about paid plans, ending with "Which trick are you trying first?"
+**Caption draft:** `7 things Claude can do on your phone. Which surprised you? #claudecode #aiagent #aitips #phonehacks #techtips`
 
 ---
 
-## Facts used (official docs, checked 28 Nov 2026)
+## Facts used (checked 28 Nov 2026)
 
-| Claim | Doc page |
+| Claim | Source |
 |---|---|
-| Install: `curl -fsSL https://claude.ai/install.sh \| bash` (Mac/Linux/WSL); Windows PowerShell `irm https://claude.ai/install.ps1 \| iex`; npm still works (Node 22+) | code.claude.com/docs/en/setup |
-| Start with `cd your-project` then `claude` | code.claude.com/docs/en/quickstart |
-| Needs Pro, Max, Ultra, Team, Enterprise or Console account; the free plan doesn't include it | code.claude.com/docs/en/setup |
-| `/init` creates CLAUDE.md; CLAUDE.md is loaded at the start of every session | code.claude.com/docs/en/memory |
-| Shift+Tab cycles modes (default → accept edits → plan); plan mode reads and plans, edits blocked until approved; default mode asks before edits and commands | code.claude.com/docs/en/permission-modes |
-| Subagents run in their own context window; defined in `.claude/agents/` | code.claude.com/docs/en/sub-agents |
-| `@` file references; paste or drag in images | code.claude.com/docs/en/common-workflows |
-| Esc twice on an empty prompt opens rewind; `/rewind` restores code and/or conversation | code.claude.com/docs/en/interactive-mode |
-| `claude mcp add`, `claude mcp list`, `/mcp` | code.claude.com/docs/en/mcp |
-| `claude -p "prompt"` runs headless | code.claude.com/docs/en/headless |
-
-**Left out:** prices for Claude plans (not needed and change often), and any claim that plain Esc always stops Claude (the docs say Ctrl+C interrupts).
+| "Claude Code doesn't have a separate mobile app: cloud sessions … live in the **Code** tab in the Claude app"; browser: claude.ai/code | code.claude.com/docs/en/mobile, /claude-code-on-the-web |
+| Cloud sessions on Pro, Max, Ultra, Team; Enterprise with premium or Chat + Claude Code seats; free plan not listed | code.claude.com/docs/en/claude-code-on-the-web |
+| Connect GitHub; private repos need the Claude GitHub App; "No repository" option; pick a repo | code.claude.com/docs/en/web-quickstart |
+| Cloud permission modes: Auto, Accept edits, Plan | code.claude.com/docs/en/web-quickstart |
+| Clones the repo, makes changes, runs tests, pushes a branch; **Create PR** button | code.claude.com/docs/en/web-quickstart |
+| "Closing the tab or navigating away doesn't stop the session" | code.claude.com/docs/en/web-quickstart |
+| Voice mode in beta on all plans incl. iOS/Android; dictation turns speech into a text prompt | support.claude.com/en/articles/11101966-use-voice-mode, support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile |
