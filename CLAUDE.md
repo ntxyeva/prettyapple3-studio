@@ -85,6 +85,14 @@ Malaysia. Timezone: MYT (UTC+08:00).
   @remotion/noise, @remotion/transitions and
   @remotion/google-fonts. Draw all icons in code as SVG. Do
   not download assets.
+- Real Claude app screenshots / screen recordings (approved by
+  the owner, 28 Nov 2026): only ones the owner uploads to
+  assets/screens/ from their own device or account. Never take
+  images from Anthropic's docs or website. Blur or crop any
+  personal info (email, chat history, private repo names).
+  Show them inside PhoneMockup with zooms, highlight rings and
+  tap pulses. Add to the caption: "Screens from the Claude app,
+  [Month Year]. Not affiliated with Anthropic."
 - Build a template library under templates/: at least 6 video
   and 4 carousel templates per theme. In any 3-day batch, no
   two posts may share the same template, layout, accent color
