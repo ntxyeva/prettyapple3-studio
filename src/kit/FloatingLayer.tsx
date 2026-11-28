@@ -44,7 +44,9 @@ export const FloatingLayer: React.FC<{
   seed?: string;
   bounds?: 'full' | 'safe';
   intensity?: number;
-}> = ({theme, items, count = 14, seed = 'float', bounds = 'full', intensity = 1}) => {
+  opacityScale?: number;
+  sizeScale?: number;
+}> = ({theme, items, count = 14, seed = 'float', bounds = 'full', intensity = 1, opacityScale = 1, sizeScale = 1}) => {
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
   const list = items ?? FLOAT_PRESETS[theme.name];
@@ -63,7 +65,7 @@ export const FloatingLayer: React.FC<{
         // front and mid items hug the left/right edges; only faint back items roam the middle
         const band = i % 3 === 0 ? 1 : i % 3 === 1 ? 0.24 : 0.16;
         const edge = band === 1 ? r('x') : r('side') < 0.5 ? r('x') * band : 1 - band + r('x') * band;
-        const base = 110 * depth.scale;
+        const base = 110 * depth.scale * sizeScale;
         const x = box.x0 + edge * (box.x1 - box.x0 - base);
         const yBase = box.y0 + r('y') * (box.y1 - box.y0 - base);
         const amp = (18 + 26 * r('amp')) * depth.speed * intensity;
@@ -77,7 +79,7 @@ export const FloatingLayer: React.FC<{
               left: x,
               top: y,
               transform: `rotate(${rot}deg)`,
-              opacity: depth.opacity,
+              opacity: depth.opacity * opacityScale,
               filter: depth.blur ? `blur(${depth.blur}px)` : undefined,
             }}
           >

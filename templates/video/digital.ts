@@ -1,0 +1,59 @@
+import type {VideoTemplateDef} from '../../src/engine/types';
+
+/**
+ * Theme B (digital) video templates. Each has its own layout, scene order, background,
+ * accent variant and transition set (6 transitions, each used at most twice).
+ * Every template includes: hook in the first second, 2+ data visuals, a flow diagram,
+ * a UI mockup (phone chat or terminal), kinetic text, step counter scenes, a before/after
+ * comparison, and a takeaway. Scene lengths are in beats of the chosen track.
+ */
+export const DIGITAL_VIDEO_TEMPLATES: VideoTemplateDef[] = [
+  {
+    id: 'dv1-agent-chat', theme: 'digital', name: 'Agent Chat', layout: 'left', background: 'dots', accentVariant: 0, floatSeed: 'dv1',
+    transitions: ['slide', 'wipe', 'zoom', 'glitch', 'push', 'mask-iris'],
+    scenes: [
+      {kind: 'hook', beats: 4}, {kind: 'chat', beats: 5}, {kind: 'step', beats: 3, step: 0}, {kind: 'step', beats: 3, step: 1},
+      {kind: 'flow', beats: 4}, {kind: 'step', beats: 3, step: 2}, {kind: 'bars', beats: 4}, {kind: 'compare', beats: 4}, {kind: 'takeaway', beats: 4},
+    ],
+  },
+  {
+    id: 'dv2-terminal-run', theme: 'digital', name: 'Terminal Run', layout: 'card', background: 'grid', accentVariant: 1, floatSeed: 'dv2',
+    transitions: ['glitch', 'clock-wipe', 'slide-up', 'wipe-diagonal', 'flip', 'fade'],
+    scenes: [
+      {kind: 'hook', beats: 4}, {kind: 'terminal', beats: 5}, {kind: 'flow', beats: 4}, {kind: 'step', beats: 3, step: 0}, {kind: 'step', beats: 3, step: 1},
+      {kind: 'step', beats: 3, step: 2}, {kind: 'donut', beats: 4, optional: true}, {kind: 'compare', beats: 4}, {kind: 'bars', beats: 4}, {kind: 'takeaway', beats: 4},
+    ],
+  },
+  {
+    id: 'dv3-phone-tutorial', theme: 'digital', name: 'Phone Tutorial', layout: 'center', background: 'particles', accentVariant: 0, floatSeed: 'dv3',
+    transitions: ['push', 'mask-iris', 'cube', 'zoom', 'wipe', 'slide-up'],
+    scenes: [
+      {kind: 'hook', beats: 4}, {kind: 'step', beats: 3, step: 0}, {kind: 'chat', beats: 5}, {kind: 'step', beats: 3, step: 1}, {kind: 'step', beats: 3, step: 2},
+      {kind: 'compare', beats: 4}, {kind: 'flow', beats: 4}, {kind: 'line', beats: 4, optional: true}, {kind: 'takeaway', beats: 4},
+    ],
+  },
+  {
+    id: 'dv4-before-after', theme: 'digital', name: 'Before / After', layout: 'band', background: 'blobs', accentVariant: 1, floatSeed: 'dv4',
+    transitions: ['wipe-diagonal', 'zoom', 'clock-wipe', 'slide', 'glitch', 'cube'],
+    scenes: [
+      {kind: 'hook', beats: 4}, {kind: 'compare', beats: 4}, {kind: 'step', beats: 3, step: 0}, {kind: 'terminal', beats: 5}, {kind: 'step', beats: 3, step: 1},
+      {kind: 'step', beats: 3, step: 2}, {kind: 'bars', beats: 4}, {kind: 'flow', beats: 4}, {kind: 'counters', beats: 3, optional: true}, {kind: 'takeaway', beats: 4},
+    ],
+  },
+  {
+    id: 'dv5-tool-stack', theme: 'digital', name: 'Tool Stack', layout: 'bold', background: 'dots', accentVariant: 1, floatSeed: 'dv5',
+    transitions: ['flip', 'slide-up', 'mask-iris', 'wipe', 'fade', 'push'],
+    scenes: [
+      {kind: 'hook', beats: 4}, {kind: 'flow', beats: 4}, {kind: 'step', beats: 3, step: 0}, {kind: 'chat', beats: 5}, {kind: 'step', beats: 3, step: 1},
+      {kind: 'bars', beats: 4}, {kind: 'step', beats: 3, step: 2}, {kind: 'donut', beats: 4, optional: true}, {kind: 'compare', beats: 4}, {kind: 'checklist', beats: 4, optional: true}, {kind: 'takeaway', beats: 4},
+    ],
+  },
+  {
+    id: 'dv6-dashboard', theme: 'digital', name: 'Dashboard', layout: 'split', background: 'grid', accentVariant: 0, floatSeed: 'dv6',
+    transitions: ['cube', 'glitch', 'fade', 'clock-wipe', 'slide', 'wipe-diagonal'],
+    scenes: [
+      {kind: 'hook', beats: 4}, {kind: 'counters', beats: 3, optional: true}, {kind: 'terminal', beats: 5}, {kind: 'step', beats: 3, step: 0}, {kind: 'step', beats: 3, step: 1},
+      {kind: 'line', beats: 4, optional: true}, {kind: 'step', beats: 3, step: 2}, {kind: 'flow', beats: 4}, {kind: 'compare', beats: 4}, {kind: 'bars', beats: 4}, {kind: 'takeaway', beats: 4},
+    ],
+  },
+];

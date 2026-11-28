@@ -16,6 +16,7 @@
   },
   "include": [
     "src",
+    "templates",
     "remotion.config.ts"
   ]
 }

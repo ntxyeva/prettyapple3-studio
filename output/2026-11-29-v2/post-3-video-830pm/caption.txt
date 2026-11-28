@@ -1,0 +1,32 @@
+=== TIKTOK (8:30 PM MYT, Sun 29 Nov 2026) ===
+Rental yield maths before you buy. General info, not financial or legal advice. #rentalyield #hartanah #klangvalley #condo #invest
+
+=== FACEBOOK PAGE ===
+Is that condo actually a good rental? Do this maths before you buy 🧮
+
+1️⃣ Gross yield = yearly rent / price x 100
+Example: RM1,600 a month on a RM400,000 unit
+RM1,600 x 12 = RM19,200 a year
+RM19,200 / RM400,000 x 100 = 4.8% gross
+
+2️⃣ Net yield: take off your yearly holding costs first.
+Maintenance fee and sinking fund, quit rent, assessment, insurance, repairs. Say they add up to RM4,800 a year:
+(RM19,200 - RM4,800) / RM400,000 x 100 = 3.6% net
+
+3️⃣ Plan for empty months. One vacant month a year:
+(RM17,600 - RM4,800) / RM400,000 x 100 = 3.2% net
+
+4️⃣ Compare the net yield with your loan interest rate, and check the commute: how far is the unit from the nearest MRT or LRT station?
+
+These are example figures only, not market data. Plug in the real rent, price and fees for the unit you're looking at.
+Figures as of November 2026.
+General info, not financial or legal advice.
+
+What net yield would make a unit worth buying for you?
+
+=== SOURCES ===
+- No external market figures used. All yield numbers are a worked example, calculated in the post.
+- Route map is schematic (not to scale). MRT Kajang Line station order Batu 11 Cheras (KG30), Bukit Dukung (KG31), Sungai Jernih (KG33), Stadium Kajang (KG34), Kajang (KG35): MRT Corp station list (https://www.mymrt.com.my/projects/kajang-line/stations/, via search; the page blocks automated reading) and Wikipedia station pages (https://en.wikipedia.org/wiki/Kajang_Line).
+
+=== NOTES ===
+- Music: original generated track "Sunday Window" (p2-sunday-window, 87 BPM). Template pv3-yield-maths, amber accent.

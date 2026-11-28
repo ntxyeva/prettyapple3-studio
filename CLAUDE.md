@@ -130,6 +130,20 @@ Malaysia. Timezone: MYT (UTC+08:00).
   src/carousel, colours and safe zone in src/theme.ts.
 - Wrap words in *stars* in a title to colour them with the
   theme accent. Set debugSafeZone: true to outline the safe zone.
+- Kit + template pipeline (tested 2026-11-28), used for all new
+  posts. Define each post in src/content/posts.ts (template id,
+  trackId, accentVariant, fit range, content), then:
+  - Video: `npx remotion render src/index.ts <postId> <out>/video.mp4 --codec=h264 --crf=27`
+    then ALWAYS `python3 src/audio/finalize.py <out>/video.mp4`
+    (loudness -14 LUFS, AAC 44.1 kHz stereo, runs the checks).
+  - Carousel slide: `npx remotion still src/index.ts <postId>-slide-01 <out>/slide-01.png`
+    (slides are 241-frame compositions frozen at their final state).
+  - Use fit [12, 15] for the 12 PM video and [15, 18] for 8:30 PM.
+  - Regenerate audio only if the generators change: `npm run audio:generate`.
+  - Template tests: compositions `tpl-<templateId>` and
+    `tpl-<templateId>-slide-NN`; kit test `KitShowcaseDigital`.
+  - Google Fonts load at render time through HTTPS_PROXY
+    (remotion.config.ts passes it to the render browser).
 
 ## 6. Audio
 - Every video has music plus sound effects, baked into the MP4

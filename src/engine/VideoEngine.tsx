@@ -1,0 +1,152 @@
+import {TransitionSeries} from '@remotion/transitions';
+import React from 'react';
+import {AbsoluteFill, CalculateMetadataFunction, Freeze, useCurrentFrame} from 'remotion';
+import {beatFrame, sceneTimeline} from '../audio/beats';
+import {SfxCue, whooshFx} from '../audio/sfx';
+import {Soundtrack} from '../audio/Soundtrack';
+import {getTrack} from '../audio/tracks';
+import {Watermark} from '../components';
+import {getTheme, SAFE_ZONE, VIDEO} from '../theme';
+import {AccentVariant, Background, FloatingLayer, kitTheme, makeTransition, ProgressSteps} from '../kit';
+import {SCENES, SceneCtx, sceneCues} from './scenes';
+import type {SceneSpec, VideoContent, VideoTemplateDef} from './types';
+
+export type VideoEngineProps = {
+  template: VideoTemplateDef;
+  content: VideoContent;
+  trackId: string;
+  accentVariant?: AccentVariant;
+  maxSeconds?: number; // optional cap (used for 3-second template tests)
+  fit?: [number, number]; // target duration range in seconds, e.g. [12, 15] for the 12 PM slot
+};
+
+/**
+ * Fit scene lengths (in beats) into a target duration range in seconds.
+ * Scenes never go below ~1.5 s (digital 3 beats, property 2 beats) or above ~2.5 s.
+ * If still too long, optional scenes are dropped (never the hook or takeaway).
+ */
+export const fitScenes = (template: VideoTemplateDef, bpm: number, fit?: [number, number]): SceneSpec[] => {
+  let scenes = template.scenes.map((s) => ({...s}));
+  if (!fit) return scenes;
+  const sec = (b: number) => (b * 60) / bpm;
+  const minB = Math.ceil((1.45 * bpm) / 60);
+  const maxB = Math.floor((2.5 * bpm) / 60);
+  const total = () => sec(scenes.reduce((a, s) => a + s.beats, 0));
+  scenes.forEach((s) => (s.beats = Math.max(minB, Math.min(s.kind === 'chat' || s.kind === 'terminal' ? maxB : maxB, s.beats))));
+  while (total() > fit[1]) {
+    const shrinkable = scenes.filter((s) => s.beats > minB && s.kind !== 'chat' && s.kind !== 'terminal').sort((a, b) => b.beats - a.beats)[0];
+    if (shrinkable) {
+      shrinkable.beats -= 1;
+      continue;
+    }
+    const idx = scenes.map((s, i) => ({s, i})).reverse().find((x) => x.s.optional)?.i;
+    if (idx === undefined) break;
+    scenes = scenes.filter((_, i) => i !== idx);
+  }
+  while (total() < fit[0]) {
+    const grow = scenes.filter((s) => s.beats < maxB).sort((a, b) => a.beats - b.beats)[0];
+    if (!grow) break;
+    grow.beats += 1;
+  }
+  return scenes;
+};
+
+/** Scene layout on the beat grid. Every scene starts on a beat; transitions start on that beat. */
+export const planVideo = (template: VideoTemplateDef, trackId: string, fit?: [number, number]) => {
+  const g = {bpm: getTrack(trackId).bpm, fps: VIDEO.fps};
+  const fpb = (g.fps * 60) / g.bpm;
+  const scenes = fitScenes(template, g.bpm, fit);
+  const slots = sceneTimeline(g, scenes.map((s) => s.beats));
+  const T = Math.max(8, Math.round(fpb / 2)); // transition length: half a beat
+  const total = beatFrame(g, scenes.reduce((a, s) => a + s.beats, 0));
+  return {g, fpb, scenes, slots, T, total};
+};
+
+export const calculateEngineMetadata: CalculateMetadataFunction<VideoEngineProps> = ({props}) => {
+  const {total} = planVideo(props.template, props.trackId, props.fit);
+  const cap = props.maxSeconds ? Math.round(props.maxSeconds * VIDEO.fps) : Infinity;
+  return {durationInFrames: Math.min(total, cap), fps: VIDEO.fps, width: VIDEO.width, height: VIDEO.height};
+};
+
+/** Background + floating layer that keep moving continuously across scene cuts. */
+const Backdrop: React.FC<{ctx: SceneCtx; offset: number; template: VideoTemplateDef}> = ({ctx, offset, template}) => (
+  <Shift offset={offset}>
+    <Background theme={ctx.t} variant={template.background} seed={template.floatSeed} />
+    <FloatingLayer theme={ctx.t} seed={template.floatSeed} count={14} />
+  </Shift>
+);
+
+// Re-maps the local frame so moving backgrounds don't restart at each scene.
+const Shift: React.FC<{offset: number; children: React.ReactNode}> = ({offset, children}) => {
+  const frame = useCurrentFrame();
+  return <FrameOffset frame={frame + offset}>{children}</FrameOffset>;
+};
+const FrameOffset: React.FC<{frame: number; children: React.ReactNode}> = ({frame, children}) => (
+  <Freeze frame={frame} active>
+    {children}
+  </Freeze>
+);
+
+export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trackId, accentVariant, fit}) => {
+  const t = kitTheme(template.theme, accentVariant ?? template.accentVariant);
+  const {fpb, slots, T, scenes} = planVideo(template, trackId, fit);
+  const frame = useCurrentFrame();
+  const n = scenes.length;
+
+  const ctxFor = (i: number): SceneCtx => ({
+    t,
+    c: content,
+    layout: template.layout,
+    fpb,
+    dur: slots[i].durationInFrames,
+    spec: scenes[i],
+    index: i,
+    isLast: i === n - 1,
+  });
+
+  // sound: whoosh on every transition, scene-specific cues offset to the scene start
+  const cues: SfxCue[] = [];
+  slots.forEach((s, i) => {
+    if (i > 0) cues.push({sfx: whooshFx(i), frame: s.from, volume: 0.8});
+    sceneCues(ctxFor(i)).forEach((c) => cues.push({...c, frame: c.frame + s.from}));
+  });
+
+  // step counter (digital): "Step x of N", advancing when each step scene starts
+  const stepScenes = scenes.map((s, i) => ({s, i})).filter((x) => x.s.kind === 'step');
+  const reached = stepScenes.filter((x) => frame >= slots[x.i].from);
+  const currentStep = Math.max(1, reached.length);
+  const lastStepStart = reached.length ? slots[reached[reached.length - 1].i].from : 0;
+
+  return (
+    <AbsoluteFill style={{backgroundColor: t.bg}}>
+      <TransitionSeries>
+        {slots.flatMap((s, i) => {
+          const Scene = SCENES[scenes[i].kind];
+          const ctx = ctxFor(i);
+          const seq = (
+            <TransitionSeries.Sequence key={`s${i}`} durationInFrames={s.durationInFrames + (i < n - 1 ? T : 0)}>
+              <AbsoluteFill>
+                <Backdrop ctx={ctx} offset={s.from} template={template} />
+                <AbsoluteFill style={{padding: `${SAFE_ZONE.top}px ${SAFE_ZONE.right}px ${SAFE_ZONE.bottom}px ${SAFE_ZONE.left}px`}}>
+                  <div style={{position: 'relative', width: '100%', height: '100%'}}>
+                    <Scene ctx={ctx} />
+                  </div>
+                </AbsoluteFill>
+              </AbsoluteFill>
+            </TransitionSeries.Sequence>
+          );
+          if (i === n - 1) return [seq];
+          const name = template.transitions[i % template.transitions.length];
+          return [seq, <TransitionSeries.Transition key={`t${i}`} {...makeTransition(name, T, {width: VIDEO.width, height: VIDEO.height})} />];
+        })}
+      </TransitionSeries>
+      {t.name === 'digital' && stepScenes.length ? (
+        <div style={{position: 'absolute', left: SAFE_ZONE.left, top: SAFE_ZONE.top, width: VIDEO.width - SAFE_ZONE.left - SAFE_ZONE.right}}>
+          <ProgressSteps theme={t} total={stepScenes.length} current={currentStep} start={lastStepStart} width={VIDEO.width - SAFE_ZONE.left - SAFE_ZONE.right} />
+        </div>
+      ) : null}
+      <Watermark theme={getTheme(template.theme)} />
+      <Soundtrack trackId={trackId} cues={cues} />
+    </AbsoluteFill>
+  );
+};

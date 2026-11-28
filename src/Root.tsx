@@ -8,6 +8,13 @@ import {SLIDE, VIDEO} from './theme';
 import {VideoProps, VideoTemplate, calculateVideoMetadata} from './video/VideoTemplate';
 import {AudioTest} from './audio/AudioTest';
 import {KitShowcase} from './kit/KitShowcase';
+import {VideoEngine, calculateEngineMetadata} from './engine/VideoEngine';
+import {SLIDE_FRAMES, SlideEngine} from './engine/CarouselEngine';
+import {
+  DIGITAL_CAROUSEL_TEMPLATES, DIGITAL_VIDEO_TEMPLATES, PROPERTY_CAROUSEL_TEMPLATES, PROPERTY_VIDEO_TEMPLATES,
+  SAMPLE_DIGITAL_CAROUSEL, SAMPLE_DIGITAL_VIDEO, SAMPLE_PROPERTY_CAROUSEL, SAMPLE_PROPERTY_VIDEO,
+} from '../templates';
+import {POSTS} from './content/posts';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -65,6 +72,32 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={90} defaultProps={{theme: 'digital' as const}} />
     <Composition id="KitShowcaseProperty" component={KitShowcase} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps}
       durationInFrames={90} defaultProps={{theme: 'property' as const}} />
+
+    {/* Template library tests: tpl-<id> (video) and tpl-<id>-slide-NN (carousel), with placeholder content */}
+    {[...DIGITAL_VIDEO_TEMPLATES, ...PROPERTY_VIDEO_TEMPLATES].map((tpl, i) => (
+      <Composition key={tpl.id} id={`tpl-${tpl.id}`} component={VideoEngine} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps}
+        durationInFrames={300} calculateMetadata={calculateEngineMetadata}
+        defaultProps={{template: tpl, content: tpl.theme === 'digital' ? SAMPLE_DIGITAL_VIDEO : SAMPLE_PROPERTY_VIDEO,
+          trackId: (tpl.theme === 'digital' ? ['d1-neon-run', 'd2-pixel-rush', 'd3-bright-loop', 'd4-click-clack'] : ['p1-morning-keys', 'p2-sunday-window', 'p3-quiet-street', 'p4-soft-commute'])[i % 4]}} />
+    ))}
+    {[...DIGITAL_CAROUSEL_TEMPLATES, ...PROPERTY_CAROUSEL_TEMPLATES].flatMap((tpl) => {
+      const content = tpl.theme === 'digital' ? SAMPLE_DIGITAL_CAROUSEL : SAMPLE_PROPERTY_CAROUSEL;
+      return content.slides.map((_, i) => (
+        <Composition key={`${tpl.id}-${i}`} id={`tpl-${tpl.id}-slide-${pad(i + 1)}`} component={SlideEngine} width={SLIDE.width} height={SLIDE.height}
+          fps={VIDEO.fps} durationInFrames={SLIDE_FRAMES} defaultProps={{template: tpl, content, index: i}} />
+      ));
+    })}
+
+    {/* Published posts built with the template library (src/content/posts.ts) */}
+    {POSTS.flatMap((post) =>
+      post.kind === 'video'
+        ? [<Composition key={post.id} id={post.id} component={VideoEngine} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps}
+            durationInFrames={300} calculateMetadata={calculateEngineMetadata} defaultProps={post.props} />]
+        : post.props.content.slides.map((_, i) => (
+            <Composition key={`${post.id}-${i}`} id={`${post.id}-slide-${pad(i + 1)}`} component={SlideEngine} width={SLIDE.width} height={SLIDE.height}
+              fps={VIDEO.fps} durationInFrames={SLIDE_FRAMES} defaultProps={{...post.props, index: i}} />
+          )),
+    )}
 
     {/* Named videos from src/content/videos.ts */}
     {Object.entries(videos).map(([id, props]) => (
