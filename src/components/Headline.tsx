@@ -2,10 +2,35 @@ import React from 'react';
 import {Theme} from '../theme';
 import {enterStyle, useEnter} from './motion';
 
+type Run = {text: string; accent: boolean};
+type Word = Run[];
+
+/**
+ * Split a title into words, each made of runs. Text between *stars* is accented.
+ * Stars can sit anywhere: "*two words*", "*word*:" and "RM*0*" all work.
+ */
+export const parseAccent = (text: string): Word[] => {
+  const words: Word[] = [[]];
+  let accent = false;
+  for (const ch of text) {
+    if (ch === '*') {
+      accent = !accent;
+    } else if (ch === ' ') {
+      if (words[words.length - 1].length) words.push([]);
+    } else {
+      const word = words[words.length - 1];
+      const last = word[word.length - 1];
+      if (last && last.accent === accent) last.text += ch;
+      else word.push({text: ch, accent});
+    }
+  }
+  return words.filter((w) => w.length);
+};
+
 /**
  * property: whole lines slide up from behind a mask (clean line reveal).
- * digital: kinetic word pops, one word every few frames. Wrap a word in *stars*
- * to paint it with the accent colour.
+ * digital: kinetic word pops, one word every few frames.
+ * Wrap text in *stars* to paint it with the accent colour.
  */
 export const Headline: React.FC<{
   theme: Theme;
@@ -13,16 +38,7 @@ export const Headline: React.FC<{
   delay?: number;
   fontSize?: number;
 }> = ({theme, text, delay = 0, fontSize = 92}) => {
-  // "*...*" may span several words: mark every word inside the stars as accented.
-  let inAccent = false;
-  const words = text.split(' ').map((raw) => {
-    const opens = raw.startsWith('*');
-    const closes = raw.endsWith('*') && (raw.length > 1 || inAccent);
-    const accent = inAccent || opens;
-    if (opens) inAccent = true;
-    if (closes) inAccent = false;
-    return {word: raw.replace(/^\*|\*$/g, ''), accent};
-  });
+  const words = parseAccent(text);
   const base: React.CSSProperties = {
     fontFamily: theme.headingFont,
     fontWeight: theme.headingWeight,
@@ -32,23 +48,26 @@ export const Headline: React.FC<{
     color: theme.text,
     margin: 0,
   };
-  const wordColor = (w: Word) => (w.accent ? theme.accent : undefined);
+  const renderWord = (w: Word) =>
+    w.map((r, j) => (
+      <span key={j} style={{color: r.accent ? theme.accent : undefined}}>
+        {r.text}
+      </span>
+    ));
 
   if (theme.name === 'property') {
-    return <PropertyHeadline theme={theme} words={words} base={base} delay={delay} wordColor={wordColor} />;
+    return <PropertyHeadline theme={theme} words={words} base={base} delay={delay} renderWord={renderWord} />;
   }
   return (
     <h1 style={{...base, display: 'flex', flexWrap: 'wrap', columnGap: fontSize * 0.25}}>
       {words.map((w, i) => (
         <PopWord key={i} theme={theme} delay={delay + i * 3}>
-          <span style={{color: wordColor(w)}}>{w.word}</span>
+          {renderWord(w)}
         </PopWord>
       ))}
     </h1>
   );
 };
-
-type Word = {word: string; accent: boolean};
 
 const PopWord: React.FC<{theme: Theme; delay: number; children: React.ReactNode}> = ({theme, delay, children}) => {
   const p = useEnter(theme, delay);
@@ -60,15 +79,15 @@ const PropertyHeadline: React.FC<{
   words: Word[];
   base: React.CSSProperties;
   delay: number;
-  wordColor: (w: Word) => string | undefined;
-}> = ({theme, words, base, delay, wordColor}) => {
+  renderWord: (w: Word) => React.ReactNode;
+}> = ({theme, words, base, delay, renderWord}) => {
   const p = useEnter(theme, delay, 22);
   return (
     <h1 style={{...base, overflow: 'hidden', paddingBottom: 8}}>
       <span style={{display: 'block', transform: `translateY(${(1 - p) * 110}%)`, opacity: p}}>
         {words.map((w, i) => (
-          <span key={i} style={{color: wordColor(w)}}>
-            {w.word}
+          <span key={i}>
+            {renderWord(w)}
             {i < words.length - 1 ? ' ' : ''}
           </span>
         ))}

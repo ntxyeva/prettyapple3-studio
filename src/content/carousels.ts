@@ -104,4 +104,114 @@ export const carousels: Carousel[] = [
       },
     ],
   },
+  // ---- 2026-11-30 (Mon) 5:30 PM ----
+  {
+    id: 'post-2-2026-11-30',
+    theme: 'digital',
+    slides: [
+      {kicker: 'AI At Work', title: '5 AI prompts that save you time *this week*', body: 'Copy, paste, done. Swipe ->'},
+      {
+        kicker: 'Prompt 1',
+        title: 'Plan the week',
+        quote: '"Here are my tasks and meetings. Build a Monday to Friday plan with my hardest work in the mornings."',
+        body: 'Copy this prompt into any AI chat app.',
+      },
+      {
+        kicker: 'Prompt 2',
+        title: 'Write the email',
+        quote: '"Draft a polite reply: yes, but I need until Friday. Keep it under 80 words."',
+        body: 'Copy this prompt into any AI chat app.',
+      },
+      {
+        kicker: 'Prompt 3',
+        title: 'Shrink the meeting',
+        quote: '"Turn these notes into decisions, owners and deadlines."',
+        body: 'Copy this prompt into any AI chat app.',
+      },
+      {
+        kicker: 'Prompt 4',
+        title: 'Learn it fast',
+        quote: '"Explain [topic] like I am new to it, then quiz me with 3 questions."',
+        body: 'Copy this prompt into any AI chat app.',
+      },
+      {
+        kicker: 'Prompt 5',
+        title: 'BM to English (and back)',
+        quote: '"Translate this into natural Bahasa Melayu with a friendly tone."',
+        body: 'Copy this prompt into any AI chat app.',
+      },
+      {
+        kicker: 'House Rules',
+        title: 'Use AI at work *safely*',
+        bullets: [
+          'Never paste passwords, IC numbers or confidential data',
+          'Check every fact and number',
+          'Edit the result so it sounds like you',
+        ],
+      },
+    ],
+  },
+  // ---- 2026-12-01 (Tue) 5:30 PM ----
+  // Sources: CIMB "Understanding DSR" guide (formula, net income, commitments,
+  // benchmark table); BNM via FMT (banks set their own DSR level).
+  {
+    id: 'post-2-2026-12-01',
+    theme: 'property',
+    slides: [
+      {
+        kicker: 'Home Loan Basics',
+        title: 'Will the bank say yes? Check your *DSR*',
+        body: 'One number banks check before approving your home loan. Swipe ->',
+      },
+      {
+        kicker: 'The Formula',
+        title: 'What is DSR?',
+        quote: 'DSR = monthly debt repayments / net monthly income x 100',
+        body: 'It shows how much of your pay already goes to debt.',
+        bullets: ['Net income = take-home pay after EPF, SOCSO and tax'],
+      },
+      {
+        kicker: 'What Counts',
+        title: 'Debts banks add up',
+        bullets: [
+          'Home and car loan instalments',
+          'Personal loans',
+          'Credit card minimum payments',
+          'PTPTN',
+          'BNPL and other instalments',
+        ],
+      },
+      {
+        kicker: 'Worked Example',
+        title: 'Take-home pay *RM5,000*',
+        bullets: [
+          'Now: car RM700 + PTPTN RM200 + card RM100 = RM1,000 (20%)',
+          'Add a RM1,800 home loan instalment',
+          'New DSR: RM2,800 / RM5,000 = 56%',
+        ],
+      },
+      {
+        kicker: 'Typical, Varies By Bank',
+        title: 'What banks like to see',
+        bullets: [
+          'Below 40%: excellent',
+          '40% to 60%: good',
+          '60% to 70%: may need more income proof',
+          'Above 70%: high risk of rejection',
+        ],
+      },
+      {
+        kicker: 'Before You Apply',
+        title: 'Lower your DSR',
+        bullets: [
+          'Clear small loans and BNPL first',
+          'Pay down credit card balances',
+          'Check your CCRIS report',
+          'Declare stable extra income',
+        ],
+        footnote:
+          'Figures as of November 2026. Sources: CIMB, Bank Negara Malaysia. Limits vary by bank. General info, not financial advice.',
+      },
+    ],
+  },
 ];

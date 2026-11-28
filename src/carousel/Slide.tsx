@@ -10,6 +10,7 @@ export type SlideProps = {
   kicker?: string;
   title: string; // wrap a word in *stars* for accent colour
   body?: string;
+  quote?: string; // large text in a themed card: prompts, formulas, key lines
   bullets?: string[];
   stat?: {value: string; label: string};
   footnote?: string; // use on the last slide: "Figures as of [Month Year]"
@@ -30,6 +31,7 @@ const SlideInner: React.FC<SlideProps> = ({
   kicker,
   title,
   body,
+  quote,
   bullets,
   stat,
   footnote,
@@ -65,6 +67,21 @@ const SlideInner: React.FC<SlideProps> = ({
               </div>
               <div style={{fontFamily: theme.bodyFont, fontSize: 28, color: theme.secondary, lineHeight: 1.25}}>
                 {stat.label}
+              </div>
+            </Card>
+          ) : null}
+          {quote ? (
+            <Card theme={theme} style={{padding: '32px 36px'}}>
+              <div
+                style={{
+                  fontFamily: theme.bodyFont,
+                  fontWeight: digital ? 700 : 600,
+                  fontSize: 44,
+                  lineHeight: 1.3,
+                  color: theme.text,
+                }}
+              >
+                {quote}
               </div>
             </Card>
           ) : null}

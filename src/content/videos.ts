@@ -48,4 +48,62 @@ export const videos: Record<string, VideoProps> = {
     cta: 'Save this maths',
     footnote: 'Example figures only, not market data. Figures as of November 2026. General info, not financial advice.',
   },
+  // ---- 2026-11-30 (Mon) ----
+  // Source: DBKL FAQ, Assessment Tax (Annual Value x rate; example RM13,200 x 4%).
+  'post-1-2026-11-30': {
+    theme: 'property',
+    durationInSeconds: 14,
+    kicker: 'Homeowner Bills',
+    title: 'Quit rent vs *assessment*: not the same bill',
+    points: [
+      {label: 'Quit rent (cukai tanah): land tax to your state land office'},
+      {label: 'Assessment (cukai taksiran): to your local council, e.g. DBKL, MBPJ'},
+      {label: 'DBKL example: annual value RM13,200 x 4%', value: 'RM528 a year'},
+      {label: 'Neither one is your maintenance fee'},
+    ],
+    cta: 'Check both due dates',
+    footnote: 'Example from the DBKL FAQ. Rates vary by council. Figures as of November 2026. General info, not financial advice.',
+  },
+  'post-3-2026-11-30': {
+    theme: 'digital',
+    durationInSeconds: 16,
+    kicker: 'Phone Hack',
+    title: 'Copy text from *any photo*',
+    points: [
+      {label: 'iPhone: open the photo, press and hold the text, tap Copy'},
+      {label: 'Android: open Google Lens on the photo, tap Text, then Copy'},
+      {label: 'Paste into WhatsApp, Notes or a translator'},
+      {label: 'Try it on menus, receipts, whiteboards and signs'},
+    ],
+    cta: 'Follow for more phone hacks',
+  },
+  // ---- 2026-12-01 (Tue) ----
+  'post-1-2026-12-01': {
+    theme: 'digital',
+    durationInSeconds: 14,
+    kicker: 'AI How-To',
+    title: 'Get the key points of a long PDF *fast*',
+    points: [
+      {label: 'Open a free AI chat app (ChatGPT, Gemini or Copilot)'},
+      {label: 'Upload the PDF'},
+      {label: 'Ask: "Summarise this in 5 bullet points"'},
+      {label: 'Ask: "List every deadline and amount"'},
+      {label: 'Check key numbers against the original'},
+    ],
+    cta: 'Save for your next long PDF',
+  },
+  'post-3-2026-12-01': {
+    theme: 'property',
+    durationInSeconds: 17,
+    kicker: 'Condo Viewing',
+    title: 'Check these *before* you sign',
+    points: [
+      {label: 'Run the taps and shower: check water pressure'},
+      {label: 'Test phone signal in every room'},
+      {label: 'Visit again at night: listen for road and train noise'},
+      {label: 'Read the notice board: lifts, repairs, arrears'},
+      {label: 'Ask for the latest maintenance and sinking fund bill'},
+    ],
+    cta: 'Save for your next viewing',
+  },
 };
