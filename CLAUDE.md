@@ -32,13 +32,73 @@ Malaysia. Timezone: MYT (UTC+08:00).
 - Motion: snappy spring (damping 12, stiffness 180), kinetic
   word pops, animated progress bars.
 
-## 3. Daily schedule (MYT, UTC+08:00)
+## 3. Variety and richness rules
+- Videos have 8-12 scenes. A new visual beat every 1.5-2.5
+  seconds. Hook in the first second. No static screen longer
+  than 2.5 seconds.
+- Every video must contain ALL of these:
+  1. At least 2 animated data visuals (bar chart that grows,
+     line chart that draws itself, donut or progress ring,
+     counter that counts up, before/after comparison bars).
+  2. A self-drawing diagram or flowchart: nodes pop in, lines
+     draw with SVG stroke-dashoffset, dots travel along the
+     lines.
+  3. Floating elements in the background on EVERY scene:
+     icons, emoji-style SVG shapes, tool logos drawn as simple
+     SVG badges, chat bubbles, coins, sparkles, code snippets.
+     They drift up and down with sine motion, rotate slowly,
+     and sit at different depths (parallax: front layer faster
+     and bigger, back layer slower, smaller and blurred).
+  4. A UI mockup: phone with a chat or app screen, a terminal
+     with typing text, or a dashboard card.
+  5. Kinetic typography: key words pop in with spring, with
+     highlight swipes and underline draws.
+  6. A live background: moving dot grid, gradient blobs or
+     drifting particles. Never a flat color.
+- Digital (Theme B) videos also need a visible step counter
+  or progress bar ("Step 2 of 4"), an "example" label on any
+  made-up number, and one before/after or time-saved
+  comparison (for example "3 hours -> 5 minutes", labelled as
+  an example).
+- Property (Theme A) videos also need an animated chart
+  (price, yield or cost breakdown), a route line drawing
+  between MRT/LRT stations on a simple schematic map, and
+  counters for RM figures.
+- Vary transitions (wipe, slide, zoom, mask reveal, glitch,
+  clock wipe). Never use the same transition more than twice
+  in one video. Use @remotion/transitions.
+- Build a motion kit in src/kit/ and reuse it: FloatingLayer,
+  AnimatedBarChart, AnimatedLineChart, DonutRing, CountUp,
+  FlowDiagram, PhoneMockup, TerminalTyping, ChatThread,
+  KineticText, ProgressSteps, Background, SceneTransition,
+  IconBadge. Use @remotion/shapes, @remotion/paths,
+  @remotion/noise, @remotion/transitions and
+  @remotion/google-fonts. Draw all icons in code as SVG. Do
+  not download assets.
+- Build a template library under templates/: at least 6 video
+  and 4 carousel templates per theme. In any 3-day batch, no
+  two posts may share the same template, layout, accent color
+  or transition set.
+- Carousels: slide 1 is the hook. Every slide uses a different
+  layout (big number, comparison, step list, chart, flow
+  diagram, quote card, checklist). At least 2 slides have a
+  chart or diagram. Add decorative floating shapes and icons
+  to every slide, kept inside the safe zone. Body text at
+  least 44px. One idea per slide.
+- Fonts: a display font plus a body font per theme via
+  @remotion/google-fonts. No default system fonts.
+- Quality check before pushing: render a still at 5 frames of
+  every video and look at them. Confirm that charts, floating
+  elements and the mockup are visible, text is inside the safe
+  zone, and no frame is empty. Fix and re-render if not.
+
+## 4. Daily schedule (MYT, UTC+08:00)
 1. 12:00 PM - Video #1 (MP4, 1080x1920, 30fps, 12-15s).
 2. 5:30 PM - Carousel (PNG, 1080x1350, 5-7 slides).
 3. 8:30 PM - Video #2 (MP4, 1080x1920, 30fps, 15-18s), other
    niche than Slot 1.
 
-## 4. Render tools (cloud sandbox)
+## 5. Render tools (cloud sandbox)
 - Use Remotion only, for videos AND carousel slides:
   `remotion render` for MP4, `remotion still` for PNG.
 - Do NOT use Playwright. Its browser download is blocked here.
@@ -71,7 +131,7 @@ Malaysia. Timezone: MYT (UTC+08:00).
 - Wrap words in *stars* in a title to colour them with the
   theme accent. Set debugSafeZone: true to outline the safe zone.
 
-## 5. Audio
+## 6. Audio
 - Every video has music plus sound effects, baked into the MP4
   (AAC audio, 44.1 kHz stereo). Carousels have no audio.
 - Never download music. Generate original audio in code
@@ -106,12 +166,12 @@ Malaysia. Timezone: MYT (UTC+08:00).
   silent, max volume is below 0 dB, and the file is still
   under 15 MB.
 
-## 6. Safe zones
+## 7. Safe zones
 - Video and slide text must stay inside this padding:
   180px 64px 340px 64px (top right bottom left), so TikTok
   buttons and captions never cover text.
 
-## 7. Output files
+## 8. Output files
 - output/YYYY-MM-DD/post-1-video-12pm/video.mp4 + caption.txt
 - output/YYYY-MM-DD/post-2-carousel-530pm/slide-01.png ...
   slide-07.png + caption.txt
@@ -121,7 +181,7 @@ Malaysia. Timezone: MYT (UTC+08:00).
   Facebook Page post that ends with a question.
 - Always render real files and check they are not empty.
 
-## 8. Facts and accuracy
+## 9. Facts and accuracy
 - Before using any Malaysian property, loan, tax, fee or
   price figure, check it with a current web search of
   official or bank sources. Never invent numbers.
@@ -132,7 +192,7 @@ Malaysia. Timezone: MYT (UTC+08:00).
 - Add one line to property and money captions: "General info,
   not financial or legal advice."
 
-## 9. Publishing
+## 10. Publishing
 - Commit and push straight to the main branch (never a
   claude/ side branch). GitHub Pages only publishes main.
 - Public base URL: https://OWNER.github.io/REPO/ (take OWNER
