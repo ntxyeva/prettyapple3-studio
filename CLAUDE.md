@@ -71,12 +71,47 @@ Malaysia. Timezone: MYT (UTC+08:00).
 - Wrap words in *stars* in a title to colour them with the
   theme accent. Set debugSafeZone: true to outline the safe zone.
 
-## 5. Safe zones
+## 5. Audio
+- Every video has music plus sound effects, baked into the MP4
+  (AAC audio, 44.1 kHz stereo). Carousels have no audio.
+- Never download music. Generate original audio in code
+  (Python numpy or Node, whichever is installed) and save WAV
+  files in assets/audio/. Use Remotion <Audio> to place them.
+- Music styles:
+  - Theme B digital: upbeat electronic, 120-128 BPM, punchy
+    kick, bright synth arpeggios, side-chained pad.
+  - Theme A property: calm warm lo-fi or ambient, 80-95 BPM,
+    soft keys, gentle bass, light hi-hat.
+- Build at least 4 different music tracks per theme (different
+  key, tempo, chord progression, lead sound). No two posts in
+  a 3-day batch use the same track. Each track is 20 seconds
+  long, loops cleanly, with a 0.5 s fade in and a 1 s fade
+  out at the end of the video.
+- Snap scene cuts and big animations to the beat grid of the
+  chosen track (cut on beats or bars).
+- Sound effects, also generated in code and synced to the
+  animation: whoosh on every transition, pop on every kinetic
+  word and icon pop, soft tick while counters count up, rising
+  tone while charts grow, keyboard clicks for terminal typing,
+  message "ding" for chat bubbles, a short "success" chime on
+  the final takeaway.
+- Mix: music at about -16 dB under the effects, effects at
+  about -8 dB, final loudness about -14 LUFS, no clipping.
+- Optional: if I add my own tracks to music/ (for example
+  from Suno), use them in rotation instead of the generated
+  ones, but only when music/LICENSE.txt says I may use them
+  commercially.
+- Check after every render with ffprobe and ffmpeg
+  volumedetect: the MP4 has an audio stream, it is not
+  silent, max volume is below 0 dB, and the file is still
+  under 15 MB.
+
+## 6. Safe zones
 - Video and slide text must stay inside this padding:
   180px 64px 340px 64px (top right bottom left), so TikTok
   buttons and captions never cover text.
 
-## 6. Output files
+## 7. Output files
 - output/YYYY-MM-DD/post-1-video-12pm/video.mp4 + caption.txt
 - output/YYYY-MM-DD/post-2-carousel-530pm/slide-01.png ...
   slide-07.png + caption.txt
@@ -86,7 +121,7 @@ Malaysia. Timezone: MYT (UTC+08:00).
   Facebook Page post that ends with a question.
 - Always render real files and check they are not empty.
 
-## 7. Facts and accuracy
+## 8. Facts and accuracy
 - Before using any Malaysian property, loan, tax, fee or
   price figure, check it with a current web search of
   official or bank sources. Never invent numbers.
@@ -97,7 +132,7 @@ Malaysia. Timezone: MYT (UTC+08:00).
 - Add one line to property and money captions: "General info,
   not financial or legal advice."
 
-## 8. Publishing
+## 9. Publishing
 - Commit and push straight to the main branch (never a
   claude/ side branch). GitHub Pages only publishes main.
 - Public base URL: https://OWNER.github.io/REPO/ (take OWNER

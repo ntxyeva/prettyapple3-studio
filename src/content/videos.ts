@@ -2,7 +2,7 @@ import {VideoProps} from '../video/VideoTemplate';
 
 // Each entry becomes a <Composition id={key}>. Add daily videos here
 // (e.g. "post-1-2026-11-29"), or pass --props=<file.json> to PropertyVideo / DigitalVideo.
-// Use only figures verified against official or bank sources (see CLAUDE.md section 7).
+// Use only figures verified against official or bank sources (see "Facts and accuracy" in CLAUDE.md).
 export const videos: Record<string, VideoProps> = {
   SampleVideoProperty: {
     theme: 'property',

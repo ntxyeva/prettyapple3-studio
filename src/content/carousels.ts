@@ -7,7 +7,7 @@ export type Carousel = {
 };
 
 // Each slide becomes its own <Still> composition. Add daily carousels here.
-// Use only figures verified against official or bank sources (see CLAUDE.md section 7).
+// Use only figures verified against official or bank sources (see "Facts and accuracy" in CLAUDE.md).
 export const carousels: Carousel[] = [
   {
     id: 'sample-digital',
