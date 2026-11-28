@@ -7,6 +7,7 @@ import {videos} from './content/videos';
 import {SLIDE, VIDEO} from './theme';
 import {VideoProps, VideoTemplate, calculateVideoMetadata} from './video/VideoTemplate';
 import {AudioTest} from './audio/AudioTest';
+import {KitShowcase} from './kit/KitShowcase';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -58,6 +59,12 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={150} defaultProps={{theme: 'digital' as const, trackId: 'd1-neon-run'}} />
     <Composition id="AudioTestProperty" component={AudioTest} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps}
       durationInFrames={150} defaultProps={{theme: 'property' as const, trackId: 'p1-morning-keys'}} />
+
+    {/* Motion-kit showcase (every kit component) */}
+    <Composition id="KitShowcaseDigital" component={KitShowcase} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps}
+      durationInFrames={90} defaultProps={{theme: 'digital' as const}} />
+    <Composition id="KitShowcaseProperty" component={KitShowcase} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps}
+      durationInFrames={90} defaultProps={{theme: 'property' as const}} />
 
     {/* Named videos from src/content/videos.ts */}
     {Object.entries(videos).map(([id, props]) => (

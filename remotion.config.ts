@@ -19,3 +19,16 @@ Config.setOverwriteOutput(true);
 
 // Static files (generated music + sound effects) live in assets/, used via staticFile('audio/...').
 Config.setPublicDir('assets');
+
+// The render browser ignores HTTPS_PROXY by default (Remotion passes --no-proxy-server).
+// In the cloud sandbox all outbound traffic must go through that proxy, so route the
+// browser through it (Google Fonts are fetched at render time). Localhost stays direct
+// so Chrome can still load Remotion's own bundle server.
+const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
+if (proxy) {
+  Config.setChromiumFlags({
+    'no-proxy-server': false,
+    'proxy-server': proxy,
+    'proxy-bypass-list': 'localhost;127.0.0.1;[::1]',
+  });
+}
