@@ -20,4 +20,32 @@ export const videos: Record<string, VideoProps> = {
     points: [{label: 'Summarise any PDF'}, {label: 'Plan your week'}],
     cta: 'Save this!',
   },
+  // ---- 2026-11-29 (Sun) ----
+  'post-1-2026-11-29': {
+    theme: 'digital',
+    durationInSeconds: 14,
+    kicker: 'AI Phone Hack',
+    title: 'Turn any screenshot into a *to-do list*',
+    points: [
+      {label: 'Screenshot the chat, email or poster'},
+      {label: 'Upload it to a free AI chat app (ChatGPT, Gemini or Copilot)'},
+      {label: 'Ask: "Turn this into a checklist with dates"'},
+      {label: 'Paste the list into Notes or Reminders'},
+    ],
+    cta: 'Follow for more AI hacks',
+  },
+  'post-3-2026-11-29': {
+    theme: 'property',
+    durationInSeconds: 16,
+    kicker: 'Rental Yield Maths',
+    title: 'Is that condo a *good rental?*',
+    points: [
+      {label: 'Gross yield = yearly rent / price x 100'},
+      {label: 'Example: RM1,600 a month on a RM400,000 unit', value: '4.8% gross'},
+      {label: 'Minus yearly costs (fees, quit rent, assessment, insurance), say RM4,800', value: '3.6% net'},
+      {label: 'Compare net yield with your loan interest rate before you buy'},
+    ],
+    cta: 'Save this maths',
+    footnote: 'Example figures only, not market data. Figures as of November 2026. General info, not financial advice.',
+  },
 };

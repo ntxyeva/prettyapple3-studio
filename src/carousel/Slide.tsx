@@ -48,7 +48,7 @@ const SlideInner: React.FC<SlideProps> = ({
               {String(index).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </div>
           </div>
-          <Headline theme={theme} text={title} fontSize={index === 1 ? 76 : 60} />
+          <Headline theme={theme} text={title} fontSize={index === 1 ? 80 : 66} />
           {digital ? null : <LineReveal theme={theme} width={160} />}
           {stat ? (
             <Card theme={theme} style={{display: 'flex', alignItems: 'baseline', gap: 20, padding: '22px 28px'}}>
@@ -69,7 +69,7 @@ const SlideInner: React.FC<SlideProps> = ({
             </Card>
           ) : null}
           {body ? (
-            <p style={{margin: 0, fontFamily: theme.bodyFont, fontSize: 32, lineHeight: 1.4, color: theme.secondary}}>
+            <p style={{margin: 0, fontFamily: theme.bodyFont, fontSize: 36, lineHeight: 1.4, color: theme.secondary}}>
               {body}
             </p>
           ) : null}
@@ -80,7 +80,7 @@ const SlideInner: React.FC<SlideProps> = ({
                   <div
                     style={{
                       flexShrink: 0,
-                      marginTop: 12,
+                      marginTop: 16,
                       width: 14,
                       height: 14,
                       borderRadius: digital ? 3 : 999,
@@ -88,7 +88,7 @@ const SlideInner: React.FC<SlideProps> = ({
                       border: digital ? '2px solid #09090B' : 'none',
                     }}
                   />
-                  <div style={{fontFamily: theme.bodyFont, fontSize: 30, lineHeight: 1.35, color: theme.text}}>{b}</div>
+                  <div style={{fontFamily: theme.bodyFont, fontSize: 36, lineHeight: 1.35, color: theme.text}}>{b}</div>
                 </div>
               ))}
             </div>
