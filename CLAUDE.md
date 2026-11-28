@@ -44,7 +44,32 @@ Malaysia. Timezone: MYT (UTC+08:00).
 - Do NOT use Playwright. Its browser download is blocked here.
 - Keep node_modules out of git. Keep every MP4 under 15 MB
   (H.264, CRF 26-28).
-- Exact render commands: added here after the Phase 6 test.
+- Exact render commands (tested 2026-11-28, Remotion 4.0.547).
+  Run from the repo root. remotion.config.ts already sets the
+  pre-installed browser (/opt/pw-browsers/chromium_headless_shell-1243/
+  chrome-headless-shell-linux64/chrome-headless-shell), H.264,
+  CRF 27, yuv420p and PNG stills.
+  - Setup (fresh container): `npm ci`
+  - List compositions: `npx remotion compositions src/index.ts`
+  - Video (MP4, 1080x1920, 30fps):
+    `npx remotion render src/index.ts <CompositionId> output/YYYY-MM-DD/post-1-video-12pm/video.mp4 --codec=h264 --crf=27`
+  - Video from a JSON props file (theme, durationInSeconds,
+    kicker, title, points, cta, footnote):
+    `npx remotion render src/index.ts PropertyVideo <out>.mp4 --props=<file>.json --codec=h264 --crf=27`
+    (use DigitalVideo for Theme B)
+  - Carousel slide (PNG, 1080x1350), one composition per slide:
+    `npx remotion still src/index.ts <carouselId>-slide-01 output/YYYY-MM-DD/post-2-carousel-530pm/slide-01.png`
+  - Pipeline test: `npm run test:video && npm run test:still`
+    (writes output/test/sample-video.mp4 and sample-slide.png)
+  - Check outputs are not empty: `ls -la <dir>` and
+    `ffprobe -v error -show_entries format=duration,size <file>.mp4`
+- Where content lives: videos in src/content/videos.ts (each key
+  is a composition id), carousels in src/content/carousels.ts
+  (ids become `<id>-slide-01`, `-slide-02`, ...). Shared themed
+  components are in src/components, templates in src/video and
+  src/carousel, colours and safe zone in src/theme.ts.
+- Wrap words in *stars* in a title to colour them with the
+  theme accent. Set debugSafeZone: true to outline the safe zone.
 
 ## 5. Safe zones
 - Video and slide text must stay inside this padding:

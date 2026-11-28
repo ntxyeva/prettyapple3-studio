@@ -1,0 +1,84 @@
+import React from 'react';
+import {Composition, Still} from 'remotion';
+import './fonts';
+import {Slide, SlideProps} from './carousel/Slide';
+import {carousels} from './content/carousels';
+import {videos} from './content/videos';
+import {SLIDE, VIDEO} from './theme';
+import {VideoProps, VideoTemplate, calculateVideoMetadata} from './video/VideoTemplate';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+const defaultVideo = (theme: VideoProps['theme']): VideoProps => ({
+  theme,
+  durationInSeconds: 15,
+  kicker: theme === 'property' ? 'Klang Valley Homes' : 'AI How-To',
+  title: 'Headline goes *here*',
+  points: [{label: 'Point one'}, {label: 'Point two'}, {label: 'Point three'}],
+});
+
+const defaultSlide = (theme: SlideProps['theme']): SlideProps => ({
+  theme,
+  index: 1,
+  total: 1,
+  title: 'Slide title',
+  body: 'Body text',
+});
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    {/* Generic templates: render with --props=path/to/props.json */}
+    {(['property', 'digital'] as const).map((theme) => (
+      <Composition
+        key={`video-${theme}`}
+        id={theme === 'property' ? 'PropertyVideo' : 'DigitalVideo'}
+        component={VideoTemplate}
+        width={VIDEO.width}
+        height={VIDEO.height}
+        fps={VIDEO.fps}
+        durationInFrames={450}
+        defaultProps={defaultVideo(theme)}
+        calculateMetadata={calculateVideoMetadata}
+      />
+    ))}
+    {(['property', 'digital'] as const).map((theme) => (
+      <Still
+        key={`slide-${theme}`}
+        id={theme === 'property' ? 'PropertySlide' : 'DigitalSlide'}
+        component={Slide}
+        width={SLIDE.width}
+        height={SLIDE.height}
+        defaultProps={defaultSlide(theme)}
+      />
+    ))}
+
+    {/* Named videos from src/content/videos.ts */}
+    {Object.entries(videos).map(([id, props]) => (
+      <Composition
+        key={id}
+        id={id}
+        component={VideoTemplate}
+        width={VIDEO.width}
+        height={VIDEO.height}
+        fps={VIDEO.fps}
+        durationInFrames={Math.round(props.durationInSeconds * VIDEO.fps)}
+        defaultProps={props}
+        calculateMetadata={calculateVideoMetadata}
+      />
+    ))}
+
+    {/* One Still per carousel slide from src/content/carousels.ts */}
+    {carousels.flatMap((c) =>
+      c.slides.map((s, i) => (
+        <Still
+          key={`${c.id}-${i}`}
+          id={`${c.id}-slide-${pad(i + 1)}`}
+          component={Slide}
+          width={SLIDE.width}
+          height={SLIDE.height}
+          defaultProps={{...s, theme: c.theme, index: i + 1, total: c.slides.length}}
+        />
+      )),
+    )}
+  </>
+);

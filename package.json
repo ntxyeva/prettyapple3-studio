@@ -1,0 +1,25 @@
+{
+  "name": "prettyapple3-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion render pipeline for @prettyapple3 videos and carousels",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "compositions": "remotion compositions src/index.ts",
+    "typecheck": "tsc -p .",
+    "test:video": "remotion render src/index.ts SampleVideoProperty output/test/sample-video.mp4 --codec=h264 --crf=27",
+    "test:still": "remotion still src/index.ts sample-digital-slide-01 output/test/sample-slide.png"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@remotion/cli": "4.0.547",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
