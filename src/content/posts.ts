@@ -245,6 +245,7 @@ export const POSTS: Post[] = [
       template: vt('dv8-qa-explainer'),
       trackId: 'd4-click-clack-long',
       accentVariant: 0,
+      sfx: 'subtle',
       content: {
         theme: 'digital',
         kicker: 'Your question',

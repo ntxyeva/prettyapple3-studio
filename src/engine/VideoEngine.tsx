@@ -18,6 +18,7 @@ export type VideoEngineProps = {
   accentVariant?: AccentVariant;
   maxSeconds?: number; // optional cap (used for 3-second template tests)
   fit?: [number, number]; // target duration range in seconds, e.g. [12, 15] for the 12 PM slot
+  sfx?: 'full' | 'subtle'; // subtle: fewer, quieter effects (no word pops or ticks)
 };
 
 /**
@@ -62,6 +63,26 @@ export const planVideo = (template: VideoTemplateDef, trackId: string, fit?: [nu
   return {g, fpb, scenes, slots, T, total};
 };
 
+/**
+ * Subtle mix: drop per-word pops and counter ticks, keep every 3rd key click,
+ * keep effects at least 6 frames apart, and play the rest at 55% volume.
+ */
+const subtleCues = (cues: SfxCue[]): SfxCue[] => {
+  let keyN = 0;
+  const kept: SfxCue[] = [];
+  for (const c of [...cues].sort((a, b) => a.frame - b.frame)) {
+    const v = c.volume ?? 1;
+    if (c.sfx === 'tick') continue;
+    if (c.sfx.startsWith('pop') && v < 0.65) continue; // kinetic word pops
+    if (c.sfx.startsWith('key') && keyN++ % 3 !== 0) continue;
+    const important = c.sfx.startsWith('whoosh') || c.sfx === 'success' || c.sfx === 'ding';
+    const last = kept[kept.length - 1];
+    if (!important && last && c.frame - last.frame < 6) continue;
+    kept.push({...c, volume: v * (c.sfx === 'success' ? 0.8 : 0.55)});
+  }
+  return kept;
+};
+
 export const calculateEngineMetadata: CalculateMetadataFunction<VideoEngineProps> = ({props}) => {
   const {total} = planVideo(props.template, props.trackId, props.fit);
   const cap = props.maxSeconds ? Math.round(props.maxSeconds * VIDEO.fps) : Infinity;
@@ -87,7 +108,7 @@ const FrameOffset: React.FC<{frame: number; children: React.ReactNode}> = ({fram
   </Freeze>
 );
 
-export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trackId, accentVariant, fit}) => {
+export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trackId, accentVariant, fit, sfx = 'full'}) => {
   const t = kitTheme(template.theme, accentVariant ?? template.accentVariant);
   const {fpb, slots, T, scenes} = planVideo(template, trackId, fit);
   const frame = useCurrentFrame();
@@ -110,6 +131,8 @@ export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trac
     if (i > 0) cues.push({sfx: whooshFx(i), frame: s.from, volume: 0.8});
     sceneCues(ctxFor(i)).forEach((c) => cues.push({...c, frame: c.frame + s.from}));
   });
+
+  const finalCues = sfx === 'subtle' ? subtleCues(cues) : cues;
 
   // step counter (digital): "Step x of N", advancing when each step scene starts
   const stepScenes = scenes.map((s, i) => ({s, i})).filter((x) => x.s.kind === 'step');
@@ -146,7 +169,7 @@ export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trac
         </div>
       ) : null}
       <Watermark theme={getTheme(template.theme)} />
-      <Soundtrack trackId={trackId} cues={cues} />
+      <Soundtrack trackId={trackId} cues={finalCues} />
     </AbsoluteFill>
   );
 };
