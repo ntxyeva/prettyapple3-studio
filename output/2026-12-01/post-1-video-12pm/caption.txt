@@ -21,7 +21,7 @@ How it works: Claude doesn't have a video model. It writes code that draws every
 4️⃣ Put all the fixes in one message, then ask for the full render.
 
 Start with a short test video using your images and text. The numbers in the video marked "example" are illustrations.
-Screens and plan details from the Claude app and claude.com, November 2026. Limits can change. Not affiliated with Anthropic.
+Plan details from claude.com and the Claude Help Center, November 2026. Limits can change. Not affiliated with Anthropic.
 
 What would you make first with free Claude?
 
