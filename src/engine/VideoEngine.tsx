@@ -7,7 +7,7 @@ import {Soundtrack} from '../audio/Soundtrack';
 import {getTrack} from '../audio/tracks';
 import {Watermark} from '../components';
 import {getTheme, SAFE_ZONE, VIDEO} from '../theme';
-import {AccentVariant, Background, FloatingLayer, kitTheme, makeTransition, ProgressSteps} from '../kit';
+import {AccentVariant, Background, FLOAT_PRESETS, FloatingLayer, kitTheme, makeTransition, ProgressSteps} from '../kit';
 import {SCENES, SceneCtx, sceneCues} from './scenes';
 import type {SceneSpec, VideoContent, VideoTemplateDef} from './types';
 
@@ -72,7 +72,7 @@ export const calculateEngineMetadata: CalculateMetadataFunction<VideoEngineProps
 const Backdrop: React.FC<{ctx: SceneCtx; offset: number; template: VideoTemplateDef}> = ({ctx, offset, template}) => (
   <Shift offset={offset}>
     <Background theme={ctx.t} variant={template.background} seed={template.floatSeed} />
-    <FloatingLayer theme={ctx.t} seed={template.floatSeed} count={14} />
+    <FloatingLayer theme={ctx.t} seed={template.floatSeed} count={14} items={template.floatPreset ? FLOAT_PRESETS[template.floatPreset] : undefined} />
   </Shift>
 );
 
@@ -140,9 +140,9 @@ export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trac
           return [seq, <TransitionSeries.Transition key={`t${i}`} {...makeTransition(name, T, {width: VIDEO.width, height: VIDEO.height})} />];
         })}
       </TransitionSeries>
-      {t.name === 'digital' && stepScenes.length ? (
+      {t.name === 'digital' && stepScenes.length && frame >= slots[stepScenes[0].i].from - T ? (
         <div style={{position: 'absolute', left: SAFE_ZONE.left, top: SAFE_ZONE.top, width: VIDEO.width - SAFE_ZONE.left - SAFE_ZONE.right}}>
-          <ProgressSteps theme={t} total={stepScenes.length} current={currentStep} start={lastStepStart} width={VIDEO.width - SAFE_ZONE.left - SAFE_ZONE.right} />
+          <ProgressSteps theme={t} total={stepScenes.length} current={currentStep} start={lastStepStart} label={`${content.stepLabel ?? 'Step'} ${currentStep} of ${stepScenes.length}`} width={VIDEO.width - SAFE_ZONE.left - SAFE_ZONE.right} />
         </div>
       ) : null}
       <Watermark theme={getTheme(template.theme)} />

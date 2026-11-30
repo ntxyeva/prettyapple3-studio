@@ -8,6 +8,8 @@ export type VideoContent = {
   hook: string; // kinetic markup: *highlight*, _underline_, ^accent^
   hookIcons?: IconName[];
   steps?: {title: string; detail?: string; icon?: IconName}[];
+  stepLabel?: string; // progress label word, e.g. 'Tip' -> "Tip 2 of 4" (default 'Step')
+  statements?: {title: string; big?: string; body?: string; icon?: IconName}[]; // big-text scenes (answers, did-you-know cards)
   chat?: {title: string; app?: string; messages: ChatMessage[]};
   terminal?: {title: string; lines: TermLine[]};
   app?: {title: string; screen: string; rows: {label: string; value: string; strong?: boolean}[]; note?: string};
@@ -20,6 +22,7 @@ export type VideoContent = {
     center: {to: number; prefix?: string; suffix?: string; decimals?: number};
     centerLabel: string;
     note?: string;
+    caption?: string;
   };
   compare?: {title: string; before: {label: string; value: number; text: string}; after: {label: string; value: number; text: string}; note?: string};
   counters?: {title: string; items: {label: string; to: number; prefix?: string; suffix?: string; decimals?: number}[]; note?: string};
@@ -30,11 +33,11 @@ export type VideoContent = {
 };
 
 export type SceneKind =
-  | 'hook' | 'chat' | 'terminal' | 'app' | 'step' | 'flow' | 'bars' | 'line' | 'donut' | 'compare' | 'counters' | 'route' | 'checklist' | 'takeaway';
+  | 'hook' | 'chat' | 'terminal' | 'app' | 'step' | 'flow' | 'bars' | 'line' | 'donut' | 'compare' | 'counters' | 'route' | 'checklist' | 'takeaway' | 'statement';
 
 export type Layout = 'left' | 'center' | 'split' | 'card' | 'bold' | 'band';
 
-export type SceneSpec = {kind: SceneKind; beats: number; step?: number; optional?: boolean};
+export type SceneSpec = {kind: SceneKind; beats: number; step?: number; stmt?: number; optional?: boolean};
 
 export type VideoTemplateDef = {
   id: string;
@@ -45,6 +48,7 @@ export type VideoTemplateDef = {
   accentVariant: AccentVariant;
   transitions: TransitionName[]; // used in order, each at most twice per video
   floatSeed: string;
+  floatPreset?: string; // key of FLOAT_PRESETS (default: the theme's preset)
   scenes: SceneSpec[]; // 8-12 scenes
 };
 

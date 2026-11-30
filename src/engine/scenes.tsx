@@ -296,6 +296,9 @@ const DonutScene: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
           );
         })}
       </div>
+      {d.caption ? (
+        <div style={{fontFamily: t.body, fontSize: 40, lineHeight: 1.3, color: t.secondary, maxWidth: 900, fontWeight: 500, textAlign: ctx.layout === 'center' ? 'center' : 'left'}}>{d.caption}</div>
+      ) : null}
     </SceneFrame>
   );
 };
@@ -378,13 +381,15 @@ const ChecklistScene: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
           const s = Math.round(fpb * (0.5 + i * 0.4));
           const p = enter(t, frame, fps, s);
           const tick = progress(frame, s + 4, 8);
+          const no = it.startsWith('✗ ');
+          const box = no ? '#71717A' : t.accent;
           return (
             <div key={i} style={{...popStyle(t, p), display: 'flex', alignItems: 'center', gap: 22}}>
-              <div style={{width: 64, height: 64, borderRadius: 16, flexShrink: 0, background: tick > 0 ? t.accent : 'transparent', border: `3px solid ${t.accent}`,
+              <div style={{width: 64, height: 64, borderRadius: 16, flexShrink: 0, background: tick > 0 ? box : 'transparent', border: `3px solid ${box}`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-                <svg width={40} height={40} viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="#FFFFFF" strokeWidth={3} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - tick} /></svg>
+                <svg width={40} height={40} viewBox="0 0 24 24"><path d={no ? 'M6 6l12 12M18 6L6 18' : 'M4 12l5 5L20 6'} fill="none" stroke="#FFFFFF" strokeWidth={3} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - tick} /></svg>
               </div>
-              <div style={{fontFamily: t.body, fontSize: 44, fontWeight: 600, color: t.text, lineHeight: 1.2}}>{it}</div>
+              <div style={{fontFamily: t.body, fontSize: 44, fontWeight: 600, color: no ? t.secondary : t.text, lineHeight: 1.2}}>{no ? it.slice(2) : it}</div>
             </div>
           );
         })}
@@ -419,7 +424,36 @@ const TakeawayScene: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
   );
 };
 
+const StatementScene: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
+  const {t, c, fpb, spec} = ctx;
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const st = c.statements![spec.stmt ?? 0];
+  const pBig = enter(t, frame, fps, Math.round(fpb * 0.4));
+  const pBody = enter(t, frame, fps, Math.round(fpb * 1));
+  return (
+    <SceneFrame ctx={ctx} title={st.title}>
+      {st.big ? (
+        <div style={{...popStyle(t, pBig), fontFamily: t.display, fontWeight: 800, fontSize: 300, lineHeight: 0.9, color: t.accent, letterSpacing: -8,
+          textShadow: t.name === 'digital' ? '8px 8px 0 #09090B' : 'none'}}>{st.big}</div>
+      ) : null}
+      {st.icon ? (
+        <div style={popStyle(t, pBig)}>
+          <IconBadge name={st.icon} size={170} bg={t.pop} fg="#09090B" border={t.name === 'digital' ? '3px solid #09090B' : 'none'} shadow={t.card.boxShadow} />
+        </div>
+      ) : null}
+      {st.body ? (
+        <div style={{...popStyle(t, pBody), background: '#FFFFFF', border: t.card.border, boxShadow: t.card.boxShadow, borderRadius: t.card.radius,
+          padding: '28px 34px', maxWidth: 900, fontFamily: t.body, fontSize: 44, lineHeight: 1.3, fontWeight: 600, color: t.text, textAlign: ctx.layout === 'center' ? 'center' : 'left'}}>
+          {st.body}
+        </div>
+      ) : null}
+    </SceneFrame>
+  );
+};
+
 export const SCENES: Record<SceneKind, React.FC<{ctx: SceneCtx}>> = {
+  statement: StatementScene,
   hook: HookScene, chat: ChatScene, terminal: TerminalScene, app: AppScene, step: StepScene, flow: FlowScene, bars: BarsScene,
   line: LineScene, donut: DonutScene, compare: CompareScene, counters: CountersScene, route: RouteScene, checklist: ChecklistScene, takeaway: TakeawayScene,
 };
@@ -431,6 +465,7 @@ const sceneTitle = (ctx: SceneCtx): string | null => {
     case 'terminal': return c.terminal!.title;
     case 'app': return c.app!.title;
     case 'step': return c.steps![spec.step ?? 0].title;
+    case 'statement': return c.statements![spec.stmt ?? 0].title;
     case 'flow': return c.flow.title;
     case 'bars': return c.bars.title;
     case 'line': return c.line!.title;
@@ -495,6 +530,9 @@ export const sceneCues = (ctx: SceneCtx): SfxCue[] => {
       break;
     case 'checklist':
       c.checklist!.items.forEach((_, i) => cues.push({sfx: popFx(i), frame: B(0.5 + i * 0.4)}));
+      break;
+    case 'statement':
+      cues.push({sfx: 'pop-2', frame: B(0.4)}, {sfx: 'rise-short', frame: B(0.4), volume: 0.5}, {sfx: 'pop-1', frame: B(1), volume: 0.6});
       break;
     case 'takeaway':
       kineticWordFrames(c.takeaway.text, 2, 3).forEach((f, i) => cues.push({sfx: popFx(i), frame: f, volume: 0.5}));

@@ -42,6 +42,9 @@ const PATHS: Record<string, string> = {
   download: 'M12 3v12M7 10l5 5l5-5M4 20h16',
   branch: 'M6 3v12M6 15a3 3 0 1 0 0 6a3 3 0 1 0 0-6M18 6a3 3 0 1 0 0 .01M18 9c0 5-12 3-12 6',
   lock: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',
+  film: 'M3 5h18v14H3zM7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4',
+  play: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M10 8l6 4l-6 4z',
+  x: 'M6 6l12 12M18 6L6 18',
 };
 
 export type IconName = keyof typeof PATHS | string;

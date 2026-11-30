@@ -13,6 +13,11 @@ export type FloatItem =
   | {kind: 'code'; text: string};
 
 export const FLOAT_PRESETS: Record<string, FloatItem[]> = {
+  video: [
+    {kind: 'icon', name: 'film'}, {kind: 'tool', label: 'AI'}, {kind: 'icon', name: 'play'}, {kind: 'sparkle'}, {kind: 'icon', name: 'robot'},
+    {kind: 'code', text: '</>'}, {kind: 'bubble'}, {kind: 'icon', name: 'image'}, {kind: 'sparkle'}, {kind: 'code', text: '30fps'},
+    {kind: 'icon', name: 'film'}, {kind: 'bubble', text: 'mp4'}, {kind: 'icon', name: 'play'}, {kind: 'tool', label: 'AI'},
+  ],
   digital: [
     {kind: 'icon', name: 'robot'}, {kind: 'bubble'}, {kind: 'code', text: '</>'}, {kind: 'sparkle'},
     {kind: 'tool', label: 'AI'}, {kind: 'icon', name: 'bolt'}, {kind: 'icon', name: 'chat'}, {kind: 'code', text: '{ }'},
@@ -70,7 +75,10 @@ export const FloatingLayer: React.FC<{
         const yBase = box.y0 + r('y') * (box.y1 - box.y0 - base);
         const amp = (18 + 26 * r('amp')) * depth.speed * intensity;
         const y = yBase + Math.sin(frame * 0.045 * depth.speed + r('ph') * 6.28) * amp;
-        const rot = Math.sin(frame * 0.02 * depth.speed + r('rp') * 6.28) * 12 + frame * 0.15 * depth.speed * (r('dir') < 0.5 ? -1 : 1);
+        // items that carry text only wobble (no full spin), so the text never turns upside down
+        const hasText = item.kind === 'code' || item.kind === 'tool' || (item.kind === 'bubble' && !!item.text) || (item.kind === 'coin' && !!item.label);
+        const wobble = Math.sin(frame * 0.02 * depth.speed + r('rp') * 6.28) * 12;
+        const rot = hasText ? wobble : wobble + frame * 0.15 * depth.speed * (r('dir') < 0.5 ? -1 : 1);
         return (
           <div
             key={i}

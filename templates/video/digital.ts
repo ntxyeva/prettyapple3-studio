@@ -67,4 +67,17 @@ export const DIGITAL_VIDEO_TEMPLATES: VideoTemplateDef[] = [
       {kind: 'bars', beats: 5}, {kind: 'donut', beats: 5}, {kind: 'takeaway', beats: 6},
     ],
   },
+  {
+    // Long-form Q&A / "did you know" explainer (30-60 s), centred layout. Use without `fit`.
+    id: 'dv8-qa-explainer', theme: 'digital', name: 'Q&A Explainer (long)', layout: 'center', background: 'blobs', accentVariant: 0, floatSeed: 'dv8',
+    floatPreset: 'video',
+    transitions: ['zoom', 'wipe', 'glitch', 'flip', 'mask-iris', 'push', 'slide-up', 'cube'],
+    scenes: [
+      {kind: 'hook', beats: 5}, {kind: 'statement', beats: 5, stmt: 0}, {kind: 'flow', beats: 5}, {kind: 'counters', beats: 4},
+      {kind: 'statement', beats: 5, stmt: 1}, {kind: 'app', beats: 5}, {kind: 'checklist', beats: 5}, {kind: 'donut', beats: 6},
+      {kind: 'chat', beats: 8}, {kind: 'compare', beats: 5}, {kind: 'terminal', beats: 6},
+      {kind: 'step', beats: 4, step: 0}, {kind: 'step', beats: 4, step: 1}, {kind: 'step', beats: 4, step: 2}, {kind: 'step', beats: 4, step: 3},
+      {kind: 'takeaway', beats: 5},
+    ],
+  },
 ];

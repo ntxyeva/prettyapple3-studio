@@ -236,4 +236,56 @@ export const POSTS: Post[] = [
       },
     },
   },
+  // ================= Q&A: "Can FREE Claude make videos?" (storyboards/2026-12-qa-free-claude-video.md) =================
+  // Original script inspired by a viewer question; facts checked 30 Nov 2026 against claude.com/pricing and the Claude Help Center.
+  {
+    kind: 'video',
+    id: 'qa-post-1',
+    props: {
+      template: vt('dv8-qa-explainer'),
+      trackId: 'd4-click-clack-long',
+      accentVariant: 0,
+      content: {
+        theme: 'digital',
+        kicker: 'Your question',
+        hook: 'Can *FREE* Claude make _videos_?',
+        hookIcons: ['play', 'robot', 'film'],
+        statements: [
+          {title: 'With _2 catches_', big: 'YES.'},
+          {title: 'It is *not* an AI video generator', icon: 'film', body: 'No video model, no realistic footage or people. It is all code-drawn graphics.'},
+        ],
+        flow: {title: 'How Claude *makes* a video', nodes: [
+          {label: 'You describe it', icon: 'chat'}, {label: 'Claude writes code', icon: 'code'}, {label: 'Code draws every frame', icon: 'image'}, {label: 'Rendered into an MP4', icon: 'film'},
+        ]},
+        counters: {title: '30 frames = *1 second*', items: [{label: 'Frames drawn per second', to: 30}]},
+        app: {title: 'Check it is *on*', screen: 'Settings › Capabilities', rows: [
+          {label: 'Code execution and file creation', value: 'On', strong: true}, {label: 'Default on the Free plan', value: 'Yes'},
+        ]},
+        checklist: {title: 'What *Free* gets you', items: ['Run code', 'Create files', 'Skills', '✗ Claude Motion (Team and Enterprise, beta)']},
+        donut: {title: 'Catch 1: *usage limits*', note: 'Example', segments: [{label: 'Write code', value: 30}, {label: 'Render', value: 40}, {label: 'Fix and re-render', value: 30}],
+          center: {to: 3, suffix: ' steps'}, centerLabel: 'per round', caption: 'Free has limits every 5 hours and every week. Each round uses some.'},
+        chat: {title: 'Catch 2: *your materials*', app: 'Claude', messages: [
+          {from: 'user', text: '[3 photos]\nMake a 10-second promo'},
+          {from: 'bot', text: 'Got your images ✓'},
+          {from: 'user', text: 'Can I upload my voice clip too?'},
+          {from: 'bot', text: 'Uploads take documents and images, not audio or video.'},
+        ]},
+        compare: {title: 'Fix it in *fewer* rounds', note: 'Example', before: {label: 'Fixes one by one', value: 6, text: '6 renders'}, after: {label: 'All fixes in one message', value: 2, text: '2 renders'}},
+        terminal: {title: 'Save your feedback as a *Skill*', lines: [
+          {text: 'skill: my-video-style', type: 'cmd'}, {text: '- music quieter', type: 'out'}, {text: '- icons bigger', type: 'out'}, {text: '- no empty space', type: 'out'},
+          {text: '✓ read before every video', type: 'ok'},
+        ]},
+        stepLabel: 'Tip',
+        steps: [
+          {title: 'Say what you see, and when', detail: 'e.g. "At 0:07 the chart shakes"', icon: 'search'},
+          {title: 'Ask for 30 fps', detail: 'Smoother motion, no jitter', icon: 'film'},
+          {title: 'Preview short, check on your phone', detail: 'A few seconds first, not the full video', icon: 'phone'},
+          {title: 'One message, all the fixes', detail: 'Then ask for the full render', icon: 'chat'},
+        ],
+        bars: {title: '', data: []},
+        takeaway: {text: 'Free = short videos with *images + text*', cta: 'Follow for more'},
+        footnote: 'Plan details: claude.com/pricing and Claude Help Center, Nov 2026. Limits can change. Not affiliated with Anthropic.',
+      },
+    },
+  },
 ];
