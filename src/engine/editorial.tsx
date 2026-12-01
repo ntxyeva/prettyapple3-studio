@@ -184,7 +184,7 @@ const Statement: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 26}}>
           {st.big ? (
             <Soft start={B(ctx, 0.5)}>
-              <div style={{fontFamily: t.display, fontWeight: 800, fontSize: Math.min(250, 1250 / Math.max(3, st.big.length)), lineHeight: 0.95, color: t.accent, letterSpacing: -4}}>{st.big}</div>
+              <div style={{fontFamily: t.display, fontWeight: 800, fontSize: Math.min(240, 1080 / Math.max(3, st.big.length)), lineHeight: 0.95, color: t.accent, letterSpacing: -4}}>{st.big}</div>
             </Soft>
           ) : null}
           {st.image ? <Img src={staticFile(st.image)} style={{width: '100%', borderRadius: 16}} /> : null}
@@ -204,7 +204,7 @@ const Counters: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
   const k = c.counters!;
   return (
     <EdFrame ctx={ctx} title={k.title}>
-      <Window t={t} title="Dashboard" tag={k.note ?? 'Live'} icon="chart" start={B(ctx, 0.2)}>
+      <Window t={t} title="Dashboard" tag={k.note ?? 'Data'} icon="chart" start={B(ctx, 0.2)}>
         <div style={{display: 'flex', flexDirection: 'column', gap: 18}}>
           {k.items.map((it, i) => {
             const s = B(ctx, 0.5 + i * 0.4);
@@ -360,8 +360,7 @@ const Checklist: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
             return (
               <Soft key={i} start={s} rise={20} style={{display: 'flex', alignItems: 'center', gap: 24}}>
                 <Check t={t} no={no} p={progress(frame, s + 3, 9)} />
-                <div style={{fontFamily: t.body, fontSize: 44, fontWeight: 600, lineHeight: 1.2, color: no ? '#71717A' : t.text, textDecoration: no ? 'line-through' : 'none',
-                  textDecorationColor: '#A1A1AA'}}>{no ? it.slice(2) : it}</div>
+                <div style={{fontFamily: t.body, fontSize: 44, fontWeight: 600, lineHeight: 1.2, color: no ? '#71717A' : t.text, }}>{no ? it.slice(2) : it}</div>
               </Soft>
             );
           })}

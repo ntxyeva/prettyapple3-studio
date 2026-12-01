@@ -74,7 +74,7 @@ export const PROPERTY_VIDEO_TEMPLATES: VideoTemplateDef[] = [
     scenes: [
       {kind: 'hook', beats: 4, chapter: 'OPR now'}, {kind: 'statement', beats: 3, stmt: 0}, {kind: 'compare', beats: 3, chapter: 'The forecast'}, {kind: 'flow', beats: 3, chapter: 'Your loan'},
       {kind: 'app', beats: 3}, {kind: 'bars', beats: 3}, {kind: 'counters', beats: 3}, {kind: 'checklist', beats: 3, chapter: 'Who feels it'},
-      {kind: 'route', beats: 3}, {kind: 'statement', beats: 3, stmt: 1, chapter: 'What to do'}, {kind: 'step', beats: 3, step: 0}, {kind: 'step', beats: 3, step: 1},
+      {kind: 'statement', beats: 3, stmt: 1, chapter: 'What to do'}, {kind: 'step', beats: 3, step: 0}, {kind: 'step', beats: 3, step: 1},
       {kind: 'step', beats: 3, step: 2}, {kind: 'takeaway', beats: 4},
     ],
   },

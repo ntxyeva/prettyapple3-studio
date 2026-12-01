@@ -304,7 +304,7 @@ export const POSTS: Post[] = [
       template: withSources(vt('pv8-editorial-paper'), [
         undefined, 'bnm.gov.my · MPS, 5 Nov 2026', 'The Star · NST · Nov 2026 (forecast)', 'BNM Reference Rate Framework',
         'Example · own calculation, 30-year loan', 'Example · own calculation', 'Example · own calculation', 'Bank PDS · your letter of offer',
-        'Schematic map', 'bnm.gov.my · MPC dates 2027',
+        'bnm.gov.my · MPC dates 2027',
       ]),
       trackId: 'p3-quiet-street-long',
       accentVariant: 1,
@@ -391,7 +391,7 @@ export const POSTS: Post[] = [
         gallery: {title: 'Didn\'t edit *these* either', images: [
           {src: 'stills/stamp-duty-slide.png', label: 'Stamp duty'}, {src: 'stills/claude-phone-video.png', label: 'Claude on phone'}, {src: 'stills/dsr-video.png', label: 'DSR'},
         ]},
-        counters: {title: 'My *week* so far', items: [{label: 'Videos', to: 5}, {label: 'Carousels', to: 2}, {label: 'Editing apps opened', to: 0}]},
+        counters: {title: 'My *week* so far', note: 'This week', items: [{label: 'Videos', to: 5}, {label: 'Carousels', to: 2}, {label: 'Editing apps opened', to: 0}]},
         flow: {title: 'How it *works*', nodes: [
           {label: 'I describe it', icon: 'chat'}, {label: 'Claude Code writes the code', icon: 'code'}, {label: 'Remotion renders the MP4', icon: 'film'}, {label: 'I check it on my phone', icon: 'phone'},
         ]},
@@ -448,6 +448,7 @@ const sc = (kind: SceneSpec['kind'], at: number, extra: Partial<SceneSpec> = {})
     {title: 'It\'s *not confirmed* yet', body: 'A forecast. Bank Negara decides.', icon: 'search'},
     {title: 'So what does it mean *for you*?', icon: 'wallet'},
     {title: 'Next decision:', big: '21 Jan', body: 'Bank Negara could still keep the rate.', icon: 'calendar'},
+    {title: 'Say your loan is', big: 'RM400k', body: '30 years, floating rate (example).', icon: 'house'},
   ];
   POSTS.push({
     kind: 'video',
@@ -464,23 +465,23 @@ const sc = (kind: SceneSpec['kind'], at: number, extra: Partial<SceneSpec> = {})
         scenes: [
           sc('hook', 0, {chapter: 'OPR now'}),
           sc('statement', 1.40, {source: 'Example · RM400k loan, +0.25%', stmt: 0}),
-          sc('counters', 4.28, {source: 'bnm.gov.my · MPS, 5 Nov 2026', override: {counters: {title: 'Right now, the *OPR* is', items: [{label: 'Overnight Policy Rate', to: 2.75, suffix: '%', decimals: 2}]}}}),
+          sc('counters', 4.28, {source: 'bnm.gov.my · MPS, 5 Nov 2026', override: {counters: {title: 'Right now, the *OPR* is', note: 'Bank Negara', items: [{label: 'Overnight Policy Rate', to: 2.75, suffix: '%', decimals: 2}]}}}),
           sc('statement', 8.18, {source: 'bnm.gov.my · MPS, 5 Nov 2026', stmt: 1}),
           sc('compare', 10.16, {chapter: 'The forecast', source: 'The Star · NST · Nov 2026'}),
           sc('statement', 14.24, {source: 'Forecast, not confirmed', stmt: 2}),
           sc('statement', 16.04, {chapter: 'Your loan', stmt: 3}),
           sc('flow', 18.94, {source: 'BNM Reference Rate Framework', override: {flow: {title: 'Floating loan? It *moves with it*', nodes: c.flow.nodes}}}),
-          sc('route', 22.56, {source: 'Example · schematic map', override: {route: {...c.route!, title: 'Say a *RM400k* loan, 30 years', note: 'Example'}}}),
+          sc('statement', 22.56, {source: 'Example', stmt: 5}),
           sc('app', 25.78, {source: 'Example · own calculation', override: {app: {...c.app!, title: 'At *4.00%*', rows: c.app!.rows.slice(0, 2)}}}),
           sc('compare', 30.42, {source: 'Example · own calculation', override: {compare: {title: 'At *4.25%*', note: 'Example', before: {label: 'At 4.00%', value: 1910, text: 'RM1,910'}, after: {label: 'At 4.25%', value: 1968, text: 'RM1,968'}}}}),
           sc('bars', 35.62, {source: 'Example · own calculation', override: {bars: {...c.bars, title: 'About *RM58 more* a month'}}}),
           sc('counters', 38.84, {source: 'Example · 30 years, own calculation', override: {counters: {...c.counters!, title: 'Over the *whole loan*'}}}),
-          sc('checklist', 42.54, {chapter: 'Fixed loans', source: 'Bank PDS · your letter of offer', override: {checklist: {title: 'Loan *fixed*? You\'re fine', items: ['Rate stays during the fixed period', 'Check when it ends (letter of offer)', '✗ Floating loans move with the OPR']}}}),
+          sc('checklist', 42.54, {chapter: 'Fixed loans', source: 'Bank PDS · your letter of offer', override: {checklist: {title: 'Loan *fixed*? You\'re fine', items: ['Your rate stays the same', 'Until the fixed period ends', 'Check the end date in your letter of offer']}}}),
           sc('statement', 46.46, {chapter: 'What to do', source: 'bnm.gov.my · MPC dates 2027', stmt: 4}),
           sc('step', 49.22, {step: 0}),
           sc('step', 51.98, {step: 1}),
           sc('step', 53.56, {step: 2}),
-          sc('takeaway', 55.0),
+          sc('takeaway', 55.0, {override: {takeaway: {text: 'Plan now. *Don\'t panic.*', cta: 'Save this'}}}),
         ],
       },
     },
