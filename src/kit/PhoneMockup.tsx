@@ -11,7 +11,7 @@ export const PhoneMockup: React.FC<{
   children: React.ReactNode;
   style?: React.CSSProperties;
 }> = ({theme, width = 520, height = 940, screenBg, appTitle, children, style}) => {
-  const digital = theme.name === 'digital';
+  const digital = theme.name === 'digital' && !theme.soft;
   return (
     <div
       style={{

@@ -92,4 +92,17 @@ export const DIGITAL_VIDEO_TEMPLATES: VideoTemplateDef[] = [
       {kind: 'checklist', beats: 5}, {kind: 'statement', beats: 5, stmt: 0}, {kind: 'takeaway', beats: 5},
     ],
   },
+  // Editorial style (Dec 2026, from the owner's style references): one app-window card per beat,
+  // italic-serif accent words, segmented progress bar, soft blur-in motion, white grid canvas.
+  {
+    id: 'dv10-editorial-demo', theme: 'digital', name: 'Editorial Demo (long)', layout: 'editorial', background: 'canvas', accentVariant: 1, floatSeed: 'dv10',
+    floatPreset: 'video',
+    transitions: ['fade', 'slide-up', 'zoom', 'push', 'mask-iris', 'wipe', 'slide', 'clock-wipe'],
+    scenes: [
+      {kind: 'hook', beats: 5, chapter: 'The proof'}, {kind: 'gallery', beats: 6}, {kind: 'counters', beats: 5}, {kind: 'flow', beats: 5, chapter: 'How it works'},
+      {kind: 'step', beats: 4, step: 0, chapter: 'Set up'}, {kind: 'step', beats: 4, step: 1}, {kind: 'step', beats: 4, step: 2, chapter: 'Describe'}, {kind: 'chat', beats: 8},
+      {kind: 'step', beats: 4, step: 3, chapter: 'Approve + render'}, {kind: 'terminal', beats: 6}, {kind: 'bars', beats: 5, chapter: 'The numbers'}, {kind: 'compare', beats: 5},
+      {kind: 'checklist', beats: 5, chapter: 'Costs'}, {kind: 'statement', beats: 5, stmt: 0, chapter: 'Takeaway'}, {kind: 'takeaway', beats: 5},
+    ],
+  },
 ];

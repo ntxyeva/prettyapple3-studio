@@ -100,7 +100,7 @@ export const FloatingLayer: React.FC<{
 };
 
 const FloatThing: React.FC<{theme: KitTheme; item: FloatItem; size: number}> = ({theme, item, size}) => {
-  const digital = theme.name === 'digital';
+  const digital = theme.name === 'digital' && !theme.soft;
   const border = digital ? '2px solid #09090B' : `1.5px solid ${theme.dot}`;
   const shadow = digital ? '3px 3px 0 #09090B' : '0 6px 18px rgba(0,0,0,0.06)';
   switch (item.kind) {

@@ -36,7 +36,7 @@ export type VideoContent = {
 export type SceneKind =
   | 'hook' | 'chat' | 'terminal' | 'app' | 'step' | 'flow' | 'bars' | 'line' | 'donut' | 'compare' | 'counters' | 'route' | 'checklist' | 'takeaway' | 'statement' | 'gallery';
 
-export type Layout = 'left' | 'center' | 'split' | 'card' | 'bold' | 'band';
+export type Layout = 'left' | 'center' | 'split' | 'card' | 'bold' | 'band' | 'editorial';
 
 export type SceneSpec = {
   kind: SceneKind;
@@ -46,6 +46,8 @@ export type SceneSpec = {
   optional?: boolean;
   at?: number; // voice mode: scene start in seconds (snapped to the half-beat grid)
   override?: Partial<VideoContent>; // per-scene content (e.g. a second compare or counters scene)
+  chapter?: string; // editorial style: chapter label for the top progress bar (carries over until changed)
+  source?: string; // editorial style: small source line shown under this scene
 };
 
 /** Voiceover version: scenes are timed to the speaker instead of a fixed beat count. */

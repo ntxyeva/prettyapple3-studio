@@ -66,4 +66,16 @@ export const PROPERTY_VIDEO_TEMPLATES: VideoTemplateDef[] = [
       {kind: 'step', beats: 3, step: 2}, {kind: 'takeaway', beats: 4},
     ],
   },
+  // Editorial style (Dec 2026, from the owner's style references): app-window cards on warm paper,
+  // italic-serif accent words, segmented progress bar, soft blur-in motion.
+  {
+    id: 'pv8-editorial-paper', theme: 'property', name: 'Editorial Paper (long)', layout: 'editorial', background: 'paper', accentVariant: 1, floatSeed: 'pv8',
+    transitions: ['fade', 'slide-up', 'mask-iris', 'zoom', 'wipe', 'push', 'clock-wipe', 'slide'],
+    scenes: [
+      {kind: 'hook', beats: 4, chapter: 'OPR now'}, {kind: 'statement', beats: 3, stmt: 0}, {kind: 'compare', beats: 3, chapter: 'The forecast'}, {kind: 'flow', beats: 3, chapter: 'Your loan'},
+      {kind: 'app', beats: 3}, {kind: 'bars', beats: 3}, {kind: 'counters', beats: 3}, {kind: 'checklist', beats: 3, chapter: 'Who feels it'},
+      {kind: 'route', beats: 3}, {kind: 'statement', beats: 3, stmt: 1, chapter: 'What to do'}, {kind: 'step', beats: 3, step: 0}, {kind: 'step', beats: 3, step: 1},
+      {kind: 'step', beats: 3, step: 2}, {kind: 'takeaway', beats: 4},
+    ],
+  },
 ];

@@ -3,7 +3,7 @@ import React from 'react';
 import {AbsoluteFill, random, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {KitTheme} from './theme';
 
-export type BackgroundVariant = 'dots' | 'blobs' | 'particles' | 'grid';
+export type BackgroundVariant = 'dots' | 'blobs' | 'particles' | 'grid' | 'canvas' | 'paper';
 
 /** Live background: never a flat colour. Every variant moves on every frame. */
 export const Background: React.FC<{theme: KitTheme; variant?: BackgroundVariant; seed?: string}> = ({
@@ -38,6 +38,36 @@ export const Background: React.FC<{theme: KitTheme; variant?: BackgroundVariant;
       />
     );
   });
+
+  if (variant === 'canvas' || variant === 'paper') {
+    // Editorial style: fine grid (digital) or paper grain (property) plus two slow, soft glows.
+    const glows = [theme.accent, theme.pop].map((c, i) => {
+      const nx = noise2D(`${seed}-gx${i}`, frame / 300, i) * 0.25;
+      const ny = noise2D(`${seed}-gy${i}`, frame / 340, i + 3) * 0.2;
+      const size = 1.1 * width;
+      return (
+        <div key={i} style={{position: 'absolute', width: size, height: size, left: (i ? 0.85 : 0.1 + nx) * width - size / 2 + nx * width,
+          top: (i ? 0.78 : 0.22) * height - size / 2 + ny * height, borderRadius: '50%',
+          background: `radial-gradient(circle, ${c} 0%, transparent 62%)`, opacity: variant === 'canvas' ? (i ? 0.07 : 0.1) : (i ? 0.08 : 0.1), filter: 'blur(40px)'}} />
+      );
+    });
+    return (
+      <AbsoluteFill style={{backgroundColor: theme.bg, overflow: 'hidden'}}>
+        {variant === 'canvas' ? (
+          <AbsoluteFill style={{backgroundImage: 'linear-gradient(#EEF2F7 1.5px, transparent 1.5px), linear-gradient(90deg, #EEF2F7 1.5px, transparent 1.5px)',
+            backgroundSize: '60px 60px', backgroundPosition: `0px ${frame * 0.4}px`}} />
+        ) : (
+          <AbsoluteFill style={{opacity: 0.5, mixBlendMode: 'multiply'}}>
+            <svg width={width} height={height}>
+              <filter id={`grain-${seed}`}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={3} /><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.40  0 0 0 0 0.33  0 0 0 0.22 0" /></filter>
+              <rect width={width} height={height} filter={`url(#grain-${seed})`} />
+            </svg>
+          </AbsoluteFill>
+        )}
+        {glows}
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill style={{backgroundColor: theme.bg, overflow: 'hidden'}}>

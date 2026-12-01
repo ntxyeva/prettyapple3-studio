@@ -9,6 +9,7 @@ import {Watermark} from '../components';
 import {getTheme, SAFE_ZONE, VIDEO} from '../theme';
 import {AccentVariant, Background, CAPTION_RESERVE, Captions, FLOAT_PRESETS, FloatingLayer, kitTheme, makeTransition, ProgressSteps} from '../kit';
 import {SCENES, SceneCtx, sceneCues} from './scenes';
+import {CHROME_H, EDITORIAL_SCENES, EdChrome, SourceLine} from './editorial';
 import type {SceneSpec, VideoContent, VideoTemplateDef, VoiceTrack} from './types';
 
 export type VideoEngineProps = {
@@ -103,12 +104,16 @@ export const calculateEngineMetadata: CalculateMetadataFunction<VideoEngineProps
 };
 
 /** Background + floating layer that keep moving continuously across scene cuts. */
-const Backdrop: React.FC<{ctx: SceneCtx; offset: number; template: VideoTemplateDef}> = ({ctx, offset, template}) => (
-  <Shift offset={offset}>
-    <Background theme={ctx.t} variant={template.background} seed={template.floatSeed} />
-    <FloatingLayer theme={ctx.t} seed={template.floatSeed} count={14} items={template.floatPreset ? FLOAT_PRESETS[template.floatPreset] : undefined} />
-  </Shift>
-);
+const Backdrop: React.FC<{ctx: SceneCtx; offset: number; template: VideoTemplateDef}> = ({ctx, offset, template}) => {
+  const editorial = template.layout === 'editorial';
+  return (
+    <Shift offset={offset}>
+      <Background theme={ctx.t} variant={template.background} seed={template.floatSeed} />
+      <FloatingLayer theme={ctx.t} seed={template.floatSeed} count={editorial ? 8 : 14} sizeScale={editorial ? 0.75 : 1} opacityScale={editorial ? 0.7 : 1}
+        items={template.floatPreset ? FLOAT_PRESETS[template.floatPreset] : undefined} />
+    </Shift>
+  );
+};
 
 // Re-maps the local frame so moving backgrounds don't restart at each scene.
 const Shift: React.FC<{offset: number; children: React.ReactNode}> = ({offset, children}) => {
@@ -122,7 +127,9 @@ const FrameOffset: React.FC<{frame: number; children: React.ReactNode}> = ({fram
 );
 
 export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trackId, accentVariant, fit, sfx = 'full', voice}) => {
-  const t = kitTheme(template.theme, accentVariant ?? template.accentVariant);
+  const editorial = template.layout === 'editorial';
+  const t = kitTheme(template.theme, accentVariant ?? template.accentVariant, editorial);
+  const SceneSet = editorial ? EDITORIAL_SCENES : SCENES;
   const {fpb, slots, T, scenes} = planVideo(template, trackId, fit, voice);
   const transitions = voice?.transitions ?? template.transitions;
   const frame = useCurrentFrame();
@@ -158,11 +165,24 @@ export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trac
   const currentStep = Math.max(1, reached.length);
   const lastStepStart = reached.length ? slots[reached[reached.length - 1].i].from : 0;
 
+  // editorial chrome: chapters carry over from the last scene that named one
+  const sceneChapters: string[] = [];
+  scenes.forEach((s, i) => sceneChapters.push(s.chapter ?? sceneChapters[i - 1] ?? content.kicker));
+  const chapters = sceneChapters.filter((ch, i) => i === 0 || ch !== sceneChapters[i - 1]);
+  const curScene = Math.max(0, slots.findIndex((s, i) => frame >= s.from && (i === n - 1 || frame < slots[i + 1].from)));
+  const chapterIdx = sceneChapters.slice(0, curScene + 1).filter((ch, i, a) => i === 0 || ch !== a[i - 1]).length - 1;
+  const chapterStart = (() => {
+    let k = curScene;
+    while (k > 0 && sceneChapters[k - 1] === sceneChapters[curScene]) k--;
+    return slots[k].from;
+  })();
+  const innerW = VIDEO.width - SAFE_ZONE.left - SAFE_ZONE.right;
+
   return (
     <AbsoluteFill style={{backgroundColor: t.bg}}>
       <TransitionSeries>
         {slots.flatMap((s, i) => {
-          const Scene = SCENES[scenes[i].kind];
+          const Scene = SceneSet[scenes[i].kind];
           const ctx = ctxFor(i);
           const seq = (
             <TransitionSeries.Sequence key={`s${i}`} durationInFrames={s.durationInFrames + (i < n - 1 ? T : 0)}>
@@ -181,13 +201,24 @@ export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trac
           return [seq, <TransitionSeries.Transition key={`t${i}`} {...makeTransition(name, T, {width: VIDEO.width, height: VIDEO.height})} />];
         })}
       </TransitionSeries>
-      {t.name === 'digital' && stepScenes.length && frame >= slots[stepScenes[0].i].from - T ? (
+      {editorial ? (
+        <>
+          <div style={{position: 'absolute', left: SAFE_ZONE.left, top: SAFE_ZONE.top, width: innerW, height: CHROME_H}}>
+            <EdChrome t={t} chapters={chapters} current={chapterIdx} changedAt={chapterStart} width={innerW} />
+          </div>
+          {scenes[curScene]?.source ? (
+            <div style={{position: 'absolute', left: SAFE_ZONE.left, bottom: SAFE_ZONE.bottom}}>
+              <SourceLine key={curScene} t={t} text={scenes[curScene].source!} start={slots[curScene].from} />
+            </div>
+          ) : null}
+        </>
+      ) : t.name === 'digital' && stepScenes.length && frame >= slots[stepScenes[0].i].from - T ? (
         <div style={{position: 'absolute', left: SAFE_ZONE.left, top: SAFE_ZONE.top, width: VIDEO.width - SAFE_ZONE.left - SAFE_ZONE.right}}>
           <ProgressSteps theme={t} total={stepScenes.length} current={currentStep} start={lastStepStart} label={`${content.stepLabel ?? 'Step'} ${currentStep} of ${stepScenes.length}`} width={VIDEO.width - SAFE_ZONE.left - SAFE_ZONE.right} />
         </div>
       ) : null}
       {voice ? (
-        <Captions theme={t} words={voice.words} left={SAFE_ZONE.left} width={VIDEO.width - SAFE_ZONE.left - SAFE_ZONE.right} bottom={SAFE_ZONE.bottom + 44} />
+        <Captions theme={t} words={voice.words} left={SAFE_ZONE.left} width={innerW} bottom={SAFE_ZONE.bottom + 44} variant={editorial ? 'editorial' : 'pill'} />
       ) : null}
       <Watermark theme={getTheme(template.theme)} />
       <Soundtrack trackId={trackId} cues={finalCues} musicVolume={voice ? voice.musicVolume ?? 0.3 : 1} />

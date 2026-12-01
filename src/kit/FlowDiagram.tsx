@@ -39,7 +39,7 @@ export const FlowDiagram: React.FC<{
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const byId = Object.fromEntries(nodes.map((n, i) => [n.id, {...n, i}]));
-  const digital = theme.name === 'digital';
+  const digital = theme.name === 'digital' && !theme.soft;
   return (
     <div style={{position: 'relative', width, height}}>
       <svg width={width} height={height} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>

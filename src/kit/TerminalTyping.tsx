@@ -35,8 +35,8 @@ export const TerminalTyping: React.FC<{
     if (frame >= tm.from) cursorLine = i;
   });
   return (
-    <div style={{width, height, background: '#0B0B0F', borderRadius: 22, border: theme.name === 'digital' ? '2px solid #09090B' : 'none',
-      boxShadow: theme.name === 'digital' ? `8px 8px 0 ${theme.accent}` : '0 24px 50px rgba(0,0,0,0.25)', overflow: 'hidden', display: 'flex', flexDirection: 'column'}}>
+    <div style={{width, height, background: '#0B0B0F', borderRadius: 22, border: theme.name === 'digital' && !theme.soft ? '2px solid #09090B' : 'none',
+      boxShadow: theme.name === 'digital' && !theme.soft ? `8px 8px 0 ${theme.accent}` : '0 24px 50px rgba(0,0,0,0.25)', overflow: 'hidden', display: 'flex', flexDirection: 'column'}}>
       <div style={{height: 54, background: '#1F1F27', display: 'flex', alignItems: 'center', gap: 10, padding: '0 20px'}}>
         {['#F87171', '#FBBF24', '#4ADE80'].map((c) => <div key={c} style={{width: 16, height: 16, borderRadius: 8, background: c}} />)}
         <div style={{marginLeft: 16, fontFamily: theme.mono, fontSize: 20, color: '#A1A1AA'}}>{title}</div>

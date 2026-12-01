@@ -42,11 +42,13 @@ export const Captions: React.FC<{
   bottom: number;
   height?: number;
   fontSize?: number;
-}> = ({theme: t, words, left, width, bottom, height = CAPTION_RESERVE - 40, fontSize = 62}) => {
+  variant?: 'pill' | 'editorial';
+}> = ({theme: t, words, left, width, bottom, height = CAPTION_RESERVE - 40, fontSize = 62, variant = 'pill'}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const time = frame / fps;
-  const lines = React.useMemo(() => groupCaptions(words), [words]);
+  const editorial = variant === 'editorial';
+  const lines = React.useMemo(() => (editorial ? groupCaptions(words, 3, 18) : groupCaptions(words)), [words, editorial]);
   // the line on screen: from its first word until the next line starts (max 0.8 s after its last word)
   const idx = lines.findIndex((l, i) => {
     const next = lines[i + 1];
@@ -58,6 +60,31 @@ export const Captions: React.FC<{
   const lineStart = Math.round((line[0].s - 0.05) * fps);
   const pIn = spring({frame: frame - lineStart, fps, config: {damping: 14, stiffness: 220}});
   const digital = t.name === 'digital';
+  if (editorial) {
+    // big 1-3 word chunks, no box; the spoken word sits on an accent block, upcoming words are faint
+    return (
+      <div style={{position: 'absolute', left, width, bottom, height, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none'}}>
+        <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '6px 4px', maxWidth: width,
+          transform: `translateY(${interpolate(pIn, [0, 1], [18, 0])}px)`, filter: `blur(${Math.max(0, (1 - pIn) * 8).toFixed(2)}px)`,
+          opacity: interpolate(pIn, [0, 0.4], [0, 1], {extrapolateRight: 'clamp'})}}>
+          {line.map((w, i) => {
+            const active = time >= w.s - 0.03 && (i === line.length - 1 ? true : time < line[i + 1].s - 0.03);
+            const spoken = time >= w.s - 0.03;
+            const pop = spring({frame: frame - Math.round(w.s * fps), fps, config: {damping: 14, stiffness: 240}});
+            return (
+              <span key={i} style={{fontFamily: t.display, fontWeight: 800, fontSize: 76, lineHeight: 1.2, letterSpacing: digital ? -1.5 : -0.5,
+                color: active ? '#FFFFFF' : t.text, opacity: spoken ? 1 : 0.28, background: active ? t.accent : 'transparent',
+                borderRadius: 14, padding: '0 12px', display: 'inline-block',
+                transform: `scale(${active ? 1 + 0.06 * Math.sin(Math.min(1, pop) * Math.PI) : 1})`,
+                textShadow: active ? 'none' : '0 2px 0 rgba(255,255,255,0.8)'}}>
+                {w.w}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
   const box: React.CSSProperties = digital
     ? {background: '#FFFFFF', border: '3px solid #09090B', boxShadow: '6px 6px 0 #09090B', borderRadius: 20}
     : {background: '#FFFFFF', border: '1px solid #E4E4E7', boxShadow: '0 10px 30px rgba(24,24,27,0.10)', borderRadius: 24};

@@ -29,7 +29,7 @@ export const ChatThread: React.FC<{
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const at = chatFrames(messages, start, gap, typing);
-  const digital = theme.name === 'digital';
+  const digital = theme.name === 'digital' && !theme.soft;
   return (
     <div style={{display: 'flex', flexDirection: 'column', gap: 16, justifyContent: 'flex-end', flex: 1}}>
       {messages.map((m, i) => {

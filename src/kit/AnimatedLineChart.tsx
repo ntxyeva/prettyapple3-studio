@@ -55,7 +55,7 @@ export const AnimatedLineChart: React.FC<{
             </g>
           ) : null,
         )}
-        {p > 0 ? <circle cx={tip.x} cy={tip.y} r={16} fill={theme.pop} stroke={theme.name === 'digital' ? '#09090B' : '#FFFFFF'} strokeWidth={4} /> : null}
+        {p > 0 ? <circle cx={tip.x} cy={tip.y} r={16} fill={theme.pop} stroke={theme.name === 'digital' && !theme.soft ? '#09090B' : '#FFFFFF'} strokeWidth={4} /> : null}
       </svg>
       {labels ? (
         <div style={{display: 'flex', justifyContent: 'space-between', padding: `0 ${pad / 2}px`, marginTop: 8}}>

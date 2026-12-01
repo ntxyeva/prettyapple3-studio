@@ -22,7 +22,7 @@ export const AnimatedBarChart: React.FC<{
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const top = max ?? Math.max(...data.map((d) => d.value)) * 1.1;
-  const digital = theme.name === 'digital';
+  const digital = theme.name === 'digital' && !theme.soft;
   const colors = (i: number) => data[i].color ?? (i % 2 === 0 ? theme.accent : theme.pop);
   const barStyle = (i: number): React.CSSProperties => ({
     background: colors(i),
