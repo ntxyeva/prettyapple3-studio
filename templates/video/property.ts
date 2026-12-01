@@ -55,4 +55,15 @@ export const PROPERTY_VIDEO_TEMPLATES: VideoTemplateDef[] = [
       {kind: 'route', beats: 3}, {kind: 'bars', beats: 3}, {kind: 'checklist', beats: 3, optional: true}, {kind: 'takeaway', beats: 3},
     ],
   },
+  {
+    // Long-form property explainer (25-40 s), bold layout. Use without `fit`.
+    id: 'pv7-explainer-long', theme: 'property', name: 'Explainer (long)', layout: 'bold', background: 'blobs', accentVariant: 1, floatSeed: 'pv7',
+    transitions: ['clock-wipe', 'slide', 'zoom', 'mask-iris', 'wipe-diagonal', 'push', 'fade'],
+    scenes: [
+      {kind: 'hook', beats: 4}, {kind: 'statement', beats: 3, stmt: 0}, {kind: 'compare', beats: 3}, {kind: 'flow', beats: 3},
+      {kind: 'app', beats: 3}, {kind: 'bars', beats: 3}, {kind: 'counters', beats: 3}, {kind: 'checklist', beats: 3},
+      {kind: 'route', beats: 3}, {kind: 'statement', beats: 3, stmt: 1}, {kind: 'step', beats: 3, step: 0}, {kind: 'step', beats: 3, step: 1},
+      {kind: 'step', beats: 3, step: 2}, {kind: 'takeaway', beats: 4},
+    ],
+  },
 ];

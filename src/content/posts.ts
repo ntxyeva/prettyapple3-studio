@@ -289,4 +289,124 @@ export const POSTS: Post[] = [
       },
     },
   },
+  // ================= Wed 2 Dec 2026 (storyboards/2026-12-02-*.md) =================
+  // 12:00 PM property, OPR 2027. Sources: BNM MPS 5 Nov 2026; The Star / NST analyst coverage Nov 2026;
+  // BNM Reference Rate Framework (SBR linked solely to OPR); OCBC PDS (rate fixed during fixed period). Loan maths: own calculation.
+  {
+    kind: 'video',
+    id: 'wed-post-1',
+    props: {
+      template: vt('pv7-explainer-long'),
+      trackId: 'p3-quiet-street-long',
+      accentVariant: 1,
+      sfx: 'subtle',
+      content: {
+        theme: 'property',
+        kicker: 'Home loan maths',
+        hook: 'OPR naik? Your loan could cost *RM58 more* a month',
+        hookIcons: ['house', 'percent', 'calc'],
+        statements: [
+          {title: 'Right now the OPR is', big: '2.75%', body: 'Bank Negara kept it there on 5 Nov 2026.'},
+          {title: 'Next decision:', big: '21 Jan', body: 'Bank Negara could still keep the rate.'},
+        ],
+        compare: {title: 'Most economists expect *3%*', note: 'Forecast, not confirmed', before: {label: 'Now (BNM, Nov 2026)', value: 2.75, text: '2.75%'}, after: {label: 'Expected early 2027', value: 3.0, text: '3.00%'}},
+        flow: {title: 'How it reaches *your* loan', nodes: [
+          {label: 'OPR goes up', icon: 'percent'}, {label: 'Bank base rate (SBR) follows', icon: 'bank'}, {label: 'Floating loan rate rises', icon: 'house'}, {label: 'Monthly instalment goes up', icon: 'coin'},
+        ]},
+        app: {title: 'Run the *numbers*', screen: 'Loan calculator', note: 'Example', rows: [
+          {label: 'Loan', value: 'RM400,000 · 30 yrs'}, {label: 'At 4.00%', value: 'RM1,910 / month'}, {label: 'At 4.25%', value: 'RM1,968 / month'}, {label: 'Extra', value: '+RM58 / month', strong: true},
+        ]},
+        bars: {title: '+0.25% = this much *more*', note: 'Example', data: [
+          {label: 'RM300k loan', value: 44, display: {prefix: '+RM'}}, {label: 'RM400k loan', value: 58, display: {prefix: '+RM'}}, {label: 'RM500k loan', value: 73, display: {prefix: '+RM'}},
+        ]},
+        counters: {title: 'Over 30 years it adds up', note: 'Example', items: [{label: 'Extra on a RM400k loan', to: 20915, prefix: 'RM'}]},
+        checklist: {title: 'Who *feels* it', items: ['Floating-rate home loans', 'New and existing borrowers', '✗ Fixed-rate period (check your letter of offer)']},
+        route: {title: 'Anywhere on the line, *same maths*', lineName: 'MRT Kajang Line', note: 'Schematic', stations: [
+          {name: 'Taman Connaught'}, {name: 'Taman Suntex'}, {name: 'Sri Raya'}, {name: 'Bandar Tun Hussein Onn'}, {name: 'Batu 11 Cheras'},
+        ]},
+        steps: [
+          {title: 'Check if your loan is floating', detail: 'It says so in your letter of offer.', icon: 'doc'},
+          {title: 'Ask your bank your rate', detail: 'Base rate (SBR) + spread = your rate.', icon: 'bank'},
+          {title: 'Keep a small buffer', detail: 'Set a little aside each month.', icon: 'wallet'},
+        ],
+        takeaway: {text: 'Plan for *+0.25%* now. Don\'t panic.', cta: 'Save this'},
+        footnote: 'Example figures; rates vary by bank. OPR rise is a forecast, not confirmed. Sources: BNM, The Star, NST. Figures as of December 2026. General info, not financial advice.',
+      },
+    },
+  },
+  // 5:30 PM property carousel, Budget 2027 first-home proposal. Source: MOF Budget 2027 Tax Measures, Appendix 16.
+  // RM700k saving is an estimate of the proposal applied to the tiered transfer duty (own maths).
+  {
+    kind: 'carousel',
+    id: 'wed-post-2',
+    props: {
+      template: ct('pc4-card'),
+      accentVariant: 0,
+      content: {
+        theme: 'property',
+        footnote: 'Estimate, if the proposal passes as described. Source: MOF Budget 2027 Tax Measures. Figures as of December 2026. General info, not financial or legal advice.',
+        slides: [
+          {layout: 'hook', kicker: 'Budget 2027', title: 'First home up to *RM750k*? Stamp duty could drop', sub: 'What changes, and the maths on a RM700k home. Swipe right.'},
+          {layout: 'comparison', title: 'Now vs the proposal', left: {label: 'Until 2027', value: 'RM500k'}, right: {label: '2027 to 2030', value: 'RM750k'},
+            caption: 'Price cap for the first-home stamp duty exemption.'},
+          {layout: 'donut', title: 'A RM700k home', segments: [{label: 'First RM500k: 100% off', value: 500}, {label: 'Next RM200k: 50% off', value: 200}], center: 'RM700k'},
+          {layout: 'chart', title: 'Transfer duty, RM700k home', data: [
+            {label: 'Normal', value: 15000, display: {prefix: 'RM'}}, {label: 'Proposal', value: 3000, display: {prefix: 'RM'}},
+          ]},
+          {layout: 'big-number', title: 'You could save about', value: 'RM12k', caption: 'on transfer duty alone (estimate).'},
+          {layout: 'checklist', title: 'Who it is for', items: ['Malaysian citizens', 'First residential home', 'SPA signed 2027 to 2030', 'Price up to RM750,000']},
+          {layout: 'quote', title: 'Before you sign', quote: 'It is a proposal until the law passes. Check with your lawyer first.'},
+        ],
+      },
+    },
+  },
+  // 8:30 PM digital, behind the scenes. Real counts from this repo (1 Dec 2026); Remotion license FAQ; Claude Code docs.
+  {
+    kind: 'video',
+    id: 'wed-post-3',
+    props: {
+      template: vt('dv9-behind-the-scenes'),
+      trackId: 'd2-pixel-rush-long',
+      accentVariant: 1,
+      sfx: 'subtle',
+      content: {
+        theme: 'digital',
+        kicker: 'Behind the scenes',
+        hook: 'This video? I didn\'t edit it. *Claude Code* did.',
+        hookIcons: ['phone', 'film', 'robot'],
+        gallery: {title: 'Didn\'t edit *these* either', images: [
+          {src: 'stills/stamp-duty-slide.png', label: 'Stamp duty'}, {src: 'stills/claude-phone-video.png', label: 'Claude on phone'}, {src: 'stills/dsr-video.png', label: 'DSR'},
+        ]},
+        counters: {title: 'My *week* so far', items: [{label: 'Videos', to: 5}, {label: 'Carousels', to: 2}, {label: 'Editing apps opened', to: 0}]},
+        flow: {title: 'How it *works*', nodes: [
+          {label: 'I describe it', icon: 'chat'}, {label: 'Claude Code writes the code', icon: 'code'}, {label: 'Remotion renders the MP4', icon: 'film'}, {label: 'I check it on my phone', icon: 'phone'},
+        ]},
+        stepLabel: 'Step',
+        steps: [
+          {title: 'Open the Code tab', detail: 'In the Claude app. Runs on a cloud computer, no laptop.', icon: 'phone'},
+          {title: 'Set your rules once', detail: 'Colours, text zones, music style. Saved in a file it reads every time.', icon: 'doc'},
+          {title: 'Describe the video', detail: 'Plain words, like talking to an editor.', icon: 'chat'},
+          {title: 'Approve the storyboard', detail: 'Check every scene before it renders.', icon: 'check'},
+        ],
+        chat: {title: 'My *real* prompts', app: 'Claude Code', messages: [
+          {from: 'user', text: 'Don\'t overdo the sound effect on this one'},
+          {from: 'bot', text: 'Done ✓ Subtle mix: fewer pops, softer whooshes'},
+          {from: 'user', text: 'Render it'},
+          {from: 'bot', text: 'Rendered ✓ 37.6 s, 4.5 MB'},
+        ]},
+        terminal: {title: 'Then it *renders*', lines: [
+          {text: 'npx remotion render qa-post-1 video.mp4', type: 'cmd'}, {text: 'rendering 1,125 frames…', type: 'out'}, {text: '✓ video.mp4  37.6 s · 4.5 MB', type: 'ok'},
+          {text: 'python3 finalize.py video.mp4', type: 'cmd'}, {text: '✓ loudness -14 LUFS', type: 'ok'},
+        ]},
+        bars: {title: 'Even the *music* is code', data: [
+          {label: 'Music tracks', value: 16}, {label: 'Sound effects', value: 16}, {label: 'Templates', value: 22},
+        ]},
+        compare: {title: 'Editing vs *describing*', note: 'Example', before: {label: 'Editing by hand', value: 180, text: '3 hours'}, after: {label: 'Describing it', value: 20, text: '20 min'}},
+        checklist: {title: 'What it *costs*', items: ['Remotion: free for individuals and teams of up to 3', 'Claude Code: needs a paid Claude plan', '✗ No editing app subscription']},
+        statements: [{title: 'You don\'t need to learn *editing*.', body: 'You need to learn to describe what you want.'}],
+        takeaway: {text: 'Learn to *describe*, not to edit', cta: 'Follow for my full setup'},
+        footnote: 'Made with Claude Code + Remotion. Not affiliated with Anthropic or Remotion. Info as of December 2026.',
+      },
+    },
+  },
 ];

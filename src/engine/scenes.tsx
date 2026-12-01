@@ -1,5 +1,5 @@
 import React from 'react';
-import {useCurrentFrame, useVideoConfig} from 'remotion';
+import {Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {
   AnimatedBarChart, AnimatedLineChart, BarLabels, ChatThread, CountUp, DonutRing, FlowDiagram, IconBadge, KineticText, KitTheme,
   PhoneMockup, RouteMap, TerminalTyping, chatFrames, enter, kineticWordFrames, layoutFlow, popStyle, progress, terminalTiming,
@@ -434,12 +434,17 @@ const StatementScene: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
   return (
     <SceneFrame ctx={ctx} title={st.title}>
       {st.big ? (
-        <div style={{...popStyle(t, pBig), fontFamily: t.display, fontWeight: 800, fontSize: 300, lineHeight: 0.9, color: t.accent, letterSpacing: -8,
+        <div style={{...popStyle(t, pBig), fontFamily: t.display, fontWeight: 800, fontSize: Math.min(300, 880 / (st.big.length * 0.62)), lineHeight: 0.9, color: t.accent, letterSpacing: -6,
           textShadow: t.name === 'digital' ? '8px 8px 0 #09090B' : 'none'}}>{st.big}</div>
       ) : null}
       {st.icon ? (
         <div style={popStyle(t, pBig)}>
           <IconBadge name={st.icon} size={170} bg={t.pop} fg="#09090B" border={t.name === 'digital' ? '3px solid #09090B' : 'none'} shadow={t.card.boxShadow} />
+        </div>
+      ) : null}
+      {st.image ? (
+        <div style={{...popStyle(t, pBig), background: '#FFFFFF', border: t.card.border, boxShadow: t.card.boxShadow, borderRadius: t.card.radius, padding: 14, maxWidth: 900}}>
+          <Img src={staticFile(st.image)} style={{width: '100%', borderRadius: Math.max(6, t.card.radius - 8), display: 'block'}} />
         </div>
       ) : null}
       {st.body ? (
@@ -452,7 +457,37 @@ const StatementScene: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
   );
 };
 
+/** Real stills (e.g. frames from past posts) fanned out as cards that pop in one by one. */
+const GalleryScene: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
+  const {t, c, fpb} = ctx;
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const g = c.gallery!;
+  const n = g.images.length;
+  return (
+    <SceneFrame ctx={ctx} title={g.title}>
+      <div style={{position: 'relative', width: 900, height: 880}}>
+        {g.images.map((im, i) => {
+          const p = enter(t, frame, fps, Math.round(fpb * (0.4 + i * 0.5)));
+          const angle = (i - (n - 1) / 2) * 7;
+          const x = 450 - 170 + (i - (n - 1) / 2) * 230;
+          return (
+            <div key={i} style={{position: 'absolute', left: x, top: 40 + Math.abs(i - (n - 1) / 2) * 30, width: 340, ...popStyle(t, p),
+              transform: `${popStyle(t, p).transform ?? ''} rotate(${angle}deg)`}}>
+              <div style={{background: '#FFFFFF', border: t.card.border, boxShadow: t.name === 'digital' ? '6px 6px 0 #09090B' : '0 16px 40px rgba(0,0,0,0.12)', borderRadius: 22, padding: 10}}>
+                <Img src={staticFile(im.src)} style={{width: '100%', borderRadius: 14, display: 'block'}} />
+                {im.label ? <div style={{fontFamily: t.body, fontWeight: 700, fontSize: 26, color: t.text, padding: '10px 6px 4px'}}>{im.label}</div> : null}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </SceneFrame>
+  );
+};
+
 export const SCENES: Record<SceneKind, React.FC<{ctx: SceneCtx}>> = {
+  gallery: GalleryScene,
   statement: StatementScene,
   hook: HookScene, chat: ChatScene, terminal: TerminalScene, app: AppScene, step: StepScene, flow: FlowScene, bars: BarsScene,
   line: LineScene, donut: DonutScene, compare: CompareScene, counters: CountersScene, route: RouteScene, checklist: ChecklistScene, takeaway: TakeawayScene,
@@ -466,6 +501,7 @@ const sceneTitle = (ctx: SceneCtx): string | null => {
     case 'app': return c.app!.title;
     case 'step': return c.steps![spec.step ?? 0].title;
     case 'statement': return c.statements![spec.stmt ?? 0].title;
+    case 'gallery': return c.gallery!.title;
     case 'flow': return c.flow.title;
     case 'bars': return c.bars.title;
     case 'line': return c.line!.title;
@@ -530,6 +566,9 @@ export const sceneCues = (ctx: SceneCtx): SfxCue[] => {
       break;
     case 'checklist':
       c.checklist!.items.forEach((_, i) => cues.push({sfx: popFx(i), frame: B(0.5 + i * 0.4)}));
+      break;
+    case 'gallery':
+      c.gallery!.images.forEach((_, i) => cues.push({sfx: popFx(i), frame: B(0.4 + i * 0.5)}));
       break;
     case 'statement':
       cues.push({sfx: 'pop-2', frame: B(0.4)}, {sfx: 'rise-short', frame: B(0.4), volume: 0.5}, {sfx: 'pop-1', frame: B(1), volume: 0.6});

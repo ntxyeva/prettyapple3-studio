@@ -9,7 +9,8 @@ export type VideoContent = {
   hookIcons?: IconName[];
   steps?: {title: string; detail?: string; icon?: IconName}[];
   stepLabel?: string; // progress label word, e.g. 'Tip' -> "Tip 2 of 4" (default 'Step')
-  statements?: {title: string; big?: string; body?: string; icon?: IconName}[]; // big-text scenes (answers, did-you-know cards)
+  statements?: {title: string; big?: string; body?: string; icon?: IconName; image?: string}[]; // big-text scenes; image = path under assets/
+  gallery?: {title: string; images: {src: string; label?: string}[]}; // real stills (paths under assets/), shown as fanned cards
   chat?: {title: string; app?: string; messages: ChatMessage[]};
   terminal?: {title: string; lines: TermLine[]};
   app?: {title: string; screen: string; rows: {label: string; value: string; strong?: boolean}[]; note?: string};
@@ -33,7 +34,7 @@ export type VideoContent = {
 };
 
 export type SceneKind =
-  | 'hook' | 'chat' | 'terminal' | 'app' | 'step' | 'flow' | 'bars' | 'line' | 'donut' | 'compare' | 'counters' | 'route' | 'checklist' | 'takeaway' | 'statement';
+  | 'hook' | 'chat' | 'terminal' | 'app' | 'step' | 'flow' | 'bars' | 'line' | 'donut' | 'compare' | 'counters' | 'route' | 'checklist' | 'takeaway' | 'statement' | 'gallery';
 
 export type Layout = 'left' | 'center' | 'split' | 'card' | 'bold' | 'band';
 

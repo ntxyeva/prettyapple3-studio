@@ -80,4 +80,16 @@ export const DIGITAL_VIDEO_TEMPLATES: VideoTemplateDef[] = [
       {kind: 'takeaway', beats: 5},
     ],
   },
+  {
+    // Long-form behind-the-scenes how-to with a real-stills gallery. Use without `fit`.
+    id: 'dv9-behind-the-scenes', theme: 'digital', name: 'Behind the Scenes (long)', layout: 'card', background: 'grid', accentVariant: 1, floatSeed: 'dv9',
+    floatPreset: 'video',
+    transitions: ['push', 'glitch', 'clock-wipe', 'slide', 'zoom', 'flip', 'wipe'],
+    scenes: [
+      {kind: 'hook', beats: 5}, {kind: 'gallery', beats: 6}, {kind: 'counters', beats: 5}, {kind: 'flow', beats: 5},
+      {kind: 'step', beats: 4, step: 0}, {kind: 'step', beats: 4, step: 1}, {kind: 'step', beats: 4, step: 2}, {kind: 'chat', beats: 8},
+      {kind: 'step', beats: 4, step: 3}, {kind: 'terminal', beats: 6}, {kind: 'bars', beats: 5}, {kind: 'compare', beats: 5},
+      {kind: 'checklist', beats: 5}, {kind: 'statement', beats: 5, stmt: 0}, {kind: 'takeaway', beats: 5},
+    ],
+  },
 ];

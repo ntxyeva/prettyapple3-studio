@@ -109,7 +109,7 @@ const SlideBody: React.FC<{t: KitTheme; s: SlideContent; titleColor?: string; hi
       return (
         <div style={{display: 'flex', flexDirection: 'column', gap: 26}}>
           {title}
-          <div style={{...card(t), padding: '40px 40px 36px', position: 'relative'}}>
+          <div style={{...card(t), padding: '40px 40px 36px', position: 'relative', marginTop: 40}}>
             <div style={{position: 'absolute', top: -46, left: 26, fontFamily: t.display, fontSize: 160, lineHeight: 1, color: t.accent}}>“</div>
             <div style={{fontFamily: t.body, fontWeight: 700, fontSize: 52, lineHeight: 1.25, color: t.text}}>{s.quote}</div>
           </div>
