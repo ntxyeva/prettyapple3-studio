@@ -36,5 +36,5 @@ Is your home loan floating or fixed?
 
 === NOTES ===
 - TikTok gets video-voice.mp4 (owner's voiceover, word-by-word captions, 58.7 s).
-- Facebook gets video.mp4 (text on screen, no voice).
-- Template pv7-explainer-long, amber accent, original track "Quiet Street (long)" (p3-quiet-street-long, 90 BPM), subtle sound-effects mix.
+- Facebook gets video.mp4 (text on screen, no voice, 27.4 s).
+- Editorial style (template pv8-editorial-paper), amber accent, original track "Quiet Street (long)" (p3-quiet-street-long, 90 BPM), subtle sound-effects mix.
