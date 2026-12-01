@@ -1,0 +1,41 @@
+=== TIKTOK (8:30 PM MYT, Wed 2 Dec 2026) — voice version: video-voice.mp4 ===
+I didn't edit this video. Claude Code did, from my phone. Here's how. #claudecode #remotion #aitips #contentcreator #malaysia
+
+=== FACEBOOK PAGE (8:30 PM MYT, Wed 2 Dec 2026) — text version: video.mp4 ===
+This video? I didn't edit it. Claude Code did 🎬
+
+Everything on my page this week (5 videos, 2 carousels) was made without opening an editing app. All from my phone.
+
+How it works:
+1️⃣ Open the Code tab in the Claude app. It runs on a cloud computer, so no laptop needed.
+2️⃣ Set your rules once: colours, where the text goes, what kind of music. It saves them in a file and follows them every time.
+3️⃣ Describe the video in plain words, like talking to an editor. My real prompt: "Don't overdo the sound effect on this one." It fixed it.
+4️⃣ Approve the storyboard first, then it renders the MP4.
+
+Even the music is made with code: 16 original tracks so far.
+
+What it costs:
+✅ Remotion (the video tool it uses): free for individuals and teams of up to 3
+✅ Claude Code: needs a paid Claude plan
+❌ No editing app subscription
+
+The "3 hours vs 20 minutes" in the video is an example, not a measurement.
+
+You don't need to learn editing anymore. You need to learn to describe what you want.
+
+Made with Claude Code + Remotion. Not affiliated with Anthropic or Remotion. Info as of December 2026.
+
+What would you make first if editing wasn't the hard part?
+
+=== SOURCES ===
+- Remotion license FAQ (free for individuals and organisations of up to 3 people): https://www.remotion.dev/docs/license/faq
+- Remotion agent skills for Claude Code: https://www.remotion.dev/docs/agents/skills
+- Claude Code in the Claude app / on the web (cloud sessions, paid plans): https://code.claude.com/docs/en/claude-code-on-the-web
+- CLAUDE.md project memory, read at the start of every session: https://code.claude.com/docs/en/memory
+- Counts (5 videos, 2 carousels, 16 music tracks, 16 sound effects): this studio's own files, counted 1 Dec 2026.
+- Inspiration: the "Claude Code + Remotion" trend (structure only; script, visuals and audio are original).
+
+=== NOTES ===
+- TikTok gets video-voice.mp4 (owner's voiceover, word-by-word captions).
+- Facebook gets video.mp4 (text on screen, no voice).
+- Template dv9-behind-the-scenes, orange accent, original track "Pixel Rush (long)" (d2-pixel-rush-long, 122 BPM), subtle sound-effects mix.

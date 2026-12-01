@@ -1,15 +1,15 @@
 import {TransitionSeries} from '@remotion/transitions';
 import React from 'react';
-import {AbsoluteFill, CalculateMetadataFunction, Freeze, useCurrentFrame} from 'remotion';
-import {beatFrame, sceneTimeline} from '../audio/beats';
+import {AbsoluteFill, Audio, CalculateMetadataFunction, Freeze, staticFile, useCurrentFrame} from 'remotion';
+import {beatFrame, SceneSlot, sceneTimeline, snapFrame} from '../audio/beats';
 import {SfxCue, whooshFx} from '../audio/sfx';
 import {Soundtrack} from '../audio/Soundtrack';
 import {getTrack} from '../audio/tracks';
 import {Watermark} from '../components';
 import {getTheme, SAFE_ZONE, VIDEO} from '../theme';
-import {AccentVariant, Background, FLOAT_PRESETS, FloatingLayer, kitTheme, makeTransition, ProgressSteps} from '../kit';
+import {AccentVariant, Background, CAPTION_RESERVE, Captions, FLOAT_PRESETS, FloatingLayer, kitTheme, makeTransition, ProgressSteps} from '../kit';
 import {SCENES, SceneCtx, sceneCues} from './scenes';
-import type {SceneSpec, VideoContent, VideoTemplateDef} from './types';
+import type {SceneSpec, VideoContent, VideoTemplateDef, VoiceTrack} from './types';
 
 export type VideoEngineProps = {
   template: VideoTemplateDef;
@@ -19,6 +19,7 @@ export type VideoEngineProps = {
   maxSeconds?: number; // optional cap (used for 3-second template tests)
   fit?: [number, number]; // target duration range in seconds, e.g. [12, 15] for the 12 PM slot
   sfx?: 'full' | 'subtle'; // subtle: fewer, quieter effects (no word pops or ticks)
+  voice?: VoiceTrack; // voiceover version: scenes timed to the speaker, word-by-word captions
 };
 
 /**
@@ -53,12 +54,24 @@ export const fitScenes = (template: VideoTemplateDef, bpm: number, fit?: [number
 };
 
 /** Scene layout on the beat grid. Every scene starts on a beat; transitions start on that beat. */
-export const planVideo = (template: VideoTemplateDef, trackId: string, fit?: [number, number]) => {
+export const planVideo = (template: VideoTemplateDef, trackId: string, fit?: [number, number], voice?: VoiceTrack) => {
   const g = {bpm: getTrack(trackId).bpm, fps: VIDEO.fps};
   const fpb = (g.fps * 60) / g.bpm;
+  const T = Math.max(8, Math.round(fpb / 2)); // transition length: half a beat
+  if (voice) {
+    // Voice mode: each scene starts on the half-beat nearest to its spoken cue (a few frames early),
+    // and the video ends on a beat after the last word plus a short tail.
+    const scenes = voice.scenes;
+    const starts = scenes.map((s, i) => (i === 0 ? 0 : snapFrame(g, (s.at ?? 0) * g.fps - 3, 'half')));
+    const total = snapFrame(g, (voice.duration + (voice.tail ?? 1.2)) * g.fps, 'beat');
+    const slots: SceneSlot[] = scenes.map((s, i) => {
+      const to = i < scenes.length - 1 ? starts[i + 1] : total;
+      return {index: i, startBeat: starts[i] / fpb, beats: (to - starts[i]) / fpb, from: starts[i], durationInFrames: to - starts[i]};
+    });
+    return {g, fpb, scenes: scenes.map((s, i) => ({...s, beats: slots[i].beats})), slots, T, total};
+  }
   const scenes = fitScenes(template, g.bpm, fit);
   const slots = sceneTimeline(g, scenes.map((s) => s.beats));
-  const T = Math.max(8, Math.round(fpb / 2)); // transition length: half a beat
   const total = beatFrame(g, scenes.reduce((a, s) => a + s.beats, 0));
   return {g, fpb, scenes, slots, T, total};
 };
@@ -84,7 +97,7 @@ const subtleCues = (cues: SfxCue[]): SfxCue[] => {
 };
 
 export const calculateEngineMetadata: CalculateMetadataFunction<VideoEngineProps> = ({props}) => {
-  const {total} = planVideo(props.template, props.trackId, props.fit);
+  const {total} = planVideo(props.template, props.trackId, props.fit, props.voice);
   const cap = props.maxSeconds ? Math.round(props.maxSeconds * VIDEO.fps) : Infinity;
   return {durationInFrames: Math.min(total, cap), fps: VIDEO.fps, width: VIDEO.width, height: VIDEO.height};
 };
@@ -108,15 +121,16 @@ const FrameOffset: React.FC<{frame: number; children: React.ReactNode}> = ({fram
   </Freeze>
 );
 
-export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trackId, accentVariant, fit, sfx = 'full'}) => {
+export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trackId, accentVariant, fit, sfx = 'full', voice}) => {
   const t = kitTheme(template.theme, accentVariant ?? template.accentVariant);
-  const {fpb, slots, T, scenes} = planVideo(template, trackId, fit);
+  const {fpb, slots, T, scenes} = planVideo(template, trackId, fit, voice);
+  const transitions = voice?.transitions ?? template.transitions;
   const frame = useCurrentFrame();
   const n = scenes.length;
 
   const ctxFor = (i: number): SceneCtx => ({
     t,
-    c: content,
+    c: scenes[i].override ? {...content, ...scenes[i].override} : content,
     layout: template.layout,
     fpb,
     dur: slots[i].durationInFrames,
@@ -132,7 +146,11 @@ export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trac
     sceneCues(ctxFor(i)).forEach((c) => cues.push({...c, frame: c.frame + s.from}));
   });
 
-  const finalCues = sfx === 'subtle' ? subtleCues(cues) : cues;
+  // voice mode: the subtle mix, a little quieter again so effects never cover the speech
+  const finalCues = voice
+    ? subtleCues(cues).map((c) => ({...c, volume: (c.volume ?? 1) * 0.7}))
+    : sfx === 'subtle' ? subtleCues(cues) : cues;
+  const bottomPad = SAFE_ZONE.bottom + (voice ? CAPTION_RESERVE : 0);
 
   // step counter (digital): "Step x of N", advancing when each step scene starts
   const stepScenes = scenes.map((s, i) => ({s, i})).filter((x) => x.s.kind === 'step');
@@ -150,7 +168,7 @@ export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trac
             <TransitionSeries.Sequence key={`s${i}`} durationInFrames={s.durationInFrames + (i < n - 1 ? T : 0)}>
               <AbsoluteFill>
                 <Backdrop ctx={ctx} offset={s.from} template={template} />
-                <AbsoluteFill style={{padding: `${SAFE_ZONE.top}px ${SAFE_ZONE.right}px ${SAFE_ZONE.bottom}px ${SAFE_ZONE.left}px`}}>
+                <AbsoluteFill style={{padding: `${SAFE_ZONE.top}px ${SAFE_ZONE.right}px ${bottomPad}px ${SAFE_ZONE.left}px`}}>
                   <div style={{position: 'relative', width: '100%', height: '100%'}}>
                     <Scene ctx={ctx} />
                   </div>
@@ -159,7 +177,7 @@ export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trac
             </TransitionSeries.Sequence>
           );
           if (i === n - 1) return [seq];
-          const name = template.transitions[i % template.transitions.length];
+          const name = transitions[i % transitions.length];
           return [seq, <TransitionSeries.Transition key={`t${i}`} {...makeTransition(name, T, {width: VIDEO.width, height: VIDEO.height})} />];
         })}
       </TransitionSeries>
@@ -168,8 +186,12 @@ export const VideoEngine: React.FC<VideoEngineProps> = ({template, content, trac
           <ProgressSteps theme={t} total={stepScenes.length} current={currentStep} start={lastStepStart} label={`${content.stepLabel ?? 'Step'} ${currentStep} of ${stepScenes.length}`} width={VIDEO.width - SAFE_ZONE.left - SAFE_ZONE.right} />
         </div>
       ) : null}
+      {voice ? (
+        <Captions theme={t} words={voice.words} left={SAFE_ZONE.left} width={VIDEO.width - SAFE_ZONE.left - SAFE_ZONE.right} bottom={SAFE_ZONE.bottom + 44} />
+      ) : null}
       <Watermark theme={getTheme(template.theme)} />
-      <Soundtrack trackId={trackId} cues={finalCues} />
+      <Soundtrack trackId={trackId} cues={finalCues} musicVolume={voice ? voice.musicVolume ?? 0.3 : 1} />
+      {voice ? <Audio src={staticFile(voice.file)} /> : null}
     </AbsoluteFill>
   );
 };

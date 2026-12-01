@@ -1,0 +1,40 @@
+=== TIKTOK (12:00 PM MYT, Wed 2 Dec 2026) — voice version: video-voice.mp4 ===
+OPR naik in 2027? A RM400k loan could cost RM58 more a month. Not financial advice. #OPR #homeloan #hartanah #rumah #KL
+
+=== FACEBOOK PAGE (12:00 PM MYT, Wed 2 Dec 2026) — text version: video.mp4 ===
+OPR might go up in 2027. Here's what it could mean for your home loan 🏠📈
+
+Bank Negara kept the OPR at 2.75% on 5 November 2026. Most economists now expect a rise to 3% in early 2027, but it's not confirmed. The next decision is on 21 January 2027.
+
+Why it matters: a floating-rate home loan is priced off your bank's base rate (SBR), and the SBR is linked to the OPR. When the OPR goes up, a floating loan usually follows.
+
+Example (rates typical, varies by bank), 30-year loan, 4.00% → 4.25%:
+• RM300,000 loan: about +RM44 a month
+• RM400,000 loan: RM1,910 → RM1,968, about +RM58 a month (close to RM21,000 over 30 years)
+• RM500,000 loan: about +RM73 a month
+
+Fixed rate? Your rate stays the same during the fixed period. Check when it ends in your letter of offer.
+
+3 things to do this month:
+1️⃣ Check if your loan is floating (it's in your letter of offer).
+2️⃣ Ask your bank for your current rate (base rate + spread).
+3️⃣ Keep a small buffer each month.
+
+Plan now, don't panic. Figures as of December 2026.
+General info, not financial or legal advice.
+
+Is your home loan floating or fixed?
+
+=== SOURCES ===
+- Bank Negara Malaysia, Monetary Policy Statement, 5 Nov 2026 (OPR 2.75%; next MPC 21 Jan 2027): https://www.bnm.gov.my/-/monetary-policy-statement-05112026
+- BNM Reference Rate Framework (Standardised Base Rate linked solely to the OPR): https://www.bnm.gov.my
+- The Star, 6 Nov 2026, analysts expect a 25 bps rise in 2027: https://www.thestar.com.my/business/business-news/2026/11/06/bank-negara-likely-to-raise-opr-by-25bps-in-2027---analysts
+- The Star, 9 Nov 2026, "BNM expected to raise rates in 2027": https://www.thestar.com.my/business/business-news/2026/11/09/bnm-expected-to-raise-rates-in-2027
+- NST, Nov 2026, HSBC OPR hike forecast: https://www.nst.com.my/business/corporate/2026/11/1580629/strong-q3-growth-reinforces-hsbcs-opr-hike-forecast
+- OCBC home loan Product Disclosure Sheet (rate fixed during the fixed period)
+- Loan maths: own calculation (standard annuity formula, 30 years). RM400k: RM1,909.66 → RM1,967.76 (+RM58.10/month, about RM20,915 over 30 years).
+
+=== NOTES ===
+- TikTok gets video-voice.mp4 (owner's voiceover, word-by-word captions, 58.7 s).
+- Facebook gets video.mp4 (text on screen, no voice).
+- Template pv7-explainer-long, amber accent, original track "Quiet Street (long)" (p3-quiet-street-long, 90 BPM), subtle sound-effects mix.

@@ -410,3 +410,115 @@ export const POSTS: Post[] = [
     },
   },
 ];
+
+// ================= Voiceover versions (TikTok), Wed 2 Dec 2026 =================
+// Same facts as the text versions above. Scenes start on the owner's spoken cues (Whisper word
+// timings, corrected by hand), snapped to the half-beat grid; captions are shown word by word.
+import oprCaptions from './voice/opr.captions.json';
+import ccCaptions from './voice/claude-code.captions.json';
+import type {SceneSpec, VideoContent} from '../engine/types';
+
+const videoPost = (id: string) => {
+  const p = POSTS.find((x) => x.id === id);
+  if (!p || p.kind !== 'video') throw new Error(`No video post ${id}`);
+  return p.props;
+};
+const sc = (kind: SceneSpec['kind'], at: number, extra: Partial<SceneSpec> = {}): SceneSpec => ({kind, beats: 0, at, ...extra});
+
+{
+  const base = videoPost('wed-post-1');
+  const c = base.content;
+  const statements: VideoContent['statements'] = [
+    {title: 'Your home loan could cost', big: '+RM58', body: 'more a month next year (example).', icon: 'house'},
+    {title: 'Bank Negara *kept it* there', big: '5 Nov', body: 'The last decision, November 2026.', icon: 'bank'},
+    {title: 'It\'s *not confirmed* yet', body: 'A forecast. Bank Negara decides.', icon: 'search'},
+    {title: 'So what does it mean *for you*?', icon: 'wallet'},
+    {title: 'Next decision:', big: '21 Jan', body: 'Bank Negara could still keep the rate.', icon: 'calendar'},
+  ];
+  POSTS.push({
+    kind: 'video',
+    id: 'wed-post-1-voice',
+    props: {
+      ...base,
+      content: {...c, hook: '*OPR naik?*', statements},
+      voice: {
+        file: 'voice/opr.mp3',
+        duration: oprCaptions.duration,
+        words: oprCaptions.words,
+        musicVolume: 0.3,
+        transitions: ['clock-wipe', 'slide', 'zoom', 'mask-iris', 'wipe-diagonal', 'push', 'fade', 'wipe', 'slide-up', 'flip', 'cube'],
+        scenes: [
+          sc('hook', 0),
+          sc('statement', 1.40, {stmt: 0}),
+          sc('counters', 4.28, {override: {counters: {title: 'Right now, the *OPR* is', items: [{label: 'Overnight Policy Rate', to: 2.75, suffix: '%', decimals: 2}]}}}),
+          sc('statement', 8.18, {stmt: 1}),
+          sc('compare', 10.16),
+          sc('statement', 14.24, {stmt: 2}),
+          sc('statement', 16.04, {stmt: 3}),
+          sc('flow', 18.94, {override: {flow: {title: 'Floating loan? It *moves with it*', nodes: c.flow.nodes}}}),
+          sc('route', 22.56, {override: {route: {...c.route!, title: 'Say a *RM400k* loan, 30 years', note: 'Example'}}}),
+          sc('app', 25.78, {override: {app: {...c.app!, title: 'At *4.00%*', rows: c.app!.rows.slice(0, 2)}}}),
+          sc('compare', 30.42, {override: {compare: {title: 'At *4.25%*', note: 'Example', before: {label: 'At 4.00%', value: 1910, text: 'RM1,910'}, after: {label: 'At 4.25%', value: 1968, text: 'RM1,968'}}}}),
+          sc('bars', 35.62, {override: {bars: {...c.bars, title: 'About *RM58 more* a month'}}}),
+          sc('counters', 38.84, {override: {counters: {...c.counters!, title: 'Over the *whole loan*'}}}),
+          sc('checklist', 42.54, {override: {checklist: {title: 'Loan *fixed*? You\'re fine', items: ['Rate stays during the fixed period', 'Check when it ends (letter of offer)', '✗ Floating loans move with the OPR']}}}),
+          sc('statement', 46.46, {stmt: 4}),
+          sc('step', 49.22, {step: 0}),
+          sc('step', 51.98, {step: 1}),
+          sc('step', 53.56, {step: 2}),
+          sc('takeaway', 55.0),
+        ],
+      },
+    },
+  });
+}
+
+{
+  const base = videoPost('wed-post-3');
+  const c = base.content;
+  const statements: VideoContent['statements'] = [
+    {title: '*Claude Code* did.', icon: 'robot'},
+    {title: 'Runs on a *cloud computer*', body: 'So I don\'t need a laptop.', icon: 'cloud'},
+    {title: '*Remotion*, the tool it uses', big: 'Free', body: 'for individuals and teams of up to 3.', icon: 'film'},
+    {title: '*Claude Code* needs', big: 'Paid plan', body: 'A paid Claude plan.', icon: 'lock'},
+    {title: 'Learn to *describe* what you want.', icon: 'chat'},
+  ];
+  POSTS.push({
+    kind: 'video',
+    id: 'wed-post-3-voice',
+    props: {
+      ...base,
+      content: {...c, hook: 'This video? I didn\'t *edit* it.', statements},
+      voice: {
+        file: 'voice/claude-code.mp3',
+        duration: ccCaptions.duration,
+        words: ccCaptions.words,
+        musicVolume: 0.28,
+        transitions: ['push', 'glitch', 'clock-wipe', 'slide', 'zoom', 'flip', 'wipe', 'mask-iris', 'slide-up', 'cube', 'wipe-diagonal', 'fade'],
+        scenes: [
+          sc('hook', 0),
+          sc('statement', 2.58, {stmt: 0}),
+          sc('gallery', 3.90, {override: {gallery: {...c.gallery!, title: 'Everything on my page *this week*'}}}),
+          sc('counters', 6.48),
+          sc('step', 10.70, {step: 0}),
+          sc('statement', 14.50, {stmt: 1}),
+          sc('step', 17.76, {step: 1}),
+          sc('checklist', 20.16, {override: {checklist: {title: 'My *rules*', items: ['My colours', 'Where the text goes', 'What kind of music']}}}),
+          sc('flow', 23.38, {override: {flow: {title: 'Saved once, *used every time*', nodes: [
+            {label: 'My rules file', icon: 'doc'}, {label: 'Every new session', icon: 'cloud'}, {label: 'Every video', icon: 'film'},
+          ]}}}),
+          sc('step', 25.84, {step: 2}),
+          sc('chat', 27.38, {override: {chat: {...c.chat!, messages: c.chat!.messages.slice(0, 2)}}}),
+          sc('step', 32.28, {step: 3}),
+          sc('terminal', 34.12, {override: {terminal: {...c.terminal!, lines: c.terminal!.lines.slice(0, 3)}}}),
+          sc('bars', 36.22),
+          sc('statement', 39.94, {stmt: 2}),
+          sc('statement', 43.18, {stmt: 3}),
+          sc('compare', 45.28, {override: {compare: {...c.compare!, title: 'No need to learn *editing*'}}}),
+          sc('statement', 47.54, {stmt: 4}),
+          sc('takeaway', 49.72, {override: {takeaway: {text: 'Follow for my *full setup*', cta: 'Follow me'}}}),
+        ],
+      },
+    },
+  });
+}

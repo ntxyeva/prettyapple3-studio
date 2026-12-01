@@ -1,5 +1,5 @@
 import type {ThemeName} from '../theme';
-import type {Bar, BackgroundVariant, ChatMessage, IconName, Station, TermLine, TransitionName, AccentVariant} from '../kit';
+import type {Bar, BackgroundVariant, CaptionWord, ChatMessage, IconName, Station, TermLine, TransitionName, AccentVariant} from '../kit';
 
 /** Everything a video can show. Templates decide which parts appear and in what order. */
 export type VideoContent = {
@@ -38,7 +38,26 @@ export type SceneKind =
 
 export type Layout = 'left' | 'center' | 'split' | 'card' | 'bold' | 'band';
 
-export type SceneSpec = {kind: SceneKind; beats: number; step?: number; stmt?: number; optional?: boolean};
+export type SceneSpec = {
+  kind: SceneKind;
+  beats: number;
+  step?: number;
+  stmt?: number;
+  optional?: boolean;
+  at?: number; // voice mode: scene start in seconds (snapped to the half-beat grid)
+  override?: Partial<VideoContent>; // per-scene content (e.g. a second compare or counters scene)
+};
+
+/** Voiceover version: scenes are timed to the speaker instead of a fixed beat count. */
+export type VoiceTrack = {
+  file: string; // under assets/, e.g. voice/opr.wav
+  duration: number; // seconds of speech
+  words: CaptionWord[]; // word-level captions from Whisper (src/content/voice/*.captions.json)
+  scenes: SceneSpec[]; // each with `at`
+  transitions?: TransitionName[]; // used in order, so no name appears more than twice
+  tail?: number; // seconds after the voice ends (default 1.2)
+  musicVolume?: number; // music ducked under the voice (default 0.3)
+};
 
 export type VideoTemplateDef = {
   id: string;
