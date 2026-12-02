@@ -37,5 +37,5 @@ What would you make first if editing wasn't the hard part?
 
 === NOTES ===
 - TikTok gets video-voice.mp4 (owner's voiceover, word-by-word captions, 53.2 s).
-- Facebook gets video.mp4 (text on screen, no voice, 37.4 s).
-- Editorial style (template dv10-editorial-demo), blue + orange accents, original track "Pixel Rush (long)" (d2-pixel-rush-long, 122 BPM), subtle sound-effects mix.
+- Facebook gets video.mp4 (text on screen, no voice, 39.9 s).
+- Editorial style + cartoon scenes (template dv10-editorial-demo), blue + orange accents, original track "Pixel Rush (long)" (d2-pixel-rush-long, 122 BPM), subtle sound-effects mix.
