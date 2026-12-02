@@ -7,7 +7,7 @@
 import React from 'react';
 import {Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {
-  AnimatedBarChart, AnimatedLineChart, BarLabels, ChatThread, CountUp, DonutRing, FlowDiagram, Icon, KitTheme, RouteMap,
+  AnimatedBarChart, AnimatedLineChart, BarLabels, ChatThread, CountUp, DonutRing, DoodleStage, FlowDiagram, Icon, KitTheme, RouteMap,
   TerminalTyping, layoutFlow, progress,
 } from '../kit';
 import {chatTiming, SceneCtx} from './scenes';
@@ -379,12 +379,16 @@ const Step: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
     <div style={{position: 'absolute', inset: 0, top: CHROME_H, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 40}}>
       <Soft start={0}><MonoLabel t={t} text={`${c.stepLabel ?? 'Step'} ${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`} /></Soft>
       <EdText t={t} text={step.title.includes('*') ? step.title : step.title.replace(/(\S+)$/, '*$1*')} size={96} start={2} stagger={3} />
+      {step.doodle ? (
+        <DoodleStage t={t} spec={step.doodle} fpb={ctx.fpb} width={W} height={Math.round((W * 640) / 952)} viewH={640} />
+      ) : (
       <Window t={t} title={c.kicker} tag={`Step ${i + 1}`} icon={step.icon} start={B(ctx, 0.5)}>
         <div style={{display: 'flex', alignItems: 'center', gap: 28}}>
           <AppTile t={t} icon={step.icon ?? 'sparkle'} hue="accent" size={110} />
           <div style={{flex: 1, fontFamily: t.body, fontSize: 40, lineHeight: 1.3, color: t.secondary, fontWeight: 500}}>{step.detail}</div>
         </div>
       </Window>
+      )}
     </div>
   );
 };
@@ -454,6 +458,7 @@ const Takeaway: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
   return (
     <div style={{position: 'absolute', inset: 0, top: CHROME_H, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 48}}>
       <EdText t={t} text={c.takeaway.text} size={96} start={2} stagger={3} align="center" />
+      {c.takeaway.doodle ? <DoodleStage t={t} spec={c.takeaway.doodle} fpb={ctx.fpb} width={W} height={Math.round((W * 360) / 952)} viewH={360} /> : null}
       {/* speech-bubble CTA */}
       <Soft start={B(ctx, 1)} style={{transform: `translateY(${bob}px)`}}>
         <div style={{position: 'relative', background: t.accent, borderRadius: 30, padding: '30px 56px', boxShadow: '0 24px 60px rgba(15,23,42,0.18)'}}>
@@ -462,7 +467,7 @@ const Takeaway: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
         </div>
       </Soft>
       {c.footnote ? (
-        <div style={{position: 'absolute', bottom: 70, left: 0, right: 0, fontFamily: t.mono, fontSize: 21, color: t.secondary, lineHeight: 1.45, textAlign: 'center',
+        <div style={{marginTop: 10, maxWidth: 900, fontFamily: t.mono, fontSize: 21, color: t.secondary, lineHeight: 1.45, textAlign: 'center',
           opacity: progress(frame, B(ctx, 1), 10)}}>
           {c.footnote}
         </div>
@@ -471,7 +476,20 @@ const Takeaway: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
   );
 };
 
+/** Line-art cartoon scene: stick figures, props, stamps and arrows act out the line being said. */
+const Doodle: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
+  const {t, c, spec, fpb} = ctx;
+  const d = c.doodles![spec.doodle ?? 0];
+  return (
+    <div style={{position: 'absolute', inset: 0, top: CHROME_H + 10, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 10}}>
+      <div style={{alignSelf: 'stretch'}}><EdText t={t} text={d.title} size={d.big ? 104 : 74} start={0} stagger={d.big ? 3 : 2} /></div>
+      <DoodleStage t={t} spec={d} fpb={fpb} width={W} height={Math.round((W * 820) / 952)} />
+    </div>
+  );
+};
+
 export const EDITORIAL_SCENES: Record<SceneKind, React.FC<{ctx: SceneCtx}>> = {
+  doodle: Doodle,
   hook: Hook, statement: Statement, counters: Counters, compare: Compare, flow: Flow, route: Route, app: App, bars: Bars, line: Line,
   donut: Donut, checklist: Checklist, step: Step, chat: Chat, terminal: Terminal, gallery: Gallery, takeaway: Takeaway,
 };

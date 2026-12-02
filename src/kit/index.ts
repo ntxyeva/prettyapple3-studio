@@ -16,3 +16,4 @@ export * from './ProgressSteps';
 export * from './SceneTransition';
 export * from './RouteMap';
 export * from './Captions';
+export * from './Doodle';

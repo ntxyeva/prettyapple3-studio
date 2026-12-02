@@ -2,7 +2,7 @@ import React from 'react';
 import {Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {
   AnimatedBarChart, AnimatedLineChart, BarLabels, ChatThread, CountUp, DonutRing, FlowDiagram, IconBadge, KineticText, KitTheme,
-  PhoneMockup, RouteMap, TerminalTyping, chatFrames, enter, kineticWordFrames, layoutFlow, popStyle, progress, terminalTiming,
+  DoodleStage, PhoneMockup, RouteMap, TerminalTyping, chatFrames, enter, kineticWordFrames, layoutFlow, popStyle, progress, terminalTiming,
 } from '../kit';
 import {SfxCue, popFx, tickCues, typingCues} from '../audio/sfx';
 import type {Layout, SceneKind, SceneSpec, VideoContent} from './types';
@@ -486,7 +486,18 @@ const GalleryScene: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
   );
 };
 
+/** Line-art cartoon scene (classic layouts). */
+const DoodleScene: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
+  const d = ctx.c.doodles![ctx.spec.doodle ?? 0];
+  return (
+    <SceneFrame ctx={ctx} title={d.title}>
+      <DoodleStage t={ctx.t} spec={d} fpb={ctx.fpb} width={900} height={775} />
+    </SceneFrame>
+  );
+};
+
 export const SCENES: Record<SceneKind, React.FC<{ctx: SceneCtx}>> = {
+  doodle: DoodleScene,
   gallery: GalleryScene,
   statement: StatementScene,
   hook: HookScene, chat: ChatScene, terminal: TerminalScene, app: AppScene, step: StepScene, flow: FlowScene, bars: BarsScene,
@@ -502,6 +513,7 @@ const sceneTitle = (ctx: SceneCtx): string | null => {
     case 'step': return c.steps![spec.step ?? 0].title;
     case 'statement': return c.statements![spec.stmt ?? 0].title;
     case 'gallery': return c.gallery!.title;
+    case 'doodle': return c.doodles![spec.doodle ?? 0].title;
     case 'flow': return c.flow.title;
     case 'bars': return c.bars.title;
     case 'line': return c.line!.title;
@@ -572,6 +584,14 @@ export const sceneCues = (ctx: SceneCtx): SfxCue[] => {
       break;
     case 'statement':
       cues.push({sfx: 'pop-2', frame: B(0.4)}, {sfx: 'rise-short', frame: B(0.4), volume: 0.5}, {sfx: 'pop-1', frame: B(1), volume: 0.6});
+      break;
+    case 'doodle':
+      c.doodles![spec.doodle ?? 0].items.forEach((it, i) => {
+        const f = B(it.at ?? 0.25 + i * 0.3);
+        if (it.type === 'stamp') cues.push({sfx: 'pop-2', frame: f, volume: 0.9});
+        else if (it.type === 'bubble') cues.push({sfx: 'ding', frame: f, volume: 0.6});
+        else if (it.type === 'figure' || it.type === 'prop') cues.push({sfx: popFx(i), frame: f, volume: 0.7});
+      });
       break;
     case 'takeaway':
       kineticWordFrames(c.takeaway.text, 2, 3).forEach((f, i) => cues.push({sfx: popFx(i), frame: f, volume: 0.5}));

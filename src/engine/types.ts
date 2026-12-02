@@ -1,5 +1,5 @@
 import type {ThemeName} from '../theme';
-import type {Bar, BackgroundVariant, CaptionWord, ChatMessage, IconName, Station, TermLine, TransitionName, AccentVariant} from '../kit';
+import type {Bar, BackgroundVariant, CaptionWord, ChatMessage, DoodleSpec, IconName, Station, TermLine, TransitionName, AccentVariant} from '../kit';
 
 /** Everything a video can show. Templates decide which parts appear and in what order. */
 export type VideoContent = {
@@ -7,7 +7,7 @@ export type VideoContent = {
   kicker: string;
   hook: string; // kinetic markup: *highlight*, _underline_, ^accent^
   hookIcons?: IconName[];
-  steps?: {title: string; detail?: string; icon?: IconName}[];
+  steps?: {title: string; detail?: string; icon?: IconName; doodle?: DoodleSpec}[]; // doodle: cartoon instead of the window card (editorial)
   stepLabel?: string; // progress label word, e.g. 'Tip' -> "Tip 2 of 4" (default 'Step')
   statements?: {title: string; big?: string; body?: string; icon?: IconName; image?: string}[]; // big-text scenes; image = path under assets/
   gallery?: {title: string; images: {src: string; label?: string}[]}; // real stills (paths under assets/), shown as fanned cards
@@ -29,12 +29,13 @@ export type VideoContent = {
   counters?: {title: string; items: {label: string; to: number; prefix?: string; suffix?: string; decimals?: number}[]; note?: string};
   route?: {title: string; lineName: string; lineColor?: string; stations: Station[]; note?: string};
   checklist?: {title: string; items: string[]};
-  takeaway: {text: string; cta: string};
+  doodles?: (DoodleSpec & {big?: boolean})[]; // line-art cartoon scenes (stick figures, props, stamps); big = hook-size title
+  takeaway: {text: string; cta: string; doodle?: DoodleSpec};
   footnote?: string; // e.g. "Figures as of November 2026. Sources: ..."
 };
 
 export type SceneKind =
-  | 'hook' | 'chat' | 'terminal' | 'app' | 'step' | 'flow' | 'bars' | 'line' | 'donut' | 'compare' | 'counters' | 'route' | 'checklist' | 'takeaway' | 'statement' | 'gallery';
+  | 'hook' | 'chat' | 'terminal' | 'app' | 'step' | 'flow' | 'bars' | 'line' | 'donut' | 'compare' | 'counters' | 'route' | 'checklist' | 'takeaway' | 'statement' | 'gallery' | 'doodle';
 
 export type Layout = 'left' | 'center' | 'split' | 'card' | 'bold' | 'band' | 'editorial';
 
@@ -43,6 +44,7 @@ export type SceneSpec = {
   beats: number;
   step?: number;
   stmt?: number;
+  doodle?: number; // index into content.doodles
   optional?: boolean;
   at?: number; // voice mode: scene start in seconds (snapped to the half-beat grid)
   override?: Partial<VideoContent>; // per-scene content (e.g. a second compare or counters scene)

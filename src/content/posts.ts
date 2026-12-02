@@ -1,7 +1,9 @@
 import {DIGITAL_CAROUSEL_TEMPLATES, DIGITAL_VIDEO_TEMPLATES, PROPERTY_CAROUSEL_TEMPLATES, PROPERTY_VIDEO_TEMPLATES} from '../../templates';
 import type {SlideEngineProps} from '../engine/CarouselEngine';
 import type {VideoEngineProps} from '../engine/VideoEngine';
-import type {VideoTemplateDef, CarouselTemplateDef} from '../engine/types';
+import type {VideoTemplateDef, CarouselTemplateDef, SceneSpec as Spec} from '../engine/types';
+import {CC_DOODLES, CC_END, CC_STEP_DOODLES, OPR_DOODLES, OPR_END, OPR_STEP_DOODLES} from './doodles';
+
 
 /**
  * Posts built with the motion kit + template library. Each entry becomes a composition
@@ -301,11 +303,20 @@ export const POSTS: Post[] = [
     kind: 'video',
     id: 'wed-post-1',
     props: {
-      template: withSources(vt('pv8-editorial-paper'), [
-        undefined, 'bnm.gov.my · MPS, 5 Nov 2026', 'The Star · NST · Nov 2026 (forecast)', 'BNM Reference Rate Framework',
-        'Example · own calculation, 30-year loan', 'Example · own calculation', 'Example · own calculation', 'Bank PDS · your letter of offer',
-        'bnm.gov.my · MPC dates 2027',
-      ]),
+      template: {...vt('pv8-editorial-paper'), scenes: [
+        {kind: 'doodle', beats: 4, doodle: 0, chapter: 'OPR now'},
+        {kind: 'statement', beats: 3, stmt: 0, source: 'bnm.gov.my · MPS, 5 Nov 2026'},
+        {kind: 'compare', beats: 3, chapter: 'The forecast', source: 'The Star · NST · Nov 2026 (forecast)'},
+        {kind: 'doodle', beats: 3, doodle: 3, source: 'Forecast, not confirmed'},
+        {kind: 'doodle', beats: 4, doodle: 5, chapter: 'Your loan', source: 'BNM Reference Rate Framework'},
+        {kind: 'app', beats: 3, source: 'Example · own calculation, 30-year loan'},
+        {kind: 'bars', beats: 3, source: 'Example · own calculation'},
+        {kind: 'counters', beats: 3, source: 'Example · own calculation'},
+        {kind: 'doodle', beats: 3, doodle: 7, chapter: 'Fixed loans', source: 'Bank PDS · your letter of offer'},
+        {kind: 'statement', beats: 3, stmt: 1, chapter: 'What to do', source: 'bnm.gov.my · MPC dates 2027'},
+        {kind: 'step', beats: 3, step: 0}, {kind: 'step', beats: 3, step: 1}, {kind: 'step', beats: 3, step: 2},
+        {kind: 'takeaway', beats: 4},
+      ] as Spec[]},
       trackId: 'p3-quiet-street-long',
       accentVariant: 1,
       sfx: 'subtle',
@@ -374,12 +385,25 @@ export const POSTS: Post[] = [
     kind: 'video',
     id: 'wed-post-3',
     props: {
-      template: withSources(vt('dv10-editorial-demo'), [
-        undefined, 'My own posts · this week', 'My output folder · 1 Dec 2026', 'remotion.dev/docs',
-        'code.claude.com/docs · Claude app', 'code.claude.com/docs/en/memory', undefined, 'My real prompts',
-        undefined, 'Real render log', 'My studio · 1 Dec 2026', 'Example, not measured',
-        'remotion.dev/docs/license · claude.com/pricing',
-      ]),
+      template: {...vt('dv10-editorial-demo'), scenes: [
+        {kind: 'doodle', beats: 5, doodle: 0, chapter: 'The proof'},
+        {kind: 'doodle', beats: 4, doodle: 1, source: 'Made with Claude Code + Remotion'},
+        {kind: 'gallery', beats: 5, source: 'My own posts · this week'},
+        {kind: 'counters', beats: 5, source: 'My output folder · 1 Dec 2026'},
+        {kind: 'step', beats: 4, step: 0, chapter: 'Set up', source: 'Claude app · Code tab'},
+        {kind: 'doodle', beats: 4, doodle: 2, source: 'code.claude.com/docs'},
+        {kind: 'step', beats: 4, step: 1, chapter: 'Rules'},
+        {kind: 'doodle', beats: 4, doodle: 3, source: 'code.claude.com/docs/en/memory'},
+        {kind: 'step', beats: 4, step: 2, chapter: 'Describe'},
+        {kind: 'chat', beats: 8, source: 'My real prompts'},
+        {kind: 'step', beats: 4, step: 3, chapter: 'Approve + render'},
+        {kind: 'terminal', beats: 6, source: 'Real render log'},
+        {kind: 'bars', beats: 5, chapter: 'The numbers', source: 'My studio · 1 Dec 2026'},
+        {kind: 'compare', beats: 5, source: 'Example, not measured'},
+        {kind: 'checklist', beats: 5, chapter: 'Costs', source: 'remotion.dev/docs/license · claude.com/pricing'},
+        {kind: 'doodle', beats: 4, doodle: 4, chapter: 'Takeaway'},
+        {kind: 'takeaway', beats: 5},
+      ] as Spec[]},
       trackId: 'd2-pixel-rush-long',
       accentVariant: 1,
       sfx: 'subtle',
@@ -432,6 +456,18 @@ import oprCaptions from './voice/opr.captions.json';
 import ccCaptions from './voice/claude-code.captions.json';
 import type {SceneSpec, VideoContent} from '../engine/types';
 
+// Cartoon (doodle) scenes for the Wed 2 Dec videos: shared by the text and voice versions.
+for (const [id, doodles, stepDoodles, end] of [
+  ['wed-post-1', OPR_DOODLES, OPR_STEP_DOODLES, OPR_END],
+  ['wed-post-3', CC_DOODLES, CC_STEP_DOODLES, CC_END],
+] as const) {
+  const p = POSTS.find((x) => x.id === id);
+  if (p && p.kind === 'video') {
+    const c = p.props.content;
+    p.props.content = {...c, doodles: [...doodles], steps: c.steps!.map((st, i) => ({...st, doodle: stepDoodles[i]})), takeaway: {...c.takeaway, doodle: end}};
+  }
+}
+
 const videoPost = (id: string) => {
   const p = POSTS.find((x) => x.id === id);
   if (!p || p.kind !== 'video') throw new Error(`No video post ${id}`);
@@ -455,7 +491,8 @@ const sc = (kind: SceneSpec['kind'], at: number, extra: Partial<SceneSpec> = {})
     id: 'wed-post-1-voice',
     props: {
       ...base,
-      content: {...c, hook: '*OPR naik?*', statements},
+      content: {...c, hook: '*OPR naik?*', statements, doodles: OPR_DOODLES, steps: c.steps!.map((st, i) => ({...st, doodle: OPR_STEP_DOODLES[i]})),
+        takeaway: {text: 'Plan now. *Don\'t panic.*', cta: 'Save this', doodle: OPR_END}},
       voice: {
         file: 'voice/opr.mp3',
         duration: oprCaptions.duration,
@@ -463,25 +500,25 @@ const sc = (kind: SceneSpec['kind'], at: number, extra: Partial<SceneSpec> = {})
         musicVolume: 0.3,
         transitions: ['fade', 'slide-up', 'mask-iris', 'zoom', 'wipe', 'push', 'clock-wipe', 'slide', 'wipe-diagonal', 'flip'],
         scenes: [
-          sc('hook', 0, {chapter: 'OPR now'}),
-          sc('statement', 1.40, {source: 'Example · RM400k loan, +0.25%', stmt: 0}),
+          sc('doodle', 0, {chapter: 'OPR now', doodle: 0}),
+          sc('doodle', 1.40, {source: 'Example · RM400k loan, +0.25%', doodle: 1}),
           sc('counters', 4.28, {source: 'bnm.gov.my · MPS, 5 Nov 2026', override: {counters: {title: 'Right now, the *OPR* is', note: 'Bank Negara', items: [{label: 'Overnight Policy Rate', to: 2.75, suffix: '%', decimals: 2}]}}}),
-          sc('statement', 8.18, {source: 'bnm.gov.my · MPS, 5 Nov 2026', stmt: 1}),
+          sc('doodle', 8.18, {source: 'bnm.gov.my · MPS, 5 Nov 2026', doodle: 2}),
           sc('compare', 10.16, {chapter: 'The forecast', source: 'The Star · NST · Nov 2026'}),
-          sc('statement', 14.24, {source: 'Forecast, not confirmed', stmt: 2}),
-          sc('statement', 16.04, {chapter: 'Your loan', stmt: 3}),
-          sc('flow', 18.94, {source: 'BNM Reference Rate Framework', override: {flow: {title: 'Floating loan? It *moves with it*', nodes: c.flow.nodes}}}),
-          sc('statement', 22.56, {source: 'Example', stmt: 5}),
+          sc('doodle', 14.24, {source: 'Forecast, not confirmed', doodle: 3}),
+          sc('doodle', 16.04, {chapter: 'Your loan', doodle: 4}),
+          sc('doodle', 18.94, {source: 'BNM Reference Rate Framework', doodle: 5}),
+          sc('doodle', 22.56, {source: 'Example', doodle: 6}),
           sc('app', 25.78, {source: 'Example · own calculation', override: {app: {...c.app!, title: 'At *4.00%*', rows: c.app!.rows.slice(0, 2)}}}),
           sc('compare', 30.42, {source: 'Example · own calculation', override: {compare: {title: 'At *4.25%*', note: 'Example', before: {label: 'At 4.00%', value: 1910, text: 'RM1,910'}, after: {label: 'At 4.25%', value: 1968, text: 'RM1,968'}}}}),
           sc('bars', 35.62, {source: 'Example · own calculation', override: {bars: {...c.bars, title: 'About *RM58 more* a month'}}}),
           sc('counters', 38.84, {source: 'Example · 30 years, own calculation', override: {counters: {...c.counters!, title: 'Over the *whole loan*'}}}),
-          sc('checklist', 42.54, {chapter: 'Fixed loans', source: 'Bank PDS · your letter of offer', override: {checklist: {title: 'Loan *fixed*? You\'re fine', items: ['Your rate stays the same', 'Until the fixed period ends', 'Check the end date in your letter of offer']}}}),
+          sc('doodle', 42.54, {chapter: 'Fixed loans', source: 'Bank PDS · your letter of offer', doodle: 7}),
           sc('statement', 46.46, {chapter: 'What to do', source: 'bnm.gov.my · MPC dates 2027', stmt: 4}),
           sc('step', 49.22, {step: 0}),
           sc('step', 51.98, {step: 1}),
           sc('step', 53.56, {step: 2}),
-          sc('takeaway', 55.0, {override: {takeaway: {text: 'Plan now. *Don\'t panic.*', cta: 'Save this'}}}),
+          sc('takeaway', 55.0),
         ],
       },
     },
@@ -503,7 +540,7 @@ const sc = (kind: SceneSpec['kind'], at: number, extra: Partial<SceneSpec> = {})
     id: 'wed-post-3-voice',
     props: {
       ...base,
-      content: {...c, hook: 'This video? I didn\'t *edit* it.', statements},
+      content: {...c, hook: 'This video? I didn\'t *edit* it.', statements, doodles: CC_DOODLES, steps: c.steps!.map((st, i) => ({...st, doodle: CC_STEP_DOODLES[i]}))},
       voice: {
         file: 'voice/claude-code.mp3',
         duration: ccCaptions.duration,
@@ -511,17 +548,15 @@ const sc = (kind: SceneSpec['kind'], at: number, extra: Partial<SceneSpec> = {})
         musicVolume: 0.28,
         transitions: ['fade', 'slide-up', 'zoom', 'push', 'mask-iris', 'wipe', 'slide', 'clock-wipe', 'wipe-diagonal', 'glitch'],
         scenes: [
-          sc('hook', 0, {chapter: 'The proof'}),
-          sc('statement', 2.58, {source: 'Made with Claude Code + Remotion', stmt: 0}),
+          sc('doodle', 0, {chapter: 'The proof', doodle: 0}),
+          sc('doodle', 2.58, {source: 'Made with Claude Code + Remotion', doodle: 1}),
           sc('gallery', 3.90, {source: 'My own posts · this week', override: {gallery: {...c.gallery!, title: 'Everything on my page *this week*'}}}),
           sc('counters', 6.48, {source: 'My output folder · 1 Dec 2026'}),
           sc('step', 10.70, {chapter: 'Set up', source: 'Claude app · Code tab', step: 0}),
-          sc('statement', 14.50, {source: 'code.claude.com/docs', stmt: 1}),
+          sc('doodle', 14.50, {source: 'code.claude.com/docs', doodle: 2}),
           sc('step', 17.76, {chapter: 'Rules', step: 1}),
           sc('checklist', 20.16, {override: {checklist: {title: 'My *rules*', items: ['My colours', 'Where the text goes', 'What kind of music']}}}),
-          sc('flow', 23.38, {source: 'code.claude.com/docs/en/memory', override: {flow: {title: 'Saved once, *used every time*', nodes: [
-            {label: 'My rules file', icon: 'doc'}, {label: 'Every new session', icon: 'cloud'}, {label: 'Every video', icon: 'film'},
-          ]}}}),
+          sc('doodle', 23.38, {source: 'code.claude.com/docs/en/memory', doodle: 3}),
           sc('step', 25.84, {chapter: 'Describe', step: 2}),
           sc('chat', 27.38, {source: 'My real prompt', override: {chat: {...c.chat!, messages: c.chat!.messages.slice(0, 2)}}}),
           sc('step', 32.28, {chapter: 'Approve + render', step: 3}),
@@ -530,8 +565,8 @@ const sc = (kind: SceneSpec['kind'], at: number, extra: Partial<SceneSpec> = {})
           sc('statement', 39.94, {source: 'remotion.dev/docs/license', stmt: 2}),
           sc('statement', 43.18, {source: 'claude.com/pricing', stmt: 3}),
           sc('compare', 45.28, {chapter: 'Takeaway', source: 'Example, not measured', override: {compare: {...c.compare!, title: 'No need to learn *editing*'}}}),
-          sc('statement', 47.54, {stmt: 4}),
-          sc('takeaway', 49.72, {override: {takeaway: {text: 'Follow for my *full setup*', cta: 'Follow me'}}}),
+          sc('doodle', 47.54, {doodle: 4}),
+          sc('takeaway', 49.72, {override: {takeaway: {text: 'Follow for my *full setup*', cta: 'Follow me', doodle: CC_END}}}),
         ],
       },
     },

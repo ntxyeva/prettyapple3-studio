@@ -32,6 +32,30 @@ Malaysia. Timezone: MYT (UTC+08:00).
 - Motion: snappy spring (damping 12, stiffness 180), kinetic
   word pops, animated progress bars.
 
+### House video style: editorial + cartoons (approved by the owner, 2 Dec 2026)
+- Default for every new video, both themes (templates
+  pv8-editorial-paper, dv10-editorial-demo; layout 'editorial').
+  The theme colours above stay; cards switch to the soft style:
+  white app-window cards (traffic-light dots, title, tag pill),
+  1px #E4E4E7 border, soft shadow. Digital background: white
+  grid canvas; property background: warm paper with grain.
+- Headlines: bold display font with the key *word* in an italic
+  serif (Instrument Serif for digital, Fraunces italic for
+  property) in the accent colour. Words blur in.
+- Top of frame: thin segmented chapter bar with a mono label
+  ("03 / 07 · RULES"). A small mono source line under scenes
+  that show a fact ("bnm.gov.my · MPS, 5 Nov 2026").
+- Cartoon scenes (src/kit/Doodle.tsx, content in
+  src/content/doodles.ts): line-art stick figures with poses and
+  moods, props that draw themselves on, stamps, speech/thought
+  bubbles and self-drawing arrows. Every video has at least 4
+  cartoon scenes that act out what is being said, mixed with the
+  data/UI scenes. Never a scene whose picture does not match the
+  line being said (check every scene against the script).
+- Voice versions: big 1-3 word captions with the spoken word on
+  an accent block; scenes start on the spoken cue.
+- Ending: speech-bubble CTA ("Follow me", "Save this").
+
 ## 3. Variety and richness rules
 - Videos have 8-12 scenes. A new visual beat every 1.5-2.5
   seconds. Hook in the first second. No static screen longer
@@ -72,7 +96,9 @@ Malaysia. Timezone: MYT (UTC+08:00).
   an example).
 - Property (Theme A) videos also need an animated chart
   (price, yield or cost breakdown), a route line drawing
-  between MRT/LRT stations on a simple schematic map, and
+  between MRT/LRT stations on a simple schematic map (only
+  when the topic is about a place: an area, a station, rental
+  yields by location; approved 2 Dec 2026), and
   counters for RM figures.
 - Vary transitions (wipe, slide, zoom, mask reveal, glitch,
   clock wipe). Never use the same transition more than twice
